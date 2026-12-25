@@ -1,54 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-title hero-desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-labelledby="hero-title hero-desc">
   <title id="hero-title">Kanishk Upadhyay</title>
-  <desc id="hero-desc">Minimal editorial developer profile header for Kanishk Upadhyay — Software Engineer, B.Tech CSE.</desc>
+  <desc id="hero-desc">Studio-lit Warm Obsidian developer portfolio hero banner for Kanishk Upadhyay with jewel-accent orbital rings and rotating focus statement.</desc>
 
   <defs>
-    <!-- Seamless GitHub Dark surface with ultra-subtle top-left wash -->
-    <linearGradient id="surfaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#10151C" />
-      <stop offset="52%" stop-color="#0D1117" />
-      <stop offset="100%" stop-color="#0D1117" />
-    </linearGradient>
-
-    <!-- Whisper-quiet optional blue ambient wash on the far right (max 0.04) -->
-    <radialGradient id="ambientWash" cx="85%" cy="47%" r="36%">
-      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0.04" />
-      <stop offset="55%" stop-color="#E6EDF3" stop-opacity="0.015" />
+    <!-- Studio-lit ambient washes tucked on right/upper-right edge -->
+    <radialGradient id="glowCobalt" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9B8AFB" stop-opacity="0.12" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="glowAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E6A95F" stop-opacity="0.10" />
       <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Fine architectural dot matrix -->
-    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="14" cy="14" r="0.75" fill="#E6EDF3" fill-opacity="0.06" />
-    </pattern>
-    <radialGradient id="dotMaskGrad" gradientUnits="userSpaceOnUse" cx="920" cy="120" r="360">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
-      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.45" />
+    <!-- Soft halo gradient for orbiting jewel dots -->
+    <radialGradient id="dotHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.45" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
-    <mask id="dotMask">
-      <rect x="0" y="0" width="1200" height="280" fill="url(#dotMaskGrad)" />
+
+    <!-- Subtle right-half masked dot matrix -->
+    <pattern id="heroDots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.75" fill="#E6EDF3" fill-opacity="0.055" />
+    </pattern>
+    <radialGradient id="heroDotMaskGrad" gradientUnits="userSpaceOnUse" cx="960" cy="140" r="360">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    </radialGradient>
+    <mask id="heroDotMask">
+      <rect x="0" y="0" width="1200" height="300" fill="url(#heroDotMaskGrad)" />
     </mask>
 
-    <!-- Metallic off-white sheen across display name (sweeps 3s, rests 7s in 10s cycle) -->
-    <linearGradient id="nameSheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="0">
-      <stop offset="0%" stop-color="#F0F6FC" />
-      <stop offset="35%" stop-color="#E6EDF3" />
+    <!-- Subtle concentric ring gradients -->
+    <linearGradient id="ringOuterGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#9B8AFB" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#E6A95F" stop-opacity="0.18" />
+    </linearGradient>
+    <linearGradient id="ringMidGrad" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#46C69E" stop-opacity="0.26" />
+      <stop offset="50%" stop-color="#5DA9F6" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#9B8AFB" stop-opacity="0.22" />
+    </linearGradient>
+    <linearGradient id="ringInnerGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E6A95F" stop-opacity="0.30" />
+      <stop offset="100%" stop-color="#5DA9F6" stop-opacity="0.18" />
+    </linearGradient>
+
+    <!-- Glossy off-white sheen sweeping 2.5s then resting solid #F3F4F6 for 7.5s -->
+    <linearGradient id="nameSheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="240" y2="0">
+      <stop offset="0%" stop-color="#F3F4F6" />
+      <stop offset="38%" stop-color="#E6EDF3" />
       <stop offset="50%" stop-color="#FFFFFF" />
-      <stop offset="65%" stop-color="#E6EDF3" />
-      <stop offset="100%" stop-color="#F0F6FC" />
-      <animateTransform attributeName="gradientTransform" type="translate" values="-280 0; 720 0; 720 0" keyTimes="0; 0.30; 1" dur="10s" repeatCount="indefinite" />
+      <stop offset="62%" stop-color="#E6EDF3" />
+      <stop offset="100%" stop-color="#F3F4F6" />
+      <animateTransform attributeName="gradientTransform" type="translate" values="-260 0; 720 0; 720 0" keyTimes="0; 0.25; 1" dur="10s" repeatCount="indefinite" />
     </linearGradient>
 
-    <!-- Top edge specular glint -->
-    <linearGradient id="topGlint" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E6EDF3" stop-opacity="0" />
-      <stop offset="50%" stop-color="#E6EDF3" stop-opacity="0.32" />
-      <stop offset="100%" stop-color="#E6EDF3" stop-opacity="0" />
+    <!-- Bottom 4-color gradient hairline sheen -->
+    <linearGradient id="fourSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0" />
+      <stop offset="22%" stop-color="#5DA9F6" stop-opacity="0.65" />
+      <stop offset="42%" stop-color="#9B8AFB" stop-opacity="0.65" />
+      <stop offset="62%" stop-color="#46C69E" stop-opacity="0.65" />
+      <stop offset="82%" stop-color="#E6A95F" stop-opacity="0.65" />
+      <stop offset="100%" stop-color="#E6A95F" stop-opacity="0" />
     </linearGradient>
 
-    <clipPath id="frameClip">
-      <rect x="0.5" y="0.5" width="1199" height="279" rx="12" ry="12" />
+    <filter id="studioBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="75" />
+    </filter>
+    <clipPath id="heroClip">
+      <rect x="0.5" y="0.5" width="1199" height="299" rx="14" ry="14" />
+    </clipPath>
+    <clipPath id="bottomLineClip">
+      <rect x="56" y="245" width="1088" height="2" />
     </clipPath>
   </defs>
 
@@ -62,128 +93,181 @@
     .eyebrow {
       font-size: 11px;
       font-weight: 500;
-      letter-spacing: 0.16em;
-      fill: #7D8590;
+      letter-spacing: 0.14em;
+      fill: #8B949E;
     }
     .display-name {
       font-size: 60px;
       font-weight: 600;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.03em;
     }
     .statement {
-      font-size: 18.5px;
+      font-size: 17px;
       font-weight: 400;
-      letter-spacing: -0.01em;
-      fill: #8B949E;
+      fill: #9AA5B4;
     }
-    .focus-line {
-      font-size: 12.5px;
+    .focus-text {
+      font-size: 13px;
       font-weight: 400;
-      letter-spacing: 0.02em;
-      fill: #6E7681;
-      opacity: 0;
+      fill: #D0D7DE;
     }
-    .meta {
+    .domain-key {
       font-size: 11.5px;
       font-weight: 400;
+      fill: #8B949E;
+    }
+    .collab {
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.12em;
       fill: #6E7681;
     }
 
-    /* Strictly mutually exclusive 20s cycle (4s slot each, 0.3s blank gap between lines).
-       Negative delays ensure line 1 is cleanly visible at t=0 for static thumbnails. */
-    .f1 { animation: focusCycle 20s ease-in-out -0.5s infinite; }
-    .f2 { animation: focusCycle 20s ease-in-out -16.5s infinite; }
-    .f3 { animation: focusCycle 20s ease-in-out -12.5s infinite; }
-    .f4 { animation: focusCycle 20s ease-in-out -8.5s infinite; }
-    .f5 { animation: focusCycle 20s ease-in-out -4.5s infinite; }
+    /* Mutually exclusive 20s focus cycle (4 items x 5s slot, 0.3s blank gap).
+       Line 1 starts cleanly visible at t=0 for static thumbnails. */
+    .fc { opacity: 0; }
+    .fc1 { animation: focusSwap 20s ease-in-out -0.6s infinite; }
+    .fc2 { animation: focusSwap 20s ease-in-out -15.6s infinite; }
+    .fc3 { animation: focusSwap 20s ease-in-out -10.6s infinite; }
+    .fc4 { animation: focusSwap 20s ease-in-out -5.6s infinite; }
 
-    @keyframes focusCycle {
+    @keyframes focusSwap {
       0%     { opacity: 0; transform: translateY(3px); }
-      2%     { opacity: 1; transform: translateY(0px); }
-      16%    { opacity: 1; transform: translateY(0px); }
-      18.5%  { opacity: 0; transform: translateY(-3px); }
+      2.5%   { opacity: 1; transform: translateY(0px); }
+      21%    { opacity: 1; transform: translateY(0px); }
+      23.5%  { opacity: 0; transform: translateY(-3px); }
       100%   { opacity: 0; transform: translateY(-3px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .f1, .f2, .f3, .f4, .f5 { animation: none !important; }
-      .f1 { opacity: 1 !important; transform: none !important; }
-      .f2, .f3, .f4, .f5 { opacity: 0 !important; }
+      .fc { animation: none !important; }
+      .fc1 { opacity: 1 !important; transform: none !important; }
+      .fc2, .fc3, .fc4 { opacity: 0 !important; }
     }
   </style>
 
-  <!-- Clipped internal layers -->
-  <g clip-path="url(#frameClip)">
-    <!-- Base surface + subtle right ambient wash -->
-    <rect x="0.5" y="0.5" width="1199" height="279" rx="12" ry="12" fill="url(#surfaceGrad)" />
-    <rect x="0.5" y="0.5" width="1199" height="279" fill="url(#ambientWash)" />
+  <g clip-path="url(#heroClip)">
+    <!-- Base Obsidian Canvas -->
+    <rect x="0.5" y="0.5" width="1199" height="299" rx="14" ry="14" fill="#0D1117" />
 
-    <!-- Layer 1: Fine architectural dot matrix masked around right side -->
-    <rect x="0" y="0" width="1200" height="280" fill="url(#dotMatrix)" mask="url(#dotMask)" />
+    <!-- Layer 1: Painterly Studio Glow Wash (right / upper-right) -->
+    <g filter="url(#studioBlur)">
+      <ellipse cx="980" cy="80" rx="280" ry="180" fill="url(#glowCobalt)">
+        <animateTransform attributeName="transform" type="translate" values="-18 -8; 22 18; -18 -8" dur="22s" repeatCount="indefinite" />
+      </ellipse>
+      <ellipse cx="1090" cy="180" rx="250" ry="170" fill="url(#glowIris)">
+        <animateTransform attributeName="transform" type="translate" values="14 10; -26 -14; 14 10" dur="26s" repeatCount="indefinite" />
+      </ellipse>
+      <ellipse cx="890" cy="240" rx="220" ry="140" fill="url(#glowAmber)">
+        <animateTransform attributeName="transform" type="translate" values="-12 8; 24 -12; -12 8" dur="24s" repeatCount="indefinite" />
+      </ellipse>
+    </g>
 
-    <!-- Layer 2: Whisper-soft right-side orbital dial (cx=1020, cy=132, clear of left text) -->
-    <g transform="translate(1020, 132)">
-      <!-- Subtle center crosshair hairline ticks -->
-      <g stroke="#8B949E" stroke-opacity="0.14" stroke-width="0.75">
-        <line x1="-10" y1="0" x2="-4" y2="0" />
-        <line x1="4" y1="0" x2="10" y2="0" />
-        <line x1="0" y1="-10" x2="0" y2="-4" />
-        <line x1="0" y1="4" x2="0" y2="10" />
-      </g>
+    <!-- Layer 2: Masked Subtle Dot Matrix -->
+    <rect x="0" y="0" width="1200" height="300" fill="url(#heroDots)" mask="url(#heroDotMask)" />
 
-      <!-- Three concentric hairline rings -->
-      <circle r="105" fill="none" stroke="#8B949E" stroke-width="0.75" stroke-opacity="0.13" />
-      <circle r="158" fill="none" stroke="#8B949E" stroke-width="0.75" stroke-opacity="0.09" />
-      <circle r="212" fill="none" stroke="#8B949E" stroke-width="0.75" stroke-opacity="0.05" />
+    <!-- Layer 3: Colorful Geometric Orbital Focal Piece (cx=990, cy=146) -->
+    <g transform="translate(990, 146)">
+      <!-- Three thin concentric gradient rings -->
+      <circle r="84" fill="none" stroke="url(#ringInnerGrad)" stroke-width="1" />
+      <circle r="128" fill="none" stroke="url(#ringMidGrad)" stroke-width="1" />
+      <circle r="172" fill="none" stroke="url(#ringOuterGrad)" stroke-width="1" />
 
-      <!-- Slowly rotating dashed outer arc (85s) -->
-      <circle r="212" fill="none" stroke="#E6EDF3" stroke-width="0.75" stroke-opacity="0.16" stroke-dasharray="140 1192">
-        <animateTransform attributeName="transform" type="rotate" values="0; 360" dur="85s" repeatCount="indefinite" />
+      <!-- Counter-rotating colored partial arcs -->
+      <circle r="172" fill="none" stroke="#5DA9F6" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55" stroke-dasharray="140 941">
+        <animateTransform attributeName="transform" type="rotate" values="0; 360" dur="64s" repeatCount="indefinite" />
+      </circle>
+      <circle r="128" fill="none" stroke="#46C69E" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.52" stroke-dasharray="115 690">
+        <animateTransform attributeName="transform" type="rotate" values="360; 0" dur="42s" repeatCount="indefinite" />
+      </circle>
+      <circle r="84" fill="none" stroke="#E6A95F" stroke-width="1.5" stroke-linecap="round" stroke-opacity="0.58" stroke-dasharray="85 443">
+        <animateTransform attributeName="transform" type="rotate" values="0; 360" dur="90s" repeatCount="indefinite" />
       </circle>
 
-      <!-- Opposite-direction dashed inner arc (120s) -->
-      <circle r="105" fill="none" stroke="#E6EDF3" stroke-width="0.75" stroke-opacity="0.16" stroke-dasharray="90 570">
-        <animateTransform attributeName="transform" type="rotate" values="360; 0" dur="120s" repeatCount="indefinite" />
-      </circle>
+      <!-- Subtle center mark -->
+      <circle r="2.2" fill="#E6EDF3" fill-opacity="0.28" />
 
-      <!-- Single crisp silver dot smoothly orbiting the r=158 ring (36s) -->
+      <!-- Four jewel dots representing the 4 engineering pillars -->
       <g>
-        <circle cx="158" cy="0" r="2" fill="#E6EDF3" fill-opacity="0.5" />
-        <animateTransform attributeName="transform" type="rotate" values="-40; 320" dur="36s" repeatCount="indefinite" />
+        <circle cx="172" cy="0" r="7" fill="#5DA9F6" fill-opacity="0.18" />
+        <circle cx="172" cy="0" r="3.2" fill="#5DA9F6" />
+        <animateTransform attributeName="transform" type="rotate" values="-30; 330" dur="48s" repeatCount="indefinite" />
+      </g>
+      <g>
+        <circle cx="128" cy="0" r="7" fill="#9B8AFB" fill-opacity="0.18" />
+        <circle cx="128" cy="0" r="3.2" fill="#9B8AFB" />
+        <animateTransform attributeName="transform" type="rotate" values="140; -220" dur="56s" repeatCount="indefinite" />
+      </g>
+      <g>
+        <circle cx="128" cy="0" r="7" fill="#46C69E" fill-opacity="0.18" />
+        <circle cx="128" cy="0" r="3.2" fill="#46C69E" />
+        <animateTransform attributeName="transform" type="rotate" values="320; -40" dur="56s" repeatCount="indefinite" />
+      </g>
+      <g>
+        <circle cx="84" cy="0" r="7" fill="#E6A95F" fill-opacity="0.20" />
+        <circle cx="84" cy="0" r="3.2" fill="#E6A95F" />
+        <animateTransform attributeName="transform" type="rotate" values="55; 415" dur="38s" repeatCount="indefinite" />
       </g>
     </g>
 
-    <!-- Layer 3: Single top-edge specular glint -->
-    <rect x="-260" y="0.5" width="240" height="1" fill="url(#topGlint)">
-      <animate attributeName="x" values="-260; 1240; 1240" keyTimes="0; 0.28; 1" dur="11s" repeatCount="indefinite" />
-    </rect>
-
-    <!-- Foreground editorial typography (strict left grid x=64, right edge x=1136) -->
-    <!-- Top eyebrow row -->
-    <text class="mono eyebrow" x="64" y="56">SOFTWARE ENGINEER  ·  B.TECH CSE</text>
-    <text class="mono eyebrow" x="1136" y="56" text-anchor="end">CHENNAI, IN</text>
-
-    <!-- Display name with subtle metallic off-white sheen -->
-    <text class="sans display-name" x="64" y="136" fill="url(#nameSheen)">Kanishk Upadhyay</text>
-
-    <!-- Primary statement -->
-    <text class="sans statement" x="64" y="172">Full-stack systems, generative AI, and edge inference.</text>
-
-    <!-- Quiet cycling focus line (plain inline text, zero border/box, 620+ LC) -->
+    <!-- Foreground Left-Aligned Editorial Grid (x=56 .. x=1144) -->
+    <!-- Top Eyebrow Row (respecting user's edit: no CGPA) -->
     <g>
-      <text class="mono focus-line f1" x="64" y="203">RAG &amp; LLM pipelines  —  Ollama, Qdrant, FastAPI</text>
-      <text class="mono focus-line f2" x="64" y="203">Real-time edge AI  —  YOLOv8 &amp; PyQt5 (IIT Indore)</text>
-      <text class="mono focus-line f3" x="64" y="203">Full-stack platforms  —  React, Node.js, MongoDB</text>
-      <text class="mono focus-line f4" x="64" y="203">Containerized systems  —  Docker &amp; GitHub Actions</text>
-      <text class="mono focus-line f5" x="64" y="203">Problem solving  —  620+ LeetCode in Java</text>
+      <circle cx="60" cy="52" r="3" fill="#E6A95F">
+        <animate attributeName="opacity" values="0.6;1;0.6" dur="3.6s" repeatCount="indefinite" />
+      </circle>
+      <text class="mono eyebrow" x="72" y="56">B.TECH CSE  ·  SRM KTR</text>
+      <text class="mono eyebrow" x="1144" y="56" text-anchor="end">CHENNAI, INDIA  ·  EX-IIT INDORE</text>
     </g>
 
-    <!-- Bottom hairline & metadata bar (respecting user's edit: no CGPA) -->
-    <line x1="64" y1="234" x2="1136" y2="234" stroke="#21262D" stroke-width="1" />
-    <text class="mono meta" x="64" y="258">SRM Kattankulathur  ·  Ex-IIT Indore</text>
-    <text class="mono meta" x="1136" y="258" text-anchor="end">Full-Stack  ·  Gen AI  ·  Edge AI  ·  Docker  ·  Java</text>
+    <!-- Display Name with Warm Amber period + subtle glossy off-white sheen -->
+    <text class="sans display-name" x="56" y="138" fill="url(#nameSheen)">Kanishk Upadhyay<tspan fill="#E6A95F">.</tspan></text>
+
+    <!-- Primary Statement (comfortably clear of orbital rings at x=818) -->
+    <text class="sans statement" x="56" y="176">Building scalable full-stack apps, generative AI pipelines, and edge inference systems.</text>
+
+    <!-- Unboxed Cycling Focus Line (colored dash + text, 620+ LeetCode) -->
+    <g>
+      <g class="fc fc1">
+        <rect x="56" y="207" width="18" height="2" rx="1" fill="#5DA9F6" />
+        <text class="mono focus-text" x="84" y="212">Core engineering  ·  Java, Python, C++ &amp; 620+ LeetCode</text>
+      </g>
+      <g class="fc fc2">
+        <rect x="56" y="207" width="18" height="2" rx="1" fill="#9B8AFB" />
+        <text class="mono focus-text" x="84" y="212">Generative AI  ·  LLMs, RAG pipelines, Ollama &amp; Qdrant</text>
+      </g>
+      <g class="fc fc3">
+        <rect x="56" y="207" width="18" height="2" rx="1" fill="#46C69E" />
+        <text class="mono focus-text" x="84" y="212">Full-stack web  ·  React, Node.js, Express, FastAPI &amp; MongoDB</text>
+      </g>
+      <g class="fc fc4">
+        <rect x="56" y="207" width="18" height="2" rx="1" fill="#E6A95F" />
+        <text class="mono focus-text" x="84" y="212">Edge AI &amp; DevOps  ·  YOLOv8, PyQt5 &amp; Dockerized workflows</text>
+      </g>
+    </g>
+
+    <!-- Bottom Hairline with 4-color gradient sheen sweep -->
+    <line x1="56" y1="246" x2="1144" y2="246" stroke="#242B38" stroke-width="1" />
+    <g clip-path="url(#bottomLineClip)">
+      <rect x="-280" y="245.5" width="260" height="1.4" fill="url(#fourSheen)">
+        <animate attributeName="x" values="-280; 1180; 1180" keyTimes="0; 0.32; 1" dur="12s" repeatCount="indefinite" />
+      </rect>
+    </g>
+
+    <!-- Bottom Domain Key -->
+    <g class="mono domain-key">
+      <circle cx="60" cy="270" r="3" fill="#5DA9F6" />
+      <text x="70" y="274">Languages</text>
+      <circle cx="164" cy="270" r="3" fill="#9B8AFB" />
+      <text x="174" y="274">Gen AI</text>
+      <circle cx="246" cy="270" r="3" fill="#46C69E" />
+      <text x="256" y="274">Full-Stack</text>
+      <circle cx="356" cy="270" r="3" fill="#E6A95F" />
+      <text x="366" y="274">Docker &amp; Edge AI</text>
+    </g>
+    <text class="mono collab" x="1144" y="274" text-anchor="end">OPEN TO COLLABORATIONS  ·  2026</text>
   </g>
 
   <!-- Crisp 1px outer frame -->
-  <rect x="0.5" y="0.5" width="1199" height="279" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1" />
+  <rect x="0.5" y="0.5" width="1199" height="299" rx="14" ry="14" fill="none" stroke="#242B38" stroke-width="1" />
 </svg>

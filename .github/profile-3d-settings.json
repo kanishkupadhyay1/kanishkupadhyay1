@@ -1,0 +1,17 @@
+{
+  "type": "normal",
+  "fileName": "profile-warm-obsidian.svg",
+  "backgroundColor": "#0D1117",
+  "foregroundColor": "#D0D7DE",
+  "strongColor": "#E6A95F",
+  "weakColor": "#6E7681",
+  "radarColor": "#5DA9F6",
+  "growingAnimation": true,
+  "contribColors": [
+    "#161B22",
+    "#1E3A5F",
+    "#5DA9F6",
+    "#46C69E",
+    "#9B8AFB"
+  ]
+}

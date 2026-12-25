@@ -1,22 +1,20 @@
 <div align="center">
 
-<!-- Header Banner -->
 <img width="100%" src="./assets/hero-banner.svg" alt="Kanishk Upadhyay — Full-Stack, Generative AI, Edge AI &amp; Docker" />
 
 <br />
 
-<!-- Social & Profile Views Strip -->
 <p align="center">
   <a href="https://www.linkedin.com/in/kanishk-upadhyay-151560335/">
-    <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" />
+    <img src="https://img.shields.io/badge/LinkedIn-Connect-5DA9F6?style=flat-square&amp;labelColor=131822" alt="LinkedIn" />
   </a>
   <a href="https://leetcode.com/u/Kanishk_Upadhyay/">
-    <img src="https://img.shields.io/badge/LeetCode-620%2B_Solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=0D1117" alt="LeetCode 620+ Solved" />
+    <img src="https://img.shields.io/badge/LeetCode-620%2B_Solved-E6A95F?style=flat-square&amp;labelColor=131822&amp;logo=leetcode&amp;logoColor=E6A95F" alt="LeetCode 620+ Solved" />
   </a>
   <a href="mailto:kanishk.upadhyay2006@gmail.com">
-    <img src="https://img.shields.io/badge/Email-kanishk.upadhyay2006%40gmail.com-58A6FF?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
+    <img src="https://img.shields.io/badge/Email-kanishk.upadhyay2006%40gmail.com-46C69E?style=flat-square&amp;labelColor=131822&amp;logo=gmail&amp;logoColor=46C69E" alt="Email" />
   </a>
-  <img src="https://komarev.com/ghpvc/?username=kanishkupadhyay1&label=Profile+Views&color=7C3AED&style=for-the-badge" alt="Profile Views" />
+  <img src="https://komarev.com/ghpvc/?username=kanishkupadhyay1&amp;label=Profile+Views&amp;color=9B8AFB&amp;labelColor=131822&amp;style=flat-square" alt="Profile Views" />
 </p>
 
 </div>
@@ -25,32 +23,32 @@
 
 ## About Me
 
-Building scalable **full-stack applications**, **Generative AI / RAG pipelines**, and **Dockerized on-device AI systems** backed by strong DSA fundamentals in Java.
+Building scalable full-stack applications, Generative AI / RAG pipelines, and Dockerized on-device AI systems backed by strong DSA fundamentals in Java.
 
-- 🎓 **Education:** B.Tech in Computer Science & Engineering, **SRM University, Kattankulathur** (2024–2028)
-- 💼 **Experience:** Summer Intern @ **IIT Indore** (Jun–Jul 2026) — developed an Edge AI Smoke & Fire Detection application using **YOLOv8** and **PyQt5** for real-time on-device inference, model performance optimization, and technical documentation
-- 🔭 **Current Focus:** Generative AI & RAG systems, containerized deployments with Docker, scalable backend architecture, and competitive DSA
-- 🏆 **Highlights:** **620+ LeetCode problems solved** · **Smart India Hackathon (SIH) 2025** & 5+ hackathons · **1st Prize, TechKnow 2024–25** (semiconductor working model exhibition, Dept. of Physics & Nanotechnology)
+- **Education:** B.Tech in Computer Science & Engineering, **SRM University, Kattankulathur** (2024–2028)
+- **Experience:** **Summer Intern @ IIT Indore** *(Jun–Jul 2026)* — Engineered an Edge AI Smoke & Fire Detection application using **YOLOv8** and **PyQt5** for real-time on-device inference and model optimization.
+- **Focus:** Generative AI & RAG systems, containerized deployments with **Docker**, backend architecture, and competitive DSA.
+- **Highlights:** **620+ LeetCode problems** · **SIH 2025** & 5+ hackathons · **1st Prize, TechKnow 2024–25** (semiconductor working model exhibition).
 
 ---
 
 ## Tech Stack
 
-<img width="100%" src="./assets/tech-stack.svg" alt="Tech Stack — Languages: Python, Java, C++, C, JavaScript; AI, ML &amp; Gen AI: Generative AI, LLMs &amp; RAG, Machine Learning, YOLOv8, OpenCV, Ollama, Qdrant; Full-Stack &amp; Data: React.js, Node.js, Express.js, FastAPI, MongoDB, MySQL, SQLite, Socket.IO; DevOps &amp; Tools: Docker, Git, GitHub, GitHub Actions, Linux" />
+<img width="100%" src="./assets/tech-stack.svg" alt="Technical Stack — 25 Technologies across Languages, AI/ML &amp; Gen AI, Full-Stack &amp; Data, and DevOps &amp; Tools" />
 
 ---
 
 ## Featured Projects
 
-| Project | Highlights | Stack | Links |
+| Project | Impact | Stack | Links |
 | :--- | :--- | :--- | :--- |
 | **FundSphere (VaultIQ)** | AI-powered wealth & liability management platform with JWT auth, AI-powered OCR, financial health assessment, loan risk prediction, and cash-flow forecasting. | React · Node · Express · MongoDB · Python | [Repo](https://github.com/kanishkupadhyay1/vaultiq) · [Live](https://fundsphere-sigma.vercel.app) |
-| **EduAdapt** | Adaptive learning platform for the C programming (PPS) curriculum combining Gen AI teaching personalization, automated C code hints, and deterministic RAG. | Python · Ollama · Qdrant · Sentence Transformers | [Repo](https://github.com/kanishkupadhyay1/EduAdapt) |
-| **Fire & Smoke Detector** *(IIT Indore)* | Real-time Edge AI fire and smoke detection desktop application built for on-device inference and model performance optimization. | Python · YOLOv8s · PyQt5 · OpenCV | [Repo](https://github.com/kanishkupadhyay1/FireSmokeDetectorEdgeAI) |
-| **Solved IT!** | Full-stack DSA problem tracker & analyzer featuring JWT auth, 365-day GitHub-style heatmaps, topic tagging, deep analytics, and dark mode. | React · Node · Express · MongoDB | [Repo](https://github.com/kanishkupadhyay1/Solved-IT-) · [Live](https://solved-it.vercel.app) |
-| **SpeechHMM** | Spoken command recognition using Continuous Gaussian HMMs (MFCCs, Baum-Welch, Forward & Viterbi) on Google Speech Commands v0.02 with live browser mic input. | Python · NumPy · Web Audio | [Repo](https://github.com/kanishkupadhyay1/SpeechHMM) · [Live](https://speech-hmm.vercel.app) |
-| **Bicycle Rental Demand Prediction** | Hourly rental demand forecasting with Generalized Additive Models (GAM) on the UCI Bike Sharing Dataset, compared against ensemble ML baselines. | Python · GAM · FastAPI · React | [Repo](https://github.com/kanishkupadhyay1/AI-Based-Bicycle-Rental-Demand-Prediction) · [Live](https://ai-based-bicycle-rental-demand-pred.vercel.app) |
-| **LeetCode Solutions** | 620+ daily Java DSA solutions organized by pattern (arrays, strings, linked lists, trees, graphs, dynamic programming) with clean code & explanations. | Java · DSA | [Repo](https://github.com/kanishkupadhyay1/LeetCode_Solutions) · [Profile](https://leetcode.com/u/Kanishk_Upadhyay/) |
+| **EduAdapt** | Adaptive learning platform for the C programming (PPS) curriculum combining Gen AI personalization, automated code hints, and deterministic RAG. | Python · Ollama · Qdrant · Sentence Transformers | [Repo](https://github.com/kanishkupadhyay1/EduAdapt) |
+| **Fire & Smoke Detector** *(IIT Indore)* | Real-time Edge AI smoke & fire detection desktop application for on-device inference and model performance optimization. | Python · YOLOv8s · PyQt5 · OpenCV | [Repo](https://github.com/kanishkupadhyay1/FireSmokeDetectorEdgeAI) |
+| **Solved IT!** | Full-stack DSA problem tracker featuring JWT auth, 365-day heatmaps, difficulty tagging, deep analytics, and dark mode. | React · Node · Express · MongoDB | [Repo](https://github.com/kanishkupadhyay1/Solved-IT-) · [Live](https://solved-it.vercel.app) |
+| **SpeechHMM** | Spoken command recognition using Continuous Gaussian HMMs (MFCCs, Baum-Welch, Forward & Viterbi) on Google Speech Commands v0.02 with live mic input. | Python · NumPy · Web Audio | [Repo](https://github.com/kanishkupadhyay1/SpeechHMM) · [Live](https://speech-hmm.vercel.app) |
+| **Bicycle Rental Demand Prediction** | Hourly demand forecasting with Generalized Additive Models (GAM) on the UCI Bike Sharing Dataset compared against ensemble ML baselines. | Python · GAM · FastAPI · React | [Repo](https://github.com/kanishkupadhyay1/AI-Based-Bicycle-Rental-Demand-Prediction) · [Live](https://ai-based-bicycle-rental-demand-pred.vercel.app) |
+| **LeetCode Solutions** | 620+ daily Java DSA solutions organized by pattern (arrays, strings, linked lists, trees, graphs, dynamic programming). | Java · DSA | [Repo](https://github.com/kanishkupadhyay1/LeetCode_Solutions) · [Profile](https://leetcode.com/u/Kanishk_Upadhyay/) |
 
 ---
 
@@ -71,7 +69,7 @@ Building scalable **full-stack applications**, **Generative AI / RAG pipelines**
 
 ### Achievements
 - **620+ LeetCode Problems Solved** across arrays, trees, graphs, and dynamic programming.
-- **Smart India Hackathon (SIH) 2025** & **5+ hackathons** participated in building end-to-end engineering prototypes.
+- **Smart India Hackathon (SIH) 2025** & **5+ hackathons** building end-to-end engineering prototypes.
 - **1st Prize, TechKnow 2024–25** — Semiconductor working model exhibition, Dept. of Physics & Nanotechnology.
 
 </details>
@@ -83,23 +81,23 @@ Building scalable **full-stack applications**, **Generative AI / RAG pipelines**
 <div align="center">
 
 <p>
-  <img height="170" src="./profile/stats.svg" alt="GitHub Stats" />
-  <img height="170" src="./profile/top-langs.svg" alt="Top Languages" />
+  <img height="168" src="./profile/stats.svg" alt="GitHub Stats" />
+  <img height="168" src="./profile/top-langs.svg" alt="Top Languages" />
 </p>
 
 <p>
-  <img src="https://streak-stats.demolab.com?user=kanishkupadhyay1&theme=tokyonight&hide_border=true&background=0D1117" alt="GitHub Streak" />
+  <img src="https://streak-stats.demolab.com?user=kanishkupadhyay1&amp;background=0D1117&amp;border=242B38&amp;stroke=242B38&amp;ring=46C69E&amp;fire=E6A95F&amp;currStreakNum=F3F4F6&amp;sideNums=F3F4F6&amp;currStreakLabel=5DA9F6&amp;sideLabels=8B949E&amp;dates=6E7681" alt="GitHub Streak" />
 </p>
 
 <p>
-  <img width="95%" src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=kanishkupadhyay1&theme=tokyo-night&hide_border=true&bg_color=0D1117&area=true" alt="31-Day Activity Graph" />
+  <img width="95%" src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=kanishkupadhyay1&amp;bg_color=0D1117&amp;color=8B949E&amp;line=5DA9F6&amp;point=E6A95F&amp;area=true&amp;area_color=5DA9F6&amp;border_color=242B38&amp;title_color=5DA9F6" alt="31-Day Activity Graph" />
 </p>
 
 </div>
 
 ---
 
-## Contribution Graph &amp; Snake
+## Contribution Snake &amp; 3D Graph
 
 <div align="center">
 
@@ -111,9 +109,10 @@ Building scalable **full-stack applications**, **Generative AI / RAG pipelines**
 
 <br /><br />
 
-<img width="90%" src="./profile-3d-contrib/profile-night-view.svg" alt="3D Contribution Graph" />
+<img width="90%" src="./profile-3d-contrib/profile-warm-obsidian.svg" alt="3D Contribution Graph" />
 
 </div>
 
-<!-- Footer Banner -->
-<img width="100%" src="./assets/footer-banner.svg" alt="Footer Banner" />
+<br />
+
+<img width="100%" src="./assets/footer-banner.svg" alt="Footer — Kanishk Upadhyay" />
