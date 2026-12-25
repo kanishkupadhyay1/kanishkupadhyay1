@@ -1,0 +1,303 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 412" width="1200" height="412" role="img" aria-labelledby="ga-title ga-desc">
+  <title id="ga-title">GitHub Analytics</title>
+  <desc id="ga-desc">Editorial GitHub analytics dashboard summarizing 1-year contributions, streaks, stars, top languages, and 30-day activity curve.</desc>
+
+  <defs>
+    <linearGradient id="bgWash" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F141A"/>
+      <stop offset="55%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+
+    <radialGradient id="glowCobalt" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.065"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowIrisAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#9B8AFB" stop-opacity="0.050"/>
+      <stop offset="55%" stop-color="#E6A95F" stop-opacity="0.025"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <pattern id="gaDots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.65" fill="#E6EDF3" fill-opacity="0.035"/>
+    </pattern>
+    <radialGradient id="gaDotMaskGrad" gradientUnits="userSpaceOnUse" cx="1110" cy="40" r="240">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="gaDotMask">
+      <rect x="820" y="0" width="380" height="220" fill="url(#gaDotMaskGrad)"/>
+    </mask>
+
+    <linearGradient id="splineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5DA9F6"/>
+      <stop offset="52%" stop-color="#46C69E"/>
+      <stop offset="100%" stop-color="#9B8AFB"/>
+    </linearGradient>
+    <linearGradient id="areaFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="glintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#5DA9F6" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#9B8AFB" stop-opacity="0.30"/>
+      <stop offset="80%" stop-color="#E6A95F" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#E6A95F" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="gaClip">
+      <rect x="0.5" y="0.5" width="1199" height="411" rx="12" ry="12"/>
+    </clipPath>
+    <clipPath id="segBarClip">
+      <rect x="56.0" y="236.0" width="428.0" height="8.0" rx="4" ry="4"/>
+    </clipPath>
+    <clipPath id="innerLineClip">
+      <rect x="56" y="47" width="1088" height="132"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .hdr-left {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      fill: #8B949E;
+    }
+    .hdr-right {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      fill: #6E7681;
+    }
+    .kpi-eyebrow {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      fill: #8B949E;
+    }
+    .kpi-num {
+      font-size: 40px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      fill: #F0F6FC;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-unit {
+      font-size: 20px;
+      font-weight: 400;
+      fill: #6E7681;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      font-weight: 400;
+      fill: #8B949E;
+    }
+    .kpi-meta {
+      font-size: 10.5px;
+      font-weight: 400;
+      fill: #6E7681;
+    }
+    .sec-hdr {
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      fill: #8B949E;
+    }
+    .sec-meta {
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      fill: #6E7681;
+    }
+    .lang-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      fill: #D0D7DE;
+    }
+    .lang-pct {
+      font-size: 12px;
+      font-weight: 400;
+      fill: #8B949E;
+    }
+    .axis {
+      font-size: 9.5px;
+      font-weight: 400;
+      fill: #6E7681;
+    }
+    .footnote {
+      font-size: 10px;
+      font-weight: 400;
+      fill: #6E7681;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot { opacity: 0.9 !important; }
+    }
+  </style>
+
+  <g clip-path="url(#gaClip)">
+    <!-- Base Obsidian canvas -->
+    <rect x="0.5" y="0.5" width="1199" height="411" rx="12" ry="12" fill="url(#bgWash)"/>
+
+    <!-- Whisper-soft corner washes -->
+    <ellipse cx="1060" cy="60" rx="280" ry="170" fill="url(#glowCobalt)"/>
+    <ellipse cx="140" cy="360" rx="260" ry="150" fill="url(#glowIrisAmber)"/>
+
+    <!-- Subtle upper-right dot matrix & concentric hairline arcs -->
+    <rect x="820" y="0" width="380" height="220" fill="url(#gaDots)" mask="url(#gaDotMask)"/>
+    <g fill="none" stroke="#8B949E" stroke-width="0.75" stroke-opacity="0.09">
+      <circle cx="1165" cy="24" r="84"/>
+      <circle cx="1165" cy="24" r="128"/>
+    </g>
+
+    <!-- Header Bar (y=0..48) -->
+    <text class="mono hdr-left" x="56" y="30">GITHUB ANALYTICS</text>
+    <circle class="pulse-dot" cx="892" cy="26.5" r="2.5" fill="#46C69E">
+      <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <text class="mono hdr-right" x="1144" y="30" text-anchor="end">UPDATED 2026-12-25  ·  PAST 12 MONTHS</text>
+    <line x1="56" y1="48" x2="1144" y2="48" stroke="#21262D" stroke-width="1"/>
+    <g clip-path="url(#innerLineClip)">
+      <rect x="-200" y="47.5" width="180" height="1" fill="url(#glintGrad)">
+        <animate attributeName="x" values="-200; 1180; 1180" keyTimes="0; 0.28; 1" dur="22s" begin="-6s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Tier 1: 4-Column KPI Strip (y=48..176) -->
+    <!-- Vertical hairlines -->
+    <line x1="328" y1="74" x2="328" y2="150" stroke="#1B2028" stroke-width="1"/>
+    <line x1="600" y1="74" x2="600" y2="150" stroke="#1B2028" stroke-width="1"/>
+    <line x1="872" y1="74" x2="872" y2="150" stroke="#1B2028" stroke-width="1"/>
+
+    <!-- Col 1: Contributions -->
+    <circle cx="60" cy="77.5" r="2.6" fill="#5DA9F6"/>
+    <text class="mono kpi-eyebrow" x="70" y="81">CONTRIBUTIONS</text>
+    <text class="sans kpi-num" x="56" y="124">868</text>
+    <text class="sans kpi-sub" x="56" y="144">past 12 months</text>
+    <text class="mono kpi-meta" x="56" y="162">695 commits  ·  4 PRs &amp; issues</text>
+
+    <!-- Col 2: Current Streak -->
+    <circle cx="360" cy="77.5" r="2.6" fill="#46C69E"/>
+    <text class="mono kpi-eyebrow" x="370" y="81">CURRENT STREAK</text>
+    <text class="sans kpi-num" x="356" y="124">2<tspan class="kpi-unit" dx="3">d</tspan></text>
+    <text class="sans kpi-sub" x="356" y="144">consecutive active days</text>
+    <text class="mono kpi-meta" x="356" y="162">Dec 24 – present · active today</text>
+
+    <!-- Col 3: Longest Streak -->
+    <circle cx="632" cy="77.5" r="2.6" fill="#E6A95F"/>
+    <text class="mono kpi-eyebrow" x="642" y="81">LONGEST STREAK</text>
+    <text class="sans kpi-num" x="628" y="124">30<tspan class="kpi-unit" dx="3">d</tspan></text>
+    <text class="sans kpi-sub" x="628" y="144">best run in past year</text>
+    <text class="mono kpi-meta" x="628" y="162">Apr 10 – May 9</text>
+
+    <!-- Col 4: Stars & Reach -->
+    <circle cx="904" cy="77.5" r="2.6" fill="#9B8AFB"/>
+    <text class="mono kpi-eyebrow" x="914" y="81">STARS &amp; REACH</text>
+    <text class="sans kpi-num" x="900" y="124">1</text>
+    <text class="sans kpi-sub" x="900" y="144">across 25 public repos</text>
+    <text class="mono kpi-meta" x="900" y="162">192/370 active days</text>
+
+    <!-- Hairline separating Tier 1 & Tier 2 -->
+    <line x1="56" y1="176" x2="1144" y2="176" stroke="#21262D" stroke-width="1"/>
+    <g clip-path="url(#innerLineClip)">
+      <rect x="-200" y="175.5" width="180" height="1" fill="url(#glintGrad)">
+        <animate attributeName="x" values="-200; 1180; 1180" keyTimes="0; 0.28; 1" dur="26s" begin="-14s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Tier 2 Vertical Divider -->
+    <line x1="520" y1="204" x2="520" y2="386" stroke="#1B2028" stroke-width="1"/>
+
+    <!-- Tier 2 Left: Top Languages (x=56..484) -->
+    <text class="mono sec-hdr" x="56" y="212">TOP LANGUAGES</text>
+    <text class="mono sec-meta" x="484" y="212" text-anchor="end">25 REPOS</text>
+
+    <rect x="56.0" y="236.0" width="428.0" height="8.0" rx="4" ry="4" fill="#161B22"/>
+    <g clip-path="url(#segBarClip)">
+      <rect x="56.00" y="236.0" width="395.28" height="8.0" fill="#5DA9F6"/>
+      <rect x="453.28" y="236.0" width="11.72" height="8.0" fill="#9B8AFB"/>
+      <rect x="467.00" y="236.0" width="3.99" height="8.0" fill="#46C69E"/>
+      <rect x="472.99" y="236.0" width="3.99" height="8.0" fill="#E6A95F"/>
+      <rect x="478.98" y="236.0" width="5.02" height="8.0" fill="#484F58"/>
+    </g>
+
+    <circle cx="60" cy="266" r="3" fill="#5DA9F6"/>
+    <text class="sans lang-name" x="72" y="270">Python</text>
+    <text class="mono lang-pct" x="484" y="270" text-anchor="end">94.4%</text>
+    <circle cx="60" cy="290" r="3" fill="#9B8AFB"/>
+    <text class="sans lang-name" x="72" y="294">Cython</text>
+    <text class="mono lang-pct" x="484" y="294" text-anchor="end">2.8%</text>
+    <circle cx="60" cy="314" r="3" fill="#46C69E"/>
+    <text class="sans lang-name" x="72" y="318">C</text>
+    <text class="mono lang-pct" x="484" y="318" text-anchor="end">0.8%</text>
+    <circle cx="60" cy="338" r="3" fill="#E6A95F"/>
+    <text class="sans lang-name" x="72" y="342">JavaScript</text>
+    <text class="mono lang-pct" x="484" y="342" text-anchor="end">0.8%</text>
+    <circle cx="60" cy="362" r="3" fill="#484F58"/>
+    <text class="sans lang-name" x="72" y="366">Other</text>
+    <text class="mono lang-pct" x="484" y="366" text-anchor="end">1.2%</text>
+
+    <text class="mono footnote" x="56" y="386">By code bytes across owned non-fork public repos</text>
+
+    <!-- Tier 2 Right: 30-Day Activity Spline Chart (x=556..1144) -->
+    <text class="mono sec-hdr" x="556" y="212">30-DAY ACTIVITY</text>
+    <text class="mono sec-meta" x="1144" y="212" text-anchor="end">PEAK 18/DAY  ·  AVG 2.6/DAY</text>
+
+    <!-- 3 horizontal grid hairlines + Y-axis labels -->
+    <line x1="592.0" y1="238.0" x2="1144.0" y2="238.0" stroke="#1B2028" stroke-width="1"/>
+    <text class="mono axis" x="556" y="241.0">18</text>
+
+    <line x1="592.0" y1="300.0" x2="1144.0" y2="300.0" stroke="#1B2028" stroke-width="1"/>
+    <text class="mono axis" x="556" y="303.0">9</text>
+
+    <line x1="592.0" y1="362.0" x2="1144.0" y2="362.0" stroke="#1B2028" stroke-width="1"/>
+    <text class="mono axis" x="556" y="365.0">0</text>
+
+    <!-- Dashed average reference line -->
+    <line x1="592.0" y1="344.32" x2="1144.0" y2="344.32" stroke="#6E7681" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.35"/>
+
+    <!-- Area fill & monotone cubic Hermite spline -->
+    <path d="M 592.00 362.00 C 598.34 362.00, 604.69 362.00, 611.03 362.00 C 617.38 362.00, 623.72 362.00, 630.07 362.00 C 636.41 362.00, 642.76 362.00, 649.10 362.00 C 655.45 362.00, 661.79 362.00, 668.14 362.00 C 674.48 362.00, 680.83 362.00, 687.17 362.00 C 693.52 362.00, 699.86 348.22, 706.21 348.22 C 712.55 348.22, 718.90 362.00, 725.24 362.00 C 731.59 362.00, 737.93 348.22, 744.28 348.22 C 750.62 348.22, 756.97 348.22, 763.31 348.22 C 769.66 348.22, 776.00 362.00, 782.34 362.00 C 788.69 362.00, 795.03 362.00, 801.38 362.00 C 807.72 362.00, 814.07 341.33, 820.41 341.33 C 826.76 341.33, 833.10 362.00, 839.45 362.00 C 845.79 362.00, 852.14 341.33, 858.48 334.44 C 864.83 327.56, 871.17 320.67, 877.52 320.67 C 883.86 320.67, 890.21 362.00, 896.55 362.00 C 902.90 362.00, 909.24 300.00, 915.59 300.00 C 921.93 300.00, 928.28 303.44, 934.62 313.78 C 940.97 324.11, 947.31 362.00, 953.66 362.00 C 960.00 362.00, 966.34 362.00, 972.69 362.00 C 979.03 362.00, 985.38 362.00, 991.72 355.11 C 998.07 348.22, 1004.41 258.67, 1010.76 258.67 C 1017.10 258.67, 1023.45 362.00, 1029.79 362.00 C 1036.14 362.00, 1042.48 362.00, 1048.83 362.00 C 1055.17 362.00, 1061.52 362.00, 1067.86 362.00 C 1074.21 362.00, 1080.55 327.56, 1086.90 327.56 C 1093.24 327.56, 1099.59 362.00, 1105.93 362.00 C 1112.28 362.00, 1118.62 362.00, 1124.97 341.33 C 1131.31 320.67, 1137.66 272.44, 1144.00 238.00 L 1144.00 362.00 L 592.00 362.00 Z" fill="url(#areaFade)"/>
+    <path id="splinePath" d="M 592.00 362.00 C 598.34 362.00, 604.69 362.00, 611.03 362.00 C 617.38 362.00, 623.72 362.00, 630.07 362.00 C 636.41 362.00, 642.76 362.00, 649.10 362.00 C 655.45 362.00, 661.79 362.00, 668.14 362.00 C 674.48 362.00, 680.83 362.00, 687.17 362.00 C 693.52 362.00, 699.86 348.22, 706.21 348.22 C 712.55 348.22, 718.90 362.00, 725.24 362.00 C 731.59 362.00, 737.93 348.22, 744.28 348.22 C 750.62 348.22, 756.97 348.22, 763.31 348.22 C 769.66 348.22, 776.00 362.00, 782.34 362.00 C 788.69 362.00, 795.03 362.00, 801.38 362.00 C 807.72 362.00, 814.07 341.33, 820.41 341.33 C 826.76 341.33, 833.10 362.00, 839.45 362.00 C 845.79 362.00, 852.14 341.33, 858.48 334.44 C 864.83 327.56, 871.17 320.67, 877.52 320.67 C 883.86 320.67, 890.21 362.00, 896.55 362.00 C 902.90 362.00, 909.24 300.00, 915.59 300.00 C 921.93 300.00, 928.28 303.44, 934.62 313.78 C 940.97 324.11, 947.31 362.00, 953.66 362.00 C 960.00 362.00, 966.34 362.00, 972.69 362.00 C 979.03 362.00, 985.38 362.00, 991.72 355.11 C 998.07 348.22, 1004.41 258.67, 1010.76 258.67 C 1017.10 258.67, 1023.45 362.00, 1029.79 362.00 C 1036.14 362.00, 1042.48 362.00, 1048.83 362.00 C 1055.17 362.00, 1061.52 362.00, 1067.86 362.00 C 1074.21 362.00, 1080.55 327.56, 1086.90 327.56 C 1093.24 327.56, 1099.59 362.00, 1105.93 362.00 C 1112.28 362.00, 1118.62 362.00, 1124.97 341.33 C 1131.31 320.67, 1137.66 272.44, 1144.00 238.00" fill="none" stroke="url(#splineStroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Peak marker (skipped if peak is today) -->
+
+
+    <!-- Traveling luminous bead along spline -->
+    <g>
+      <circle r="5.5" fill="#5DA9F6" fill-opacity="0.22"/>
+      <circle r="2.1" fill="#F0F6FC"/>
+      <animateMotion dur="12s" repeatCount="indefinite" rotate="none">
+        <mpath href="#splinePath"/>
+      </animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.08;0.92;1" dur="12s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Endpoint today dot -->
+    <circle class="pulse-dot" cx="1144.00" cy="238.00" r="3" fill="#46C69E">
+      <animate attributeName="opacity" values="0.7;1;0.7" dur="4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- X-axis date labels -->
+    <text class="mono axis" x="592.0" y="386">Nov 26</text>
+    <text class="mono axis" x="868.0" y="386" text-anchor="middle">Dec 11</text>
+    <text class="mono axis" x="1144.0" y="386" text-anchor="end">Dec 25</text>
+
+    <!-- Top-edge razor-thin specular glint -->
+    <rect x="-200" y="0.5" width="180" height="1" fill="url(#glintGrad)">
+      <animate attributeName="x" values="-200; 1240; 1240" keyTimes="0; 0.25; 1" dur="18s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Crisp 1px outer border -->
+  <rect x="0.5" y="0.5" width="1199" height="411" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1"/>
+</svg>
