@@ -1,497 +1,189 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="hero-title hero-desc">
-  <title id="hero-title">Kanishk Upadhyay — Full-Stack, Generative AI, Edge AI &amp; Docker</title>
-  <desc id="hero-desc">Animated cyber-AI themed developer profile hero banner featuring neural network nodes, drifting aurora orbs, shimmering display typography, cycling terminal ticker, tech pills, and seamless bottom waves.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Kanishk Upadhyay</title>
+  <desc id="hero-desc">Minimal editorial developer profile header for Kanishk Upadhyay — Software Engineer, B.Tech CSE.</desc>
 
   <defs>
-    <!-- Base dark background gradient -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#050814" />
-      <stop offset="48%" stop-color="#090E26" />
-      <stop offset="100%" stop-color="#070B1E" />
+    <!-- Seamless GitHub Dark surface with ultra-subtle top-left wash -->
+    <linearGradient id="surfaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10151C" />
+      <stop offset="52%" stop-color="#0D1117" />
+      <stop offset="100%" stop-color="#0D1117" />
     </linearGradient>
 
-    <!-- Animated hero border gradient -->
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#22D3EE">
-        <animate attributeName="stop-color" values="#22D3EE;#6366F1;#A855F7;#22D3EE" dur="10s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="50%" stop-color="#6366F1">
-        <animate attributeName="stop-color" values="#6366F1;#A855F7;#22D3EE;#6366F1" dur="10s" repeatCount="indefinite" />
-      </stop>
-      <stop offset="100%" stop-color="#A855F7">
-        <animate attributeName="stop-color" values="#A855F7;#22D3EE;#6366F1;#A855F7" dur="10s" repeatCount="indefinite" />
-      </stop>
-    </linearGradient>
-
-    <!-- Aurora orb radial gradients -->
-    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.52" />
-      <stop offset="55%" stop-color="#06B6D4" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#050814" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="orbIndigo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.50" />
-      <stop offset="55%" stop-color="#4F46E5" stop-opacity="0.16" />
-      <stop offset="100%" stop-color="#050814" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.45" />
-      <stop offset="55%" stop-color="#7C3AED" stop-opacity="0.14" />
-      <stop offset="100%" stop-color="#050814" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="orbBlue" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.42" />
-      <stop offset="60%" stop-color="#1E1B4B" stop-opacity="0.12" />
-      <stop offset="100%" stop-color="#050814" stop-opacity="0" />
+    <!-- Whisper-quiet optional blue ambient wash on the far right (max 0.04) -->
+    <radialGradient id="ambientWash" cx="85%" cy="47%" r="36%">
+      <stop offset="0%" stop-color="#58A6FF" stop-opacity="0.04" />
+      <stop offset="55%" stop-color="#E6EDF3" stop-opacity="0.015" />
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
     </radialGradient>
 
-    <!-- Grid vignette mask -->
-    <radialGradient id="gridMaskGrad" cx="50%" cy="46%" r="56%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95" />
-      <stop offset="58%" stop-color="#FFFFFF" stop-opacity="0.45" />
+    <!-- Fine architectural dot matrix -->
+    <pattern id="dotMatrix" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.75" fill="#E6EDF3" fill-opacity="0.06" />
+    </pattern>
+    <radialGradient id="dotMaskGrad" gradientUnits="userSpaceOnUse" cx="920" cy="120" r="360">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1" />
+      <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.45" />
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
-    <mask id="gridMask">
-      <rect x="16" y="14" width="1168" height="312" fill="url(#gridMaskGrad)" />
+    <mask id="dotMask">
+      <rect x="0" y="0" width="1200" height="280" fill="url(#dotMaskGrad)" />
     </mask>
 
-    <!-- Sheen sweep gradient -->
-    <linearGradient id="sheenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="42%" stop-color="#22D3EE" stop-opacity="0.06" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.13" />
-      <stop offset="58%" stop-color="#A855F7" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    <!-- Metallic off-white sheen across display name (sweeps 3s, rests 7s in 10s cycle) -->
+    <linearGradient id="nameSheen" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="260" y2="0">
+      <stop offset="0%" stop-color="#F0F6FC" />
+      <stop offset="35%" stop-color="#E6EDF3" />
+      <stop offset="50%" stop-color="#FFFFFF" />
+      <stop offset="65%" stop-color="#E6EDF3" />
+      <stop offset="100%" stop-color="#F0F6FC" />
+      <animateTransform attributeName="gradientTransform" type="translate" values="-280 0; 720 0; 720 0" keyTimes="0; 0.30; 1" dur="10s" repeatCount="indefinite" />
     </linearGradient>
 
-    <!-- Display name halo & shimmering fill -->
-    <linearGradient id="nameGlowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" />
-      <stop offset="50%" stop-color="#6366F1" />
-      <stop offset="100%" stop-color="#A855F7" />
-    </linearGradient>
-    <linearGradient id="nameShimmerGrad" gradientUnits="userSpaceOnUse" x1="250" y1="0" x2="950" y2="0">
-      <stop offset="0%" stop-color="#E2E8F0" />
-      <stop offset="32%" stop-color="#F8FAFC" />
-      <stop offset="46%" stop-color="#22D3EE" />
-      <stop offset="52%" stop-color="#FFFFFF" />
-      <stop offset="58%" stop-color="#C084FC" />
-      <stop offset="72%" stop-color="#F8FAFC" />
-      <stop offset="100%" stop-color="#CBD5E1" />
-      <animateTransform attributeName="gradientTransform" type="translate" values="-460 0; 460 0; -460 0" dur="7s" repeatCount="indefinite" />
+    <!-- Top edge specular glint -->
+    <linearGradient id="topGlint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#E6EDF3" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E6EDF3" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#E6EDF3" stop-opacity="0" />
     </linearGradient>
 
-    <!-- Wave fills -->
-    <linearGradient id="waveGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.28" />
-      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.28" />
-    </linearGradient>
-    <linearGradient id="waveGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0284C7" stop-opacity="0.28" />
-      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.26" />
-      <stop offset="100%" stop-color="#0284C7" stop-opacity="0.28" />
-    </linearGradient>
-    <linearGradient id="waveGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.30" />
-      <stop offset="50%" stop-color="#0EA5E9" stop-opacity="0.22" />
-      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.30" />
-    </linearGradient>
-
-    <!-- Filters -->
-    <filter id="orbBlur" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="40" />
-    </filter>
-    <filter id="nameGlow" x="-25%" y="-60%" width="150%" height="220%">
-      <feGaussianBlur stdDeviation="10" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-      </feMerge>
-    </filter>
-    <filter id="nodeGlow" x="-120%" y="-120%" width="340%" height="340%">
-      <feGaussianBlur stdDeviation="2.5" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-    <filter id="bracketGlow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="2" result="blur" />
-      <feMerge>
-        <feMergeNode in="blur" />
-        <feMergeNode in="SourceGraphic" />
-      </feMerge>
-    </filter>
-
-    <!-- Card clip path -->
-    <clipPath id="cardClip">
-      <rect x="16" y="14" width="1168" height="312" rx="20" ry="20" />
+    <clipPath id="frameClip">
+      <rect x="0.5" y="0.5" width="1199" height="279" rx="12" ry="12" />
     </clipPath>
-
-    <!-- Subtle grid pattern -->
-    <pattern id="techGrid" width="44" height="44" patternUnits="userSpaceOnUse">
-      <path d="M 44 0 L 0 0 0 44" fill="none" stroke="#38BDF8" stroke-opacity="0.16" stroke-width="0.7" />
-    </pattern>
   </defs>
 
   <style>
-    .display-name {
-      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 62px;
-      font-weight: 800;
-      letter-spacing: 1px;
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
     }
     .mono {
-      font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+      font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
     }
-    .pill-status {
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 1.6px;
-      fill: #E0F2FE;
-    }
-    .ticker-text {
-      font-size: 16px;
+    .eyebrow {
+      font-size: 11px;
       font-weight: 500;
-      fill: #CBD5E1;
+      letter-spacing: 0.16em;
+      fill: #7D8590;
     }
-    .ticker-prompt {
-      fill: #22D3EE;
-      font-weight: 700;
-    }
-    .ticker-key {
-      fill: #A78BFA;
+    .display-name {
+      font-size: 60px;
       font-weight: 600;
+      letter-spacing: -0.035em;
     }
-    .tech-pill-text {
+    .statement {
+      font-size: 18.5px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      fill: #8B949E;
+    }
+    .focus-line {
       font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      fill: #E2E8F0;
-    }
-
-    /* Non-overlapping 20s cycling terminal ticker (5 lines x 4s slot) */
-    .ticker-line {
+      font-weight: 400;
+      letter-spacing: 0.02em;
+      fill: #6E7681;
       opacity: 0;
-      transform-box: fill-box;
-      transform-origin: center;
     }
-    .t1 { animation: cycleLine 20s linear 0s infinite; }
-    .t2 { animation: cycleLine 20s linear 4s infinite; }
-    .t3 { animation: cycleLine 20s linear 8s infinite; }
-    .t4 { animation: cycleLine 20s linear 12s infinite; }
-    .t5 { animation: cycleLine 20s linear 16s infinite; }
-
-    @keyframes cycleLine {
-      0%      { opacity: 0; transform: translateY(6px); }
-      2.5%    { opacity: 1; transform: translateY(0px); }
-      17%     { opacity: 1; transform: translateY(0px); }
-      19.5%   { opacity: 0; transform: translateY(-6px); }
-      100%    { opacity: 0; transform: translateY(-6px); }
+    .meta {
+      font-size: 11.5px;
+      font-weight: 400;
+      fill: #6E7681;
     }
 
-    /* Blinking cursor */
-    .cursor {
-      fill: #22D3EE;
-      animation: blinkCursor 1s steps(1, end) infinite;
-    }
-    @keyframes blinkCursor {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+    /* Strictly mutually exclusive 20s cycle (4s slot each, 0.3s blank gap between lines).
+       Negative delays ensure line 1 is cleanly visible at t=0 for static thumbnails. */
+    .f1 { animation: focusCycle 20s ease-in-out -0.5s infinite; }
+    .f2 { animation: focusCycle 20s ease-in-out -16.5s infinite; }
+    .f3 { animation: focusCycle 20s ease-in-out -12.5s infinite; }
+    .f4 { animation: focusCycle 20s ease-in-out -8.5s infinite; }
+    .f5 { animation: focusCycle 20s ease-in-out -4.5s infinite; }
+
+    @keyframes focusCycle {
+      0%     { opacity: 0; transform: translateY(3px); }
+      2%     { opacity: 1; transform: translateY(0px); }
+      16%    { opacity: 1; transform: translateY(0px); }
+      18.5%  { opacity: 0; transform: translateY(-3px); }
+      100%   { opacity: 0; transform: translateY(-3px); }
     }
 
-    /* Floating tech pills */
-    .pill-bob-1 { animation: bob 4.2s ease-in-out 0s infinite; }
-    .pill-bob-2 { animation: bob 4.6s ease-in-out -0.9s infinite; }
-    .pill-bob-3 { animation: bob 4.0s ease-in-out -1.8s infinite; }
-    .pill-bob-4 { animation: bob 4.8s ease-in-out -2.6s infinite; }
-    .pill-bob-5 { animation: bob 4.4s ease-in-out -3.4s infinite; }
-    @keyframes bob {
-      0%, 100% { transform: translateY(-3px); }
-      50%      { transform: translateY(3px); }
-    }
-
-    /* Corner HUD brackets gentle pulse */
-    .hud-bracket {
-      animation: bracketPulse 4.5s ease-in-out infinite;
-    }
-    @keyframes bracketPulse {
-      0%, 100% { opacity: 0.48; }
-      50%      { opacity: 1; }
-    }
-
-    /* Neural line pulse */
-    .nline-a { animation: pulseLine 6s ease-in-out 0s infinite; }
-    .nline-b { animation: pulseLine 7.5s ease-in-out -2.1s infinite; }
-    .nline-c { animation: pulseLine 5.5s ease-in-out -3.4s infinite; }
-    @keyframes pulseLine {
-      0%, 100% { opacity: 0.14; }
-      50%      { opacity: 0.52; }
-    }
-
-    /* Reduced motion accessibility: pause animations, keep content crisp and visible */
     @media (prefers-reduced-motion: reduce) {
-      .ticker-line, .cursor, .pill-bob-1, .pill-bob-2, .pill-bob-3,
-      .pill-bob-4, .pill-bob-5, .hud-bracket, .nline-a, .nline-b, .nline-c {
-        animation: none !important;
-      }
-      .t1 { opacity: 1 !important; transform: none !important; }
-      .t2, .t3, .t4, .t5 { opacity: 0 !important; }
-      .cursor { opacity: 1 !important; }
-      .hud-bracket { opacity: 0.85 !important; }
+      .f1, .f2, .f3, .f4, .f5 { animation: none !important; }
+      .f1 { opacity: 1 !important; transform: none !important; }
+      .f2, .f3, .f4, .f5 { opacity: 0 !important; }
     }
   </style>
 
-  <!-- Outer subtle background (transparent corners outside rounded card) -->
-  <g clip-path="url(#cardClip)">
-    <!-- Base fill -->
-    <rect x="16" y="14" width="1168" height="312" fill="url(#bgGrad)" />
+  <!-- Clipped internal layers -->
+  <g clip-path="url(#frameClip)">
+    <!-- Base surface + subtle right ambient wash -->
+    <rect x="0.5" y="0.5" width="1199" height="279" rx="12" ry="12" fill="url(#surfaceGrad)" />
+    <rect x="0.5" y="0.5" width="1199" height="279" fill="url(#ambientWash)" />
 
-    <!-- Layer 1: Drifting Aurora Gradient Orbs -->
-    <g filter="url(#orbBlur)">
-      <ellipse cx="260" cy="95" rx="260" ry="135" fill="url(#orbCyan)">
-        <animateTransform attributeName="transform" type="translate" values="-30 -10; 48 26; -10 18; -30 -10" dur="14s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.65;0.9;0.58;0.65" dur="14s" repeatCount="indefinite" />
-      </ellipse>
-      <ellipse cx="940" cy="110" rx="280" ry="145" fill="url(#orbViolet)">
-        <animateTransform attributeName="transform" type="translate" values="25 10; -52 -20; 10 24; 25 10" dur="17s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.6;0.88;0.55;0.6" dur="17s" repeatCount="indefinite" />
-      </ellipse>
-      <ellipse cx="600" cy="240" rx="310" ry="130" fill="url(#orbIndigo)">
-        <animateTransform attributeName="transform" type="translate" values="-40 0; 45 -18; -15 12; -40 0" dur="19s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.5;0.78;0.48;0.5" dur="19s" repeatCount="indefinite" />
-      </ellipse>
-      <ellipse cx="830" cy="255" rx="230" ry="110" fill="url(#orbBlue)">
-        <animateTransform attributeName="transform" type="translate" values="20 -12; -35 16; 20 -12" dur="13s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.45;0.75;0.45" dur="13s" repeatCount="indefinite" />
-      </ellipse>
-    </g>
+    <!-- Layer 1: Fine architectural dot matrix masked around right side -->
+    <rect x="0" y="0" width="1200" height="280" fill="url(#dotMatrix)" mask="url(#dotMask)" />
 
-    <!-- Layer 2: Perspective Tech Grid + Vignette Mask -->
-    <g mask="url(#gridMask)">
-      <rect x="16" y="14" width="1168" height="312" fill="url(#techGrid)" />
-      <!-- Subtle perspective horizon lines at bottom -->
-      <line x1="16" y1="258" x2="1184" y2="258" stroke="#22D3EE" stroke-opacity="0.14" stroke-width="0.8" />
-      <line x1="16" y1="286" x2="1184" y2="286" stroke="#22D3EE" stroke-opacity="0.10" stroke-width="0.8" />
-      <line x1="600" y1="14" x2="120" y2="326" stroke="#6366F1" stroke-opacity="0.10" stroke-width="0.7" />
-      <line x1="600" y1="14" x2="340" y2="326" stroke="#6366F1" stroke-opacity="0.09" stroke-width="0.7" />
-      <line x1="600" y1="14" x2="860" y2="326" stroke="#6366F1" stroke-opacity="0.09" stroke-width="0.7" />
-      <line x1="600" y1="14" x2="1080" y2="326" stroke="#6366F1" stroke-opacity="0.10" stroke-width="0.7" />
-    </g>
+    <!-- Layer 2: Whisper-soft right-side orbital dial (cx=1020, cy=132, clear of left text) -->
+    <g transform="translate(1020, 132)">
+      <!-- Subtle center crosshair hairline ticks -->
+      <g stroke="#8B949E" stroke-opacity="0.14" stroke-width="0.75">
+        <line x1="-10" y1="0" x2="-4" y2="0" />
+        <line x1="4" y1="0" x2="10" y2="0" />
+        <line x1="0" y1="-10" x2="0" y2="-4" />
+        <line x1="0" y1="4" x2="0" y2="10" />
+      </g>
 
-    <!-- Layer 3: Animated Neural-Network Constellation (left & right flanks framing hero text) -->
-    <g stroke-width="0.9" fill="none">
-      <!-- Left flank edges -->
-      <line class="nline-a" x1="68" y1="78" x2="152" y2="118" stroke="#22D3EE" />
-      <line class="nline-b" x1="152" y1="118" x2="236" y2="72" stroke="#6366F1" />
-      <line class="nline-c" x1="152" y1="118" x2="114" y2="196" stroke="#22D3EE" />
-      <line class="nline-a" x1="152" y1="118" x2="228" y2="188" stroke="#A855F7" />
-      <line class="nline-b" x1="236" y1="72" x2="318" y2="122" stroke="#22D3EE" />
-      <line class="nline-c" x1="228" y1="188" x2="318" y2="122" stroke="#6366F1" />
-      <line class="nline-a" x1="114" y1="196" x2="196" y2="254" stroke="#6366F1" />
-      <line class="nline-b" x1="228" y1="188" x2="196" y2="254" stroke="#22D3EE" />
-      <line class="nline-c" x1="68" y1="78" x2="88" y2="154" stroke="#A855F7" />
-      <line class="nline-a" x1="88" y1="154" x2="114" y2="196" stroke="#22D3EE" />
-      <line class="nline-b" x1="236" y1="72" x2="288" y2="48" stroke="#A855F7" />
-      <line class="nline-c" x1="228" y1="188" x2="278" y2="246" stroke="#6366F1" />
+      <!-- Three concentric hairline rings -->
+      <circle r="105" fill="none" stroke="#8B949E" stroke-width="0.75" stroke-opacity="0.13" />
+      <circle r="158" fill="none" stroke="#8B949E" stroke-width="0.75" stroke-opacity="0.09" />
+      <circle r="212" fill="none" stroke="#8B949E" stroke-width="0.75" stroke-opacity="0.05" />
 
-      <!-- Right flank edges -->
-      <line class="nline-b" x1="1132" y1="76" x2="1044" y2="118" stroke="#A855F7" />
-      <line class="nline-a" x1="1044" y1="118" x2="960" y2="70" stroke="#22D3EE" />
-      <line class="nline-c" x1="1044" y1="118" x2="1088" y2="194" stroke="#6366F1" />
-      <line class="nline-b" x1="1044" y1="118" x2="968" y2="186" stroke="#22D3EE" />
-      <line class="nline-a" x1="960" y1="70" x2="886" y2="116" stroke="#A855F7" />
-      <line class="nline-c" x1="968" y1="186" x2="886" y2="116" stroke="#22D3EE" />
-      <line class="nline-b" x1="1088" y1="194" x2="1006" y2="252" stroke="#A855F7" />
-      <line class="nline-a" x1="968" y1="186" x2="1006" y2="252" stroke="#6366F1" />
-      <line class="nline-c" x1="1132" y1="76" x2="1116" y2="148" stroke="#22D3EE" />
-      <line class="nline-b" x1="1116" y1="148" x2="1088" y2="194" stroke="#A855F7" />
-      <line class="nline-a" x1="960" y1="70" x2="914" y2="46" stroke="#6366F1" />
-      <line class="nline-c" x1="968" y1="186" x2="924" y2="244" stroke="#22D3EE" />
-    </g>
-
-    <!-- 20 Glowing Neural Nodes -->
-    <g filter="url(#nodeGlow)">
-      <!-- Left 10 nodes -->
-      <circle cx="68" cy="78" r="2.8" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.45;1;0.45" dur="4.2s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; 3 5; 0 0" dur="8s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="152" cy="118" r="3.4" fill="#6366F1">
-        <animate attributeName="opacity" values="0.6;1;0.6" dur="5.1s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; -3 -4; 0 0" dur="9s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="236" cy="72" r="2.6" fill="#A855F7">
-        <animate attributeName="opacity" values="0.4;0.95;0.4" dur="3.8s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; 4 -3; 0 0" dur="7.5s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="288" cy="48" r="2.0" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.35;0.9;0.35" dur="4.9s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="318" cy="122" r="2.4" fill="#38BDF8">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="5.6s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; -4 3; 0 0" dur="10s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="88" cy="154" r="2.2" fill="#A855F7">
-        <animate attributeName="opacity" values="0.4;0.9;0.4" dur="4.4s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="114" cy="196" r="3.0" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="6.0s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; 4 -4; 0 0" dur="8.5s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="228" cy="188" r="3.2" fill="#818CF8">
-        <animate attributeName="opacity" values="0.55;1;0.55" dur="4.7s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; -3 4; 0 0" dur="9.5s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="196" cy="254" r="2.5" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.4;0.95;0.4" dur="5.3s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="278" cy="246" r="2.1" fill="#C084FC">
-        <animate attributeName="opacity" values="0.35;0.85;0.35" dur="4.0s" repeatCount="indefinite" />
+      <!-- Slowly rotating dashed outer arc (85s) -->
+      <circle r="212" fill="none" stroke="#E6EDF3" stroke-width="0.75" stroke-opacity="0.16" stroke-dasharray="140 1192">
+        <animateTransform attributeName="transform" type="rotate" values="0; 360" dur="85s" repeatCount="indefinite" />
       </circle>
 
-      <!-- Right 10 nodes -->
-      <circle cx="1132" cy="76" r="2.8" fill="#A855F7">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="4.6s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; -3 5; 0 0" dur="8.2s" repeatCount="indefinite" />
+      <!-- Opposite-direction dashed inner arc (120s) -->
+      <circle r="105" fill="none" stroke="#E6EDF3" stroke-width="0.75" stroke-opacity="0.16" stroke-dasharray="90 570">
+        <animateTransform attributeName="transform" type="rotate" values="360; 0" dur="120s" repeatCount="indefinite" />
       </circle>
-      <circle cx="1044" cy="118" r="3.4" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.6;1;0.6" dur="5.4s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; 3 -4; 0 0" dur="9.2s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="960" cy="70" r="2.6" fill="#6366F1">
-        <animate attributeName="opacity" values="0.4;0.95;0.4" dur="3.9s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; -4 -3; 0 0" dur="7.8s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="914" cy="46" r="2.0" fill="#A855F7">
-        <animate attributeName="opacity" values="0.35;0.9;0.35" dur="5.0s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="886" cy="116" r="2.4" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.45;1;0.45" dur="5.8s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; 4 3; 0 0" dur="10.2s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1116" cy="148" r="2.2" fill="#38BDF8">
-        <animate attributeName="opacity" values="0.4;0.9;0.4" dur="4.1s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1088" cy="194" r="3.0" fill="#818CF8">
-        <animate attributeName="opacity" values="0.5;1;0.5" dur="6.2s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; -4 -4; 0 0" dur="8.7s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="968" cy="186" r="3.2" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.55;1;0.55" dur="4.8s" repeatCount="indefinite" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; 3 4; 0 0" dur="9.7s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="1006" cy="252" r="2.5" fill="#C084FC">
-        <animate attributeName="opacity" values="0.4;0.95;0.4" dur="5.2s" repeatCount="indefinite" />
-      </circle>
-      <circle cx="924" cy="244" r="2.1" fill="#22D3EE">
-        <animate attributeName="opacity" values="0.35;0.85;0.35" dur="4.3s" repeatCount="indefinite" />
-      </circle>
-    </g>
 
-    <!-- Layer 4: Diagonal Glass Light-Sheen Sweep -->
-    <g transform="skewX(-22)">
-      <rect x="-320" y="0" width="220" height="360" fill="url(#sheenGrad)">
-        <animate attributeName="x" values="-360; 1560" dur="7.5s" repeatCount="indefinite" />
-      </rect>
-    </g>
-
-    <!-- Layer 9: Seamless Multi-Layer Animated Waves (double-wide 2400px, shift exact -1200px) -->
-    <g>
-      <!-- Wave 1 (Indigo/Violet back layer) -->
-      <path d="M 0 282 C 150 264, 150 264, 300 282 C 450 300, 450 300, 600 282 C 750 264, 750 264, 900 282 C 1050 300, 1050 300, 1200 282 C 1350 264, 1350 264, 1500 282 C 1650 300, 1650 300, 1800 282 C 1950 264, 1950 264, 2100 282 C 2250 300, 2250 300, 2400 282 L 2400 340 L 0 340 Z" fill="url(#waveGrad1)">
-        <animateTransform attributeName="transform" type="translate" values="0 0; -1200 0" dur="16s" repeatCount="indefinite" />
-      </path>
-
-      <!-- Wave 2 (Blue/Indigo mid layer + glowing crest) -->
+      <!-- Single crisp silver dot smoothly orbiting the r=158 ring (36s) -->
       <g>
-        <path d="M 0 296 C 150 312, 150 312, 300 296 C 450 280, 450 280, 600 296 C 750 312, 750 312, 900 296 C 1050 280, 1050 280, 1200 296 C 1350 312, 1350 312, 1500 296 C 1650 280, 1650 280, 1800 296 C 1950 312, 1950 312, 2100 296 C 2250 280, 2250 280, 2400 296 L 2400 340 L 0 340 Z" fill="url(#waveGrad2)" />
-        <path d="M 0 296 C 150 312, 150 312, 300 296 C 450 280, 450 280, 600 296 C 750 312, 750 312, 900 296 C 1050 280, 1050 280, 1200 296 C 1350 312, 1350 312, 1500 296 C 1650 280, 1650 280, 1800 296 C 1950 312, 1950 312, 2100 296 C 2250 280, 2250 280, 2400 296" fill="none" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1.2" />
-        <animateTransform attributeName="transform" type="translate" values="-1200 0; 0 0" dur="13s" repeatCount="indefinite" />
-      </g>
-
-      <!-- Wave 3 (Cyan front layer + crisp glowing crest, period 400 x 3 = 1200) -->
-      <g>
-        <path d="M 0 308 C 100 294, 100 294, 200 308 C 300 322, 300 322, 400 308 C 500 294, 500 294, 600 308 C 700 322, 700 322, 800 308 C 900 294, 900 294, 1000 308 C 1100 322, 1100 322, 1200 308 C 1300 294, 1300 294, 1400 308 C 1500 322, 1500 322, 1600 308 C 1700 294, 1700 294, 1800 308 C 1900 322, 1900 322, 2000 308 C 2100 294, 2100 294, 2200 308 C 2300 322, 2300 322, 2400 308 L 2400 340 L 0 340 Z" fill="url(#waveGrad3)" />
-        <path d="M 0 308 C 100 294, 100 294, 200 308 C 300 322, 300 322, 400 308 C 500 294, 500 294, 600 308 C 700 322, 700 322, 800 308 C 900 294, 900 294, 1000 308 C 1100 322, 1100 322, 1200 308 C 1300 294, 1300 294, 1400 308 C 1500 322, 1500 322, 1600 308 C 1700 294, 1700 294, 1800 308 C 1900 322, 1900 322, 2000 308 C 2100 294, 2100 294, 2200 308 C 2300 322, 2300 322, 2400 308" fill="none" stroke="#22D3EE" stroke-opacity="0.58" stroke-width="1.4" />
-        <animateTransform attributeName="transform" type="translate" values="0 0; -1200 0" dur="10s" repeatCount="indefinite" />
+        <circle cx="158" cy="0" r="2" fill="#E6EDF3" fill-opacity="0.5" />
+        <animateTransform attributeName="transform" type="rotate" values="-40; 320" dur="36s" repeatCount="indefinite" />
       </g>
     </g>
 
-    <!-- Corner HUD Brackets inside clipped card -->
-    <g class="hud-bracket" filter="url(#bracketGlow)" fill="none" stroke="#22D3EE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-      <!-- Top-left -->
-      <path d="M 38 62 L 38 38 L 62 38" />
-      <!-- Top-right -->
-      <path d="M 1138 38 L 1162 38 L 1162 62" />
-      <!-- Bottom-left -->
-      <path d="M 38 278 L 38 302 L 62 302" stroke="#A855F7" />
-      <!-- Bottom-right -->
-      <path d="M 1138 302 L 1162 302 L 1162 278" stroke="#A855F7" />
-    </g>
+    <!-- Layer 3: Single top-edge specular glint -->
+    <rect x="-260" y="0.5" width="240" height="1" fill="url(#topGlint)">
+      <animate attributeName="x" values="-260; 1240; 1240" keyTimes="0; 0.28; 1" dur="11s" repeatCount="indefinite" />
+    </rect>
 
-    <!-- Layer 5: Pulsing Top Status Pill (respecting user's edit: no CGPA) -->
+    <!-- Foreground editorial typography (strict left grid x=64, right edge x=1136) -->
+    <!-- Top eyebrow row -->
+    <text class="mono eyebrow" x="64" y="56">SOFTWARE ENGINEER  ·  B.TECH CSE</text>
+    <text class="mono eyebrow" x="1136" y="56" text-anchor="end">CHENNAI, IN</text>
+
+    <!-- Display name with subtle metallic off-white sheen -->
+    <text class="sans display-name" x="64" y="136" fill="url(#nameSheen)">Kanishk Upadhyay</text>
+
+    <!-- Primary statement -->
+    <text class="sans statement" x="64" y="172">Full-stack systems, generative AI, and edge inference.</text>
+
+    <!-- Quiet cycling focus line (plain inline text, zero border/box, 620+ LC) -->
     <g>
-      <rect x="408" y="44" width="384" height="30" rx="15" ry="15" fill="#0F172A" fill-opacity="0.68" stroke="#22D3EE" stroke-opacity="0.38" stroke-width="1" />
-      <!-- Radar pulse ring -->
-      <circle cx="431" cy="59" r="4" fill="none" stroke="#34D399" stroke-width="1.5">
-        <animate attributeName="r" values="3.5;11" dur="2.2s" repeatCount="indefinite" />
-        <animate attributeName="opacity" values="0.9;0" dur="2.2s" repeatCount="indefinite" />
-      </circle>
-      <!-- Solid radar dot -->
-      <circle cx="431" cy="59" r="3.8" fill="#34D399">
-        <animate attributeName="opacity" values="0.8;1;0.8" dur="2.2s" repeatCount="indefinite" />
-      </circle>
-      <text class="mono pill-status" x="610" y="63" text-anchor="middle">B.TECH CSE · SRM KTR · EX-IIT INDORE</text>
+      <text class="mono focus-line f1" x="64" y="203">RAG &amp; LLM pipelines  —  Ollama, Qdrant, FastAPI</text>
+      <text class="mono focus-line f2" x="64" y="203">Real-time edge AI  —  YOLOv8 &amp; PyQt5 (IIT Indore)</text>
+      <text class="mono focus-line f3" x="64" y="203">Full-stack platforms  —  React, Node.js, MongoDB</text>
+      <text class="mono focus-line f4" x="64" y="203">Containerized systems  —  Docker &amp; GitHub Actions</text>
+      <text class="mono focus-line f5" x="64" y="203">Problem solving  —  620+ LeetCode in Java</text>
     </g>
 
-    <!-- Layer 6: Shimmering Neon Display Name -->
-    <g>
-      <!-- Soft glow halo -->
-      <text class="display-name" x="600" y="142" text-anchor="middle" fill="url(#nameGlowGrad)" filter="url(#nameGlow)">
-        Kanishk Upadhyay
-        <animate attributeName="opacity" values="0.45;0.74;0.45" dur="4.8s" repeatCount="indefinite" />
-      </text>
-      <!-- Sharp foreground shimmering text -->
-      <text class="display-name" x="600" y="142" text-anchor="middle" fill="url(#nameShimmerGrad)">Kanishk Upadhyay</text>
-    </g>
-
-    <!-- Layer 7: Integrated Cycling Terminal Ticker (5 non-overlapping lines, 620+ LC) -->
-    <g>
-      <rect x="308" y="164" width="584" height="38" rx="11" ry="11" fill="#0B1120" fill-opacity="0.72" stroke="#6366F1" stroke-opacity="0.42" stroke-width="1" />
-
-      <text class="mono ticker-text ticker-line t1" x="600" y="188" text-anchor="middle" xml:space="preserve"><tspan class="ticker-prompt">$</tspan> <tspan class="ticker-key">stack</tspan> &gt; Full-Stack Web Apps (MERN · FastAPI)<tspan class="cursor">_</tspan></text>
-      <text class="mono ticker-text ticker-line t2" x="600" y="188" text-anchor="middle" xml:space="preserve"><tspan class="ticker-prompt">$</tspan> <tspan class="ticker-key">build</tspan> &gt; Generative AI &amp; RAG Pipelines<tspan class="cursor">_</tspan></text>
-      <text class="mono ticker-text ticker-line t3" x="600" y="188" text-anchor="middle" xml:space="preserve"><tspan class="ticker-prompt">$</tspan> <tspan class="ticker-key">edge </tspan> &gt; Real-Time YOLOv8 &amp; Computer Vision<tspan class="cursor">_</tspan></text>
-      <text class="mono ticker-text ticker-line t4" x="600" y="188" text-anchor="middle" xml:space="preserve"><tspan class="ticker-prompt">$</tspan> <tspan class="ticker-key">ops  </tspan> &gt; Docker &amp; Containerized Systems<tspan class="cursor">_</tspan></text>
-      <text class="mono ticker-text ticker-line t5" x="600" y="188" text-anchor="middle" xml:space="preserve"><tspan class="ticker-prompt">$</tspan> <tspan class="ticker-key">dsa  </tspan> &gt; 620+ LeetCode Problems in Java<tspan class="cursor">_</tspan></text>
-    </g>
-
-    <!-- Layer 8: Floating Glass Tech Pills (mathematically centered at x=600) -->
-    <g>
-      <g class="pill-bob-1">
-        <rect x="309" y="222" width="108" height="28" rx="14" ry="14" fill="#0F172A" fill-opacity="0.62" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1" />
-        <text class="mono tech-pill-text" x="363" y="240" text-anchor="middle">Full-Stack</text>
-      </g>
-      <g class="pill-bob-2">
-        <rect x="431" y="222" width="126" height="28" rx="14" ry="14" fill="#0F172A" fill-opacity="0.62" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1" />
-        <text class="mono tech-pill-text" x="494" y="240" text-anchor="middle">Generative AI</text>
-      </g>
-      <g class="pill-bob-3">
-        <rect x="571" y="222" width="92" height="28" rx="14" ry="14" fill="#0F172A" fill-opacity="0.62" stroke="#6366F1" stroke-opacity="0.48" stroke-width="1" />
-        <text class="mono tech-pill-text" x="617" y="240" text-anchor="middle">Edge AI</text>
-      </g>
-      <g class="pill-bob-4">
-        <rect x="677" y="222" width="90" height="28" rx="14" ry="14" fill="#0F172A" fill-opacity="0.62" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1" />
-        <text class="mono tech-pill-text" x="722" y="240" text-anchor="middle">Docker</text>
-      </g>
-      <g class="pill-bob-5">
-        <rect x="781" y="222" width="110" height="28" rx="14" ry="14" fill="#0F172A" fill-opacity="0.62" stroke="#A855F7" stroke-opacity="0.45" stroke-width="1" />
-        <text class="mono tech-pill-text" x="836" y="240" text-anchor="middle">Java · DSA</text>
-      </g>
-    </g>
+    <!-- Bottom hairline & metadata bar (respecting user's edit: no CGPA) -->
+    <line x1="64" y1="234" x2="1136" y2="234" stroke="#21262D" stroke-width="1" />
+    <text class="mono meta" x="64" y="258">SRM Kattankulathur  ·  Ex-IIT Indore</text>
+    <text class="mono meta" x="1136" y="258" text-anchor="end">Full-Stack  ·  Gen AI  ·  Edge AI  ·  Docker  ·  Java</text>
   </g>
 
-  <!-- Animated Gradient Card Border (outside clip so stroke is crisp) -->
-  <rect x="16" y="14" width="1168" height="312" rx="20" ry="20" fill="none" stroke="url(#borderGrad)" stroke-width="1.8" stroke-opacity="0.85" />
+  <!-- Crisp 1px outer frame -->
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1" />
 </svg>
