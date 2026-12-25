@@ -5,16 +5,7 @@
 <br />
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/kanishk-upadhyay-151560335/">
-    <img src="https://img.shields.io/badge/LinkedIn-Connect-5DA9F6?style=flat-square&amp;labelColor=131822" alt="LinkedIn" />
-  </a>
-  <a href="https://leetcode.com/u/Kanishk_Upadhyay/">
-    <img src="https://img.shields.io/badge/LeetCode-620%2B_Solved-E6A95F?style=flat-square&amp;labelColor=131822&amp;logo=leetcode&amp;logoColor=E6A95F" alt="LeetCode 620+ Solved" />
-  </a>
-  <a href="mailto:kanishk.upadhyay2006@gmail.com">
-    <img src="https://img.shields.io/badge/Email-kanishk.upadhyay2006%40gmail.com-46C69E?style=flat-square&amp;labelColor=131822&amp;logo=gmail&amp;logoColor=46C69E" alt="Email" />
-  </a>
-  <img src="https://komarev.com/ghpvc/?username=kanishkupadhyay1&amp;label=Profile+Views&amp;color=9B8AFB&amp;labelColor=131822&amp;style=flat-square" alt="Profile Views" />
+  <a href="https://www.linkedin.com/in/kanishk-upadhyay-151560335/"><img src="https://img.shields.io/badge/LinkedIn-Connect-5DA9F6?style=flat-square&amp;labelColor=131822" alt="LinkedIn" /></a>&nbsp;&nbsp;<a href="https://leetcode.com/u/Kanishk_Upadhyay/"><img src="https://img.shields.io/badge/LeetCode-620%2B_Solved-E6A95F?style=flat-square&amp;labelColor=131822&amp;logo=leetcode&amp;logoColor=E6A95F" alt="LeetCode 620+ Solved" /></a>&nbsp;&nbsp;<a href="mailto:kanishk.upadhyay2006@gmail.com"><img src="https://img.shields.io/badge/Email-kanishk.upadhyay2006%40gmail.com-46C69E?style=flat-square&amp;labelColor=131822&amp;logo=gmail&amp;logoColor=46C69E" alt="Email" /></a>&nbsp;&nbsp;<img src="https://komarev.com/ghpvc/?username=kanishkupadhyay1&amp;label=Profile+Views&amp;color=9B8AFB&amp;labelColor=131822&amp;style=flat-square" alt="Profile Views" />
 </p>
 
 </div>

@@ -2,64 +2,95 @@
   <title id="footer-title">Footer</title>
 
   <defs>
-    <!-- Soft cobalt-amber ambient hint -->
-    <radialGradient id="fGlowCobalt" cx="12%" cy="50%" r="32%">
-      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
-    </radialGradient>
-    <radialGradient id="fGlowAmber" cx="88%" cy="50%" r="32%">
-      <stop offset="0%" stop-color="#E6A95F" stop-opacity="0.06" />
-      <stop offset="100%" stop-color="#0D1117" stop-opacity="0" />
-    </radialGradient>
-
-    <!-- Soft 4-color top gradient hairline -->
-    <linearGradient id="topHairline" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.45" />
-      <stop offset="33%" stop-color="#9B8AFB" stop-opacity="0.45" />
-      <stop offset="66%" stop-color="#46C69E" stop-opacity="0.45" />
-      <stop offset="100%" stop-color="#E6A95F" stop-opacity="0.45" />
-    </linearGradient>
-    <linearGradient id="fGlint" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0" />
-      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
+    <linearGradient id="fBase" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0A0E16"/>
+      <stop offset="50%" stop-color="#0B101A"/>
+      <stop offset="100%" stop-color="#0D1117"/>
     </linearGradient>
 
+    <radialGradient id="fAuroraC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fAuroraI" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fAuroraE" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fAuroraA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="fSpecFlow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2400" y2="0">
+      <stop offset="0%"    stop-color="#60A5FA"/>
+      <stop offset="12.5%" stop-color="#A78BFA"/>
+      <stop offset="25%"   stop-color="#34D399"/>
+      <stop offset="37.5%" stop-color="#FBBF24"/>
+      <stop offset="50%"   stop-color="#60A5FA"/>
+      <stop offset="62.5%" stop-color="#A78BFA"/>
+      <stop offset="75%"   stop-color="#34D399"/>
+      <stop offset="87.5%" stop-color="#FBBF24"/>
+      <stop offset="100%"  stop-color="#60A5FA"/>
+      <animateTransform attributeName="gradientTransform" type="translate" values="0 0; -1200 0" dur="8s" repeatCount="indefinite"/>
+    </linearGradient>
+
+    <filter id="fBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="40"/>
+    </filter>
+    <filter id="fSpecGlow" x="-5%" y="-250%" width="110%" height="600%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
     <clipPath id="footerClip">
-      <rect x="0.5" y="0.5" width="1199" height="75" rx="14" ry="14" />
+      <rect x="1" y="1" width="1198" height="74" rx="14" ry="14"/>
     </clipPath>
   </defs>
 
   <style>
     .f-name {
       font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
-      font-size: 13.5px;
-      font-weight: 600;
-      fill: #F3F4F6;
+      font-size: 14px;
+      font-weight: 650;
+      fill: #F8FAFC;
     }
     .f-meta {
       font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
       font-size: 10.5px;
-      font-weight: 400;
+      font-weight: 500;
       letter-spacing: 0.14em;
-      fill: #8B949E;
+      fill: #CBD5E1;
     }
   </style>
 
   <g clip-path="url(#footerClip)">
-    <rect x="0.5" y="0.5" width="1199" height="75" rx="14" ry="14" fill="#0D1117" />
-    <rect x="0.5" y="0.5" width="1199" height="75" fill="url(#fGlowCobalt)" />
-    <rect x="0.5" y="0.5" width="1199" height="75" fill="url(#fGlowAmber)" />
+    <rect x="1" y="1" width="1198" height="74" rx="14" ry="14" fill="url(#fBase)"/>
 
-    <!-- Top 4-color gradient hairline + calm specular glint -->
-    <rect x="0" y="0.5" width="1200" height="1.2" fill="url(#topHairline)" />
-    <rect x="-220" y="0.5" width="200" height="1.2" fill="url(#fGlint)">
-      <animate attributeName="x" values="-220; 1240; 1240" keyTimes="0; 0.26; 1" dur="14s" repeatCount="indefinite" />
-    </rect>
+    <!-- Drifting rich ambient glow along center/right -->
+    <g filter="url(#fBlur)">
+      <ellipse cx="620" cy="40" rx="220" ry="60" fill="url(#fAuroraC)">
+        <animateTransform attributeName="transform" type="translate" values="-80 0; 90 0; -80 0" dur="14s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="820" cy="40" rx="210" ry="58" fill="url(#fAuroraI)">
+        <animateTransform attributeName="transform" type="translate" values="60 0; -100 0; 60 0" dur="17s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="980" cy="40" rx="190" ry="54" fill="url(#fAuroraE)">
+        <animateTransform attributeName="transform" type="translate" values="-50 0; 65 0; -50 0" dur="19s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="1110" cy="40" rx="180" ry="54" fill="url(#fAuroraA)">
+        <animateTransform attributeName="transform" type="translate" values="30 0; -70 0; 30 0" dur="16s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
 
-    <text class="f-name" x="56" y="45">Kanishk Upadhyay<tspan fill="#E6A95F">.</tspan></text>
+    <!-- Flowing 4-color top spectrum border with glow -->
+    <rect x="0" y="0" width="1200" height="5" fill="url(#fSpecFlow)" opacity="0.42" filter="url(#fSpecGlow)"/>
+    <rect x="0" y="1" width="1200" height="1.5" fill="url(#fSpecFlow)"/>
+
+    <text class="f-name" x="56" y="45">Kanishk Upadhyay<tspan fill="#FBBF24">.</tspan></text>
     <text class="f-meta" x="1144" y="45" text-anchor="end">ALWAYS BUILDING  ·  CHENNAI, INDIA</text>
   </g>
 
-  <rect x="0.5" y="0.5" width="1199" height="75" rx="14" ry="14" fill="none" stroke="#242B38" stroke-width="1" />
+  <rect x="1" y="1" width="1198" height="74" rx="14" ry="14" fill="none" stroke="#2A3342" stroke-width="1"/>
 </svg>
