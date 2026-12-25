@@ -5,7 +5,7 @@
 
 <!-- Typing SVG -->
 <a href="https://github.com/kanishkupadhyay1">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=900&color=58A6FF&center=true&vCenter=true&width=720&lines=B.Tech+CSE+%40+SRM+Kattankulathur;Ex-Summer+Intern+%40+IIT+Indore+(Edge+AI);Building+Full-Stack%2C+Gen+AI+%26+Dockerized+Systems;450%2B+DSA+Problems+Solved+on+LeetCode" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=900&color=58A6FF&center=true&vCenter=true&width=720&lines=B.Tech+CSE+%40+SRM+Kattankulathur;Ex-Summer+Intern+%40+IIT+Indore+(Edge+AI);Building+Full-Stack%2C+Gen+AI+%26+Dockerized+Systems;620%2B+DSA+Problems+Solved+on+LeetCode" alt="Typing SVG" />
 </a>
 
 <br />
@@ -16,7 +16,7 @@
     <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge" alt="LinkedIn" />
   </a>
   <a href="https://leetcode.com/u/Kanishk_Upadhyay/">
-    <img src="https://img.shields.io/badge/LeetCode-450%2B_Solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=0D1117" alt="LeetCode 450+ Solved" />
+    <img src="https://img.shields.io/badge/LeetCode-620%2B_Solved-FFA116?style=for-the-badge&logo=leetcode&logoColor=0D1117" alt="LeetCode 620+ Solved" />
   </a>
   <a href="mailto:kanishk.upadhyay2006@gmail.com">
     <img src="https://img.shields.io/badge/Email-kanishk.upadhyay2006%40gmail.com-58A6FF?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
@@ -35,7 +35,7 @@ Building scalable **full-stack applications**, **Generative AI / RAG pipelines**
 - 🎓 **Education:** B.Tech in Computer Science & Engineering, **SRM University, Kattankulathur** (2024–2028)
 - 💼 **Experience:** Summer Intern @ **IIT Indore** (Jun–Jul 2026) — developed an Edge AI Smoke & Fire Detection application using **YOLOv8** and **PyQt5** for real-time on-device inference, model performance optimization, and technical documentation
 - 🔭 **Current Focus:** Generative AI & RAG systems, containerized deployments with Docker, scalable backend architecture, and competitive DSA
-- 🏆 **Highlights:** **450+ LeetCode problems solved** · **Smart India Hackathon (SIH) 2025** & 5+ hackathons · **1st Prize, TechKnow 2024–25** (semiconductor working model exhibition, Dept. of Physics & Nanotechnology)
+- 🏆 **Highlights:** **620+ LeetCode problems solved** · **Smart India Hackathon (SIH) 2025** & 5+ hackathons · **1st Prize, TechKnow 2024–25** (semiconductor working model exhibition, Dept. of Physics & Nanotechnology)
 
 ---
 
@@ -60,7 +60,7 @@ Building scalable **full-stack applications**, **Generative AI / RAG pipelines**
 | **Solved IT!** | Full-stack DSA problem tracker & analyzer featuring JWT auth, 365-day GitHub-style heatmaps, topic tagging, deep analytics, and dark mode. | React · Node · Express · MongoDB | [Repo](https://github.com/kanishkupadhyay1/Solved-IT-) · [Live](https://solved-it.vercel.app) |
 | **SpeechHMM** | Spoken command recognition using Continuous Gaussian HMMs (MFCCs, Baum-Welch, Forward & Viterbi) on Google Speech Commands v0.02 with live browser mic input. | Python · NumPy · Web Audio | [Repo](https://github.com/kanishkupadhyay1/SpeechHMM) · [Live](https://speech-hmm.vercel.app) |
 | **Bicycle Rental Demand Prediction** | Hourly rental demand forecasting with Generalized Additive Models (GAM) on the UCI Bike Sharing Dataset, compared against ensemble ML baselines. | Python · GAM · FastAPI · React | [Repo](https://github.com/kanishkupadhyay1/AI-Based-Bicycle-Rental-Demand-Prediction) · [Live](https://ai-based-bicycle-rental-demand-pred.vercel.app) |
-| **LeetCode Solutions** | 450+ daily Java DSA solutions organized by pattern (arrays, strings, linked lists, trees, graphs, dynamic programming) with clean code & explanations. | Java · DSA | [Repo](https://github.com/kanishkupadhyay1/LeetCode_Solutions) · [Profile](https://leetcode.com/u/Kanishk_Upadhyay/) |
+| **LeetCode Solutions** | 620+ daily Java DSA solutions organized by pattern (arrays, strings, linked lists, trees, graphs, dynamic programming) with clean code & explanations. | Java · DSA | [Repo](https://github.com/kanishkupadhyay1/LeetCode_Solutions) · [Profile](https://leetcode.com/u/Kanishk_Upadhyay/) |
 
 ---
 
@@ -80,7 +80,7 @@ Building scalable **full-stack applications**, **Generative AI / RAG pipelines**
 - Data Structures & Algorithms (DSA) · Object-Oriented Programming (OOP) · Operating Systems (OS) · Database Management Systems (DBMS) · Artificial Intelligence (AI) · Artificial Intelligence of Things (AIoT)
 
 ### Achievements
-- **450+ LeetCode Problems Solved** across arrays, trees, graphs, and dynamic programming.
+- **620+ LeetCode Problems Solved** across arrays, trees, graphs, and dynamic programming.
 - **Smart India Hackathon (SIH) 2025** & **5+ hackathons** participated in building end-to-end engineering prototypes.
 - **1st Prize, TechKnow 2024–25** — Semiconductor working model exhibition, Dept. of Physics & Nanotechnology.
 
