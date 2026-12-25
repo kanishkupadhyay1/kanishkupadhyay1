@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 208" width="1200" height="208" role="img" aria-labelledby="ov-title ov-desc">
+  <title id="ov-title">GitHub Analytics — Overview</title>
+  <desc id="ov-desc">1-year GitHub contributions, current streak, longest streak, and stars across public repositories.</desc>
+
+  <defs>
+    <linearGradient id="ovBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10151D"/>
+      <stop offset="55%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <radialGradient id="ovCobalt" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ovIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ovAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ovDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="13" r="0.7" fill="#E6EDF3" fill-opacity="0.045"/>
+    </pattern>
+    <radialGradient id="ovDotMaskGrad" gradientUnits="userSpaceOnUse" cx="1100" cy="40" r="260">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="ovDotMask">
+      <rect x="820" y="0" width="380" height="208" fill="url(#ovDotMaskGrad)"/>
+    </mask>
+    <filter id="ovBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+    <clipPath id="ovClip">
+      <rect x="0.5" y="0.5" width="1199" height="207" rx="12" ry="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .hdr-l { font-size: 11.5px; font-weight: 500; letter-spacing: 0.16em; fill: #8B949E; }
+    .hdr-r { font-size: 10.5px; font-weight: 400; letter-spacing: 0.12em; fill: #6E7681; }
+    .kpi-lbl { font-size: 11.5px; font-weight: 500; letter-spacing: 0.13em; fill: #8B949E; }
+    .kpi-num { font-size: 46px; font-weight: 600; letter-spacing: -0.025em; fill: #F0F6FC; font-variant-numeric: tabular-nums; }
+    .kpi-unit { font-size: 22px; font-weight: 400; fill: #6E7681; }
+    .kpi-sub { font-size: 13px; font-weight: 400; fill: #8B949E; }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot { opacity: 0.9 !important; }
+    }
+  </style>
+
+  <g clip-path="url(#ovClip)">
+    <rect x="0.5" y="0.5" width="1199" height="207" rx="12" ry="12" fill="url(#ovBg)"/>
+
+    <!-- Right-side soft ambient washes -->
+    <g filter="url(#ovBlur)">
+      <ellipse cx="1010" cy="40" rx="250" ry="120" fill="url(#ovCobalt)">
+        <animate attributeName="opacity" values="0.80;1;0.80" dur="14s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="1110" cy="140" rx="220" ry="110" fill="url(#ovIris)">
+        <animate attributeName="opacity" values="0.75;1;0.75" dur="17s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="760" cy="175" rx="210" ry="95" fill="url(#ovAmber)">
+        <animate attributeName="opacity" values="0.70;1;0.70" dur="16s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Masked dot matrix & delicate orbital arcs (explicit 1162 18 pivot) -->
+    <rect x="820" y="0" width="380" height="208" fill="url(#ovDots)" mask="url(#ovDotMask)"/>
+    <g fill="none" stroke-linecap="round">
+      <circle cx="1162" cy="18" r="88" stroke="#8B949E" stroke-width="0.9" stroke-opacity="0.10"/>
+      <circle cx="1162" cy="18" r="138" stroke="#8B949E" stroke-width="0.9" stroke-opacity="0.08"/>
+      <path d="M 1162.00 106.00 A 88 88 0 0 1 1099.77 -44.23" stroke="#5DA9F6" stroke-width="1" stroke-opacity="0.30">
+        <animateTransform attributeName="transform" type="rotate" from="0 1162 18" to="360 1162 18" dur="64s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 1138.04 153.90 A 138 138 0 0 1 1056.29 -70.70" stroke="#E6A95F" stroke-width="1" stroke-opacity="0.26">
+        <animateTransform attributeName="transform" type="rotate" from="360 1162 18" to="0 1162 18" dur="82s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Header bar (static 1px #21262D hairline) -->
+    <text class="mono hdr-l" x="56" y="33">GITHUB ANALYTICS</text>
+    <circle class="pulse-dot" cx="628" cy="29" r="2.8" fill="#46C69E">
+      <animate attributeName="opacity" values="0.55;1;0.55" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <text class="mono hdr-r" x="1144" y="33" text-anchor="end">697 COMMITS  ·  4 PRS &amp; ISSUES  ·  192/370 ACTIVE DAYS  ·  2026-12-25</text>
+    <line x1="56" y1="52" x2="1144" y2="52" stroke="#21262D" stroke-width="1"/>
+
+    <!-- Vertical static dividers -->
+    <line x1="328" y1="82" x2="328" y2="178" stroke="#1B2028" stroke-width="1"/>
+    <line x1="600" y1="82" x2="600" y2="178" stroke="#1B2028" stroke-width="1"/>
+    <line x1="872" y1="82" x2="872" y2="178" stroke="#1B2028" stroke-width="1"/>
+
+    <!-- Col 1: Contributions -->
+    <circle cx="60" cy="94" r="3" fill="#5DA9F6"/>
+    <text class="mono kpi-lbl" x="72" y="98">CONTRIBUTIONS</text>
+    <text class="sans kpi-num" x="56" y="150">870</text>
+    <text class="sans kpi-sub" x="56" y="179">past 12 months</text>
+
+    <!-- Col 2: Current Streak -->
+    <circle cx="360" cy="94" r="3" fill="#46C69E"/>
+    <text class="mono kpi-lbl" x="372" y="98">CURRENT STREAK</text>
+    <text class="sans kpi-num" x="356" y="150">2<tspan class="kpi-unit" dx="4">d</tspan></text>
+    <text class="sans kpi-sub" x="356" y="179">Dec 24 – present</text>
+
+    <!-- Col 3: Longest Streak -->
+    <circle cx="632" cy="94" r="3" fill="#E6A95F"/>
+    <text class="mono kpi-lbl" x="644" y="98">LONGEST STREAK</text>
+    <text class="sans kpi-num" x="628" y="150">30<tspan class="kpi-unit" dx="4">d</tspan></text>
+    <text class="sans kpi-sub" x="628" y="179">Apr 10 – May 9</text>
+
+    <!-- Col 4: Stars & Reach -->
+    <circle cx="904" cy="94" r="3" fill="#9B8AFB"/>
+    <text class="mono kpi-lbl" x="916" y="98">STARS &amp; REACH</text>
+    <text class="sans kpi-num" x="900" y="150">1</text>
+    <text class="sans kpi-sub" x="900" y="179">across 25 public repos</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="207" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1"/>
+</svg>

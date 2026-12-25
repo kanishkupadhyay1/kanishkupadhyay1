@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-labelledby="ac-title ac-desc">
+  <title id="ac-title">GitHub Analytics — Languages &amp; Momentum</title>
+  <desc id="ac-desc">Top programming languages by code bytes and 30-day contribution activity curve.</desc>
+
+  <defs>
+    <linearGradient id="acBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10151D"/>
+      <stop offset="55%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <radialGradient id="acEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="acCobalt" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="acDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="13" r="0.7" fill="#E6EDF3" fill-opacity="0.045"/>
+    </pattern>
+    <radialGradient id="acDotMaskGrad" gradientUnits="userSpaceOnUse" cx="1090" cy="40" r="280">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="acDotMask">
+      <rect x="780" y="0" width="420" height="260" fill="url(#acDotMaskGrad)"/>
+    </mask>
+    <linearGradient id="acSplineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#5DA9F6"/>
+      <stop offset="50%" stop-color="#46C69E"/>
+      <stop offset="100%" stop-color="#9B8AFB"/>
+    </linearGradient>
+    <linearGradient id="acAreaFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="acBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="52"/>
+    </filter>
+    <clipPath id="acClip">
+      <rect x="0.5" y="0.5" width="1199" height="309" rx="12" ry="12"/>
+    </clipPath>
+    <clipPath id="acBarClip">
+      <rect x="56.0" y="114.0" width="400.0" height="9.0" rx="4.5" ry="4.5"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .hdr-l { font-size: 11.5px; font-weight: 500; letter-spacing: 0.16em; fill: #8B949E; }
+    .hdr-r { font-size: 10.5px; font-weight: 400; letter-spacing: 0.12em; fill: #6E7681; }
+    .sec-l { font-size: 11px; font-weight: 500; letter-spacing: 0.14em; fill: #8B949E; }
+    .sec-r { font-size: 10px; font-weight: 400; letter-spacing: 0.08em; fill: #6E7681; }
+    .sec-r-act { font-size: 10.5px; font-weight: 400; letter-spacing: 0.08em; fill: #8B949E; }
+    .lang-name { font-size: 14px; font-weight: 500; fill: #D0D7DE; }
+    .lang-pct { font-size: 13px; font-weight: 400; fill: #8B949E; }
+    .axis { font-size: 11px; font-weight: 400; fill: #6E7681; }
+    @media (prefers-reduced-motion: reduce) {
+      .pulse-dot { opacity: 0.9 !important; }
+    }
+  </style>
+
+  <g clip-path="url(#acClip)">
+    <rect x="0.5" y="0.5" width="1199" height="309" rx="12" ry="12" fill="url(#acBg)"/>
+
+    <!-- Soft ambient color behind spline -->
+    <g filter="url(#acBlur)">
+      <ellipse cx="860" cy="200" rx="280" ry="130" fill="url(#acEmerald)">
+        <animate attributeName="opacity" values="0.75;1;0.75" dur="15s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="1050" cy="110" rx="240" ry="120" fill="url(#acCobalt)">
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="18s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Faint right dot matrix & delicate orbital arcs (explicit 1162 18 pivot) -->
+    <rect x="780" y="0" width="420" height="260" fill="url(#acDots)" mask="url(#acDotMask)"/>
+    <g fill="none" stroke-linecap="round">
+      <circle cx="1162" cy="18" r="84" stroke="#8B949E" stroke-width="0.9" stroke-opacity="0.09"/>
+      <circle cx="1162" cy="18" r="128" stroke="#8B949E" stroke-width="0.9" stroke-opacity="0.07"/>
+      <path d="M 1159.07 101.95 A 84 84 0 0 1 1102.60 -41.40" stroke="#46C69E" stroke-width="1" stroke-opacity="0.24">
+        <animateTransform attributeName="transform" type="rotate" from="360 1162 18" to="0 1162 18" dur="70s" repeatCount="indefinite"/>
+      </path>
+      <path d="M 1144.19 144.75 A 128 128 0 0 1 1063.95 -64.28" stroke="#9B8AFB" stroke-width="1" stroke-opacity="0.20">
+        <animateTransform attributeName="transform" type="rotate" from="0 1162 18" to="360 1162 18" dur="92s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Header bar (static 1px #21262D hairline) -->
+    <text class="mono hdr-l" x="56" y="33">LANGUAGES &amp; MOMENTUM</text>
+    <text class="mono hdr-r" x="1144" y="33" text-anchor="end">25 PUBLIC REPOS  ·  PAST 30 DAYS</text>
+    <line x1="56" y1="52" x2="1144" y2="52" stroke="#21262D" stroke-width="1"/>
+
+    <!-- Vertical static divider -->
+    <line x1="496" y1="82" x2="496" y2="276" stroke="#1B2028" stroke-width="1"/>
+
+    <!-- Left Column: Top Languages (x=56..456) -->
+    <text class="mono sec-l" x="56" y="94">TOP LANGUAGES</text>
+    <text class="mono sec-r" x="456" y="94" text-anchor="end">BY CODE BYTES</text>
+    <rect x="56.0" y="114.0" width="400.0" height="9.0" rx="4.5" ry="4.5" fill="#161B22"/>
+    <g clip-path="url(#acBarClip)">
+      <rect x="56.00" y="114.0" width="364.59" height="9.0" fill="#5DA9F6"/>
+      <rect x="423.59" y="114.0" width="10.81" height="9.0" fill="#9B8AFB"/>
+      <rect x="437.40" y="114.0" width="3.98" height="9.0" fill="#46C69E"/>
+      <rect x="444.38" y="114.0" width="3.98" height="9.0" fill="#E6A95F"/>
+      <rect x="451.37" y="114.0" width="4.63" height="9.0" fill="#484F58"/>
+    </g>
+    <circle cx="60" cy="147.5" r="3.5" fill="#5DA9F6"/>
+    <text class="sans lang-name" x="74" y="152">Python</text>
+    <text class="mono lang-pct" x="456" y="152" text-anchor="end">94.4%</text>
+    <circle cx="60" cy="176.5" r="3.5" fill="#9B8AFB"/>
+    <text class="sans lang-name" x="74" y="181">Cython</text>
+    <text class="mono lang-pct" x="456" y="181" text-anchor="end">2.8%</text>
+    <circle cx="60" cy="205.5" r="3.5" fill="#46C69E"/>
+    <text class="sans lang-name" x="74" y="210">C</text>
+    <text class="mono lang-pct" x="456" y="210" text-anchor="end">0.8%</text>
+    <circle cx="60" cy="234.5" r="3.5" fill="#E6A95F"/>
+    <text class="sans lang-name" x="74" y="239">JavaScript</text>
+    <text class="mono lang-pct" x="456" y="239" text-anchor="end">0.8%</text>
+    <circle cx="60" cy="263.5" r="3.5" fill="#484F58"/>
+    <text class="sans lang-name" x="74" y="268">Other</text>
+    <text class="mono lang-pct" x="456" y="268" text-anchor="end">1.2%</text>
+
+    <!-- Right Column: 30-Day Activity (x=536..1144) -->
+    <text class="mono sec-l" x="536" y="94">30-DAY ACTIVITY</text>
+    <text class="mono sec-r-act" x="1144" y="94" text-anchor="end">PEAK 20/DAY  ·  AVG 2.6/DAY</text>
+
+    <!-- 3 crisp static horizontal gridlines + Y-axis labels -->
+    <line x1="576.0" y1="124.0" x2="1144.0" y2="124.0" stroke="#1B2028" stroke-width="1"/>
+    <text class="mono axis" x="536" y="128.0">20</text>
+
+    <line x1="576.0" y1="188.0" x2="1144.0" y2="188.0" stroke="#1B2028" stroke-width="1"/>
+    <text class="mono axis" x="536" y="192.0">10</text>
+
+    <line x1="576.0" y1="252.0" x2="1144.0" y2="252.0" stroke="#1B2028" stroke-width="1"/>
+    <text class="mono axis" x="536" y="256.0">0</text>
+
+    <!-- Dashed average reference line -->
+    <line x1="576.0" y1="235.15" x2="1144.0" y2="235.15" stroke="#6E7681" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.38"/>
+
+    <!-- Area fill + monotone cubic Hermite spline -->
+    <path d="M 576.00 252.00 C 582.53 252.00, 589.06 252.00, 595.59 252.00 C 602.11 252.00, 608.64 252.00, 615.17 252.00 C 621.70 252.00, 628.23 252.00, 634.76 252.00 C 641.29 252.00, 647.82 252.00, 654.34 252.00 C 660.87 252.00, 667.40 252.00, 673.93 252.00 C 680.46 252.00, 686.99 239.20, 693.52 239.20 C 700.05 239.20, 706.57 252.00, 713.10 252.00 C 719.63 252.00, 726.16 239.20, 732.69 239.20 C 739.22 239.20, 745.75 239.20, 752.28 239.20 C 758.80 239.20, 765.33 252.00, 771.86 252.00 C 778.39 252.00, 784.92 252.00, 791.45 252.00 C 797.98 252.00, 804.51 232.80, 811.03 232.80 C 817.56 232.80, 824.09 252.00, 830.62 252.00 C 837.15 252.00, 843.68 232.80, 850.21 226.40 C 856.74 220.00, 863.26 213.60, 869.79 213.60 C 876.32 213.60, 882.85 252.00, 889.38 252.00 C 895.91 252.00, 902.44 194.40, 908.97 194.40 C 915.49 194.40, 922.02 197.60, 928.55 207.20 C 935.08 216.80, 941.61 252.00, 948.14 252.00 C 954.67 252.00, 961.20 252.00, 967.72 252.00 C 974.25 252.00, 980.78 252.00, 987.31 245.60 C 993.84 239.20, 1000.37 156.00, 1006.90 156.00 C 1013.43 156.00, 1019.95 252.00, 1026.48 252.00 C 1033.01 252.00, 1039.54 252.00, 1046.07 252.00 C 1052.60 252.00, 1059.13 252.00, 1065.66 252.00 C 1072.18 252.00, 1078.71 220.00, 1085.24 220.00 C 1091.77 220.00, 1098.30 252.00, 1104.83 252.00 C 1111.36 252.00, 1117.89 252.00, 1124.41 232.80 C 1130.94 213.60, 1137.47 160.27, 1144.00 124.00 L 1144.00 252.00 L 576.00 252.00 Z" fill="url(#acAreaFade)"/>
+    <path id="activitySpline" d="M 576.00 252.00 C 582.53 252.00, 589.06 252.00, 595.59 252.00 C 602.11 252.00, 608.64 252.00, 615.17 252.00 C 621.70 252.00, 628.23 252.00, 634.76 252.00 C 641.29 252.00, 647.82 252.00, 654.34 252.00 C 660.87 252.00, 667.40 252.00, 673.93 252.00 C 680.46 252.00, 686.99 239.20, 693.52 239.20 C 700.05 239.20, 706.57 252.00, 713.10 252.00 C 719.63 252.00, 726.16 239.20, 732.69 239.20 C 739.22 239.20, 745.75 239.20, 752.28 239.20 C 758.80 239.20, 765.33 252.00, 771.86 252.00 C 778.39 252.00, 784.92 252.00, 791.45 252.00 C 797.98 252.00, 804.51 232.80, 811.03 232.80 C 817.56 232.80, 824.09 252.00, 830.62 252.00 C 837.15 252.00, 843.68 232.80, 850.21 226.40 C 856.74 220.00, 863.26 213.60, 869.79 213.60 C 876.32 213.60, 882.85 252.00, 889.38 252.00 C 895.91 252.00, 902.44 194.40, 908.97 194.40 C 915.49 194.40, 922.02 197.60, 928.55 207.20 C 935.08 216.80, 941.61 252.00, 948.14 252.00 C 954.67 252.00, 961.20 252.00, 967.72 252.00 C 974.25 252.00, 980.78 252.00, 987.31 245.60 C 993.84 239.20, 1000.37 156.00, 1006.90 156.00 C 1013.43 156.00, 1019.95 252.00, 1026.48 252.00 C 1033.01 252.00, 1039.54 252.00, 1046.07 252.00 C 1052.60 252.00, 1059.13 252.00, 1065.66 252.00 C 1072.18 252.00, 1078.71 220.00, 1085.24 220.00 C 1091.77 220.00, 1098.30 252.00, 1104.83 252.00 C 1111.36 252.00, 1117.89 252.00, 1124.41 232.80 C 1130.94 213.60, 1137.47 160.27, 1144.00 124.00" fill="none" stroke="url(#acSplineStroke)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <!-- Peak marker -->
+
+
+    <!-- Traveling luminous bead -->
+    <g>
+      <circle r="6" fill="#5DA9F6" fill-opacity="0.24"/>
+      <circle r="2.4" fill="#F0F6FC"/>
+      <animateMotion dur="11s" repeatCount="indefinite" rotate="none">
+        <mpath href="#activitySpline"/>
+      </animateMotion>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.08;0.92;1" dur="11s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Endpoint today dot -->
+    <circle class="pulse-dot" cx="1144.00" cy="124.00" r="3.2" fill="#46C69E">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="4s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- X-axis date labels -->
+    <text class="mono axis" x="576.0" y="278">Nov 26</text>
+    <text class="mono axis" x="860.0" y="278" text-anchor="middle">Dec 11</text>
+    <text class="mono axis" x="1144.0" y="278" text-anchor="end">Dec 25</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="309" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1"/>
+</svg>
