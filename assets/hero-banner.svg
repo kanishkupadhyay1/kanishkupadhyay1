@@ -52,14 +52,6 @@
       <rect x="0" y="0" width="1200" height="310" fill="url(#dotMaskGrad)"/>
     </mask>
 
-    <!-- Prismatic traveling rim gradient -->
-    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#60A5FA"/>
-      <stop offset="33%" stop-color="#A78BFA"/>
-      <stop offset="66%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#FBBF24"/>
-    </linearGradient>
-
     <!-- Diagonal glass sheen band -->
     <linearGradient id="glassSheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
@@ -135,9 +127,6 @@
     </filter>
     <filter id="nodeGlow" x="-80%" y="-80%" width="260%" height="260%">
       <feGaussianBlur stdDeviation="4"/>
-    </filter>
-    <filter id="rimBlur" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="2.8"/>
     </filter>
     <filter id="specGlow" x="-5%" y="-250%" width="110%" height="600%">
       <feGaussianBlur stdDeviation="3.2"/>
@@ -431,12 +420,6 @@
     <text class="mono collab" x="1144" y="280" text-anchor="end">OPEN TO COLLABORATIONS  ·  2026</text>
   </g>
 
-  <!-- Layer 2: Base Frame Border + Traveling Prismatic Rim Light -->
+  <!-- Static 1px outer frame border -->
   <rect x="1" y="1" width="1198" height="308" rx="16" ry="16" fill="none" stroke="#2A3342" stroke-width="1"/>
-  <rect x="1" y="1" width="1198" height="308" rx="16" ry="16" fill="none" stroke="url(#rimGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="280 2704.53" opacity="0.55" filter="url(#rimBlur)">
-    <animate attributeName="stroke-dashoffset" values="0; -2984.53" dur="9s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="1" y="1" width="1198" height="308" rx="16" ry="16" fill="none" stroke="url(#rimGrad)" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="280 2704.53">
-    <animate attributeName="stroke-dashoffset" values="0; -2984.53" dur="9s" repeatCount="indefinite"/>
-  </rect>
 </svg>
