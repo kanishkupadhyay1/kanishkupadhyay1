@@ -1,9 +1,14 @@
-name: Update README Stats Cards
+name: Update GitHub Analytics Dashboard
 
 on:
   schedule:
     - cron: "0 0 * * *"
   workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/scripts/generate_analytics.py"
 
 permissions:
   contents: write
@@ -14,28 +19,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Generate stats card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: stats
-          options: username=${{ github.repository_owner }}&show_icons=true&bg_color=0D1117&border_color=242B38&border_radius=12&title_color=5DA9F6&icon_color=E6A95F&text_color=D0D7DE
-          path: profile/stats.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
-
-      - name: Generate top languages card
-        uses: stats-organization/github-readme-stats-action@v2
-        with:
-          card: top-langs
-          options: username=${{ github.repository_owner }}&layout=compact&langs_count=6&bg_color=0D1117&border_color=242B38&border_radius=12&title_color=5DA9F6&text_color=D0D7DE
-          path: profile/top-langs.svg
-          token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Generate analytics dashboard SVG
+        run: python3 .github/scripts/generate_analytics.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: ${{ github.repository_owner }}
+          OUTPUT_PATH: assets/analytics-dashboard.svg
 
       - name: Commit & Push
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -A profile/
-          if git commit -m "chore: update README stats cards"; then
+          git add assets/analytics-dashboard.svg
+          if git commit -m "chore: update GitHub analytics dashboard"; then
             git pull --rebase origin main
             git push
           fi

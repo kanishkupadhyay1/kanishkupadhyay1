@@ -63,22 +63,7 @@ Building scalable full-stack applications, Generative AI / RAG pipelines, and Do
 
 ## GitHub Analytics
 
-<div align="center">
-
-<p>
-  <img height="168" src="./profile/stats.svg" alt="GitHub Stats" />
-  <img height="168" src="./profile/top-langs.svg" alt="Top Languages" />
-</p>
-
-<p>
-  <img src="https://streak-stats.demolab.com?user=kanishkupadhyay1&amp;background=0D1117&amp;border=242B38&amp;stroke=242B38&amp;ring=46C69E&amp;fire=E6A95F&amp;currStreakNum=F3F4F6&amp;sideNums=F3F4F6&amp;currStreakLabel=5DA9F6&amp;sideLabels=8B949E&amp;dates=6E7681" alt="GitHub Streak" />
-</p>
-
-<p>
-  <img width="95%" src="https://github-readme-activity-graph.ashutosh-dwivedi0710.workers.dev/graph?username=kanishkupadhyay1&amp;bg_color=0D1117&amp;color=8B949E&amp;line=5DA9F6&amp;point=E6A95F&amp;area=true&amp;area_color=5DA9F6&amp;border_color=242B38&amp;title_color=5DA9F6" alt="31-Day Activity Graph" />
-</p>
-
-</div>
+<p align="center"><img width="100%" src="./assets/analytics-dashboard.svg" alt="GitHub Analytics — Contributions, Streaks, Top Languages &amp; 30-Day Activity" /></p>
 
 ---
 
