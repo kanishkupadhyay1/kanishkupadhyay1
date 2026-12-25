@@ -1,0 +1,564 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-labelledby="ts-title ts-desc">
+  <title id="ts-title">Kanishk Upadhyay — Tech Stack Bento Dashboard</title>
+  <desc id="ts-desc">Animated 2x2 cyber-AI bento grid displaying Languages, AI/ML and Gen AI, Full-Stack and Data, and DevOps and Tools with orbiting border beams, central circuit hub, and seamless marquee ribbon.</desc>
+
+  <defs>
+    <linearGradient id="canvasBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#070C1F"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+
+    <radialGradient id="orbA" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbB" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="orbC" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="cardSheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.065"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="dotMatrix" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="1" fill="#38BDF8" fill-opacity="0.18"/>
+    </pattern>
+    <radialGradient id="dotMaskGrad" cx="50%" cy="48%" r="58%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="dotMask">
+      <rect x="0" y="0" width="1200" height="540" fill="url(#dotMaskGrad)"/>
+    </mask>
+
+    <!-- Marquee edge fade mask -->
+    <linearGradient id="marqueeFadeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="6%" stop-color="#FFFFFF"/>
+      <stop offset="94%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </linearGradient>
+    <mask id="marqueeFade">
+      <rect x="24" y="484" width="1152" height="36" fill="url(#marqueeFadeGrad)"/>
+    </mask>
+
+    <clipPath id="canvasClip">
+      <rect x="0" y="0" width="1200" height="540" rx="20" ry="20"/>
+    </clipPath>
+    <clipPath id="marqueeClip">
+      <rect x="24" y="484" width="1152" height="36" rx="10" ry="10"/>
+    </clipPath>
+
+    <filter id="orbBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="52"/>
+    </filter>
+    <filter id="beamGlow" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="2.2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="hubGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+        <clipPath id="clip-c1"><rect x="24" y="24" width="552" height="205" rx="16" ry="16"/></clipPath>
+    <linearGradient id="bg-c1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1428" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#070B18" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="topglow-c1" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-c2"><rect x="624" y="24" width="552" height="205" rx="16" ry="16"/></clipPath>
+    <linearGradient id="bg-c2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1428" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#070B18" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="topglow-c2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A855F7" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#A855F7" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#A855F7" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-c3"><rect x="24" y="261" width="552" height="205" rx="16" ry="16"/></clipPath>
+    <linearGradient id="bg-c3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1428" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#070B18" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="topglow-c3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="clip-c4"><rect x="624" y="261" width="552" height="205" rx="16" ry="16"/></clipPath>
+    <linearGradient id="bg-c4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0D1428" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#070B18" stop-opacity="0.96"/>
+    </linearGradient>
+    <linearGradient id="topglow-c4" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#6366F1" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <style>
+    .mono {
+      font-family: 'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace;
+    }
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+    }
+    .count-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.9px;
+    }
+    .pill-label {
+      font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      fill: #E2E8F0;
+    }
+    .marquee-text {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      fill: #94A3B8;
+    }
+    .marquee-track {
+      animation: marqueeScroll 34s linear infinite;
+    }
+    @keyframes marqueeScroll {
+      0%   { transform: translateX(0px); }
+      100% { transform: translateX(-2280px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none !important; }
+    }
+  </style>
+
+  <g clip-path="url(#canvasClip)">
+    <!-- Canvas background -->
+    <rect x="0" y="0" width="1200" height="540" fill="url(#canvasBg)"/>
+
+    <!-- Drifting aurora background orbs -->
+    <g filter="url(#orbBlur)">
+      <ellipse cx="260" cy="140" rx="280" ry="180" fill="url(#orbA)">
+        <animateTransform attributeName="transform" type="translate" values="-20 0; 60 35; -20 0" dur="18s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="940" cy="160" rx="300" ry="190" fill="url(#orbB)">
+        <animateTransform attributeName="transform" type="translate" values="20 10; -55 -20; 20 10" dur="21s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="560" cy="400" rx="320" ry="170" fill="url(#orbC)">
+        <animateTransform attributeName="transform" type="translate" values="-40 0; 55 -25; -40 0" dur="16s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Masked dot matrix -->
+    <rect x="0" y="0" width="1200" height="540" fill="url(#dotMatrix)" mask="url(#dotMask)"/>
+
+    <!-- Central Circuit Hub Traces (connecting center 600,245 to all 4 cards) -->
+    <g fill="none" stroke-width="1.3" stroke-linecap="round">
+      <path id="trace-c1" d="M 600 245 L 590 235 L 590 126 L 576 126" stroke="#38BDF8" stroke-opacity="0.32"/>
+      <path id="trace-c2" d="M 600 245 L 610 235 L 610 126 L 624 126" stroke="#A855F7" stroke-opacity="0.32"/>
+      <path id="trace-c3" d="M 600 245 L 590 255 L 590 364 L 576 364" stroke="#2DD4BF" stroke-opacity="0.32"/>
+      <path id="trace-c4" d="M 600 245 L 610 255 L 610 364 L 624 364" stroke="#6366F1" stroke-opacity="0.32"/>
+    </g>
+
+    <!-- Traveling Data Packets along Traces -->
+    <g filter="url(#hubGlow)">
+      <circle r="2.8" fill="#38BDF8">
+        <animateMotion dur="3.0s" repeatCount="indefinite" path="M 600 245 L 590 235 L 590 126 L 576 126"/>
+      </circle>
+      <circle r="2.8" fill="#A855F7">
+        <animateMotion dur="3.4s" begin="-0.8s" repeatCount="indefinite" path="M 600 245 L 610 235 L 610 126 L 624 126"/>
+      </circle>
+      <circle r="2.8" fill="#2DD4BF">
+        <animateMotion dur="3.2s" begin="-1.6s" repeatCount="indefinite" path="M 600 245 L 590 255 L 590 364 L 576 364"/>
+      </circle>
+      <circle r="2.8" fill="#6366F1">
+        <animateMotion dur="3.6s" begin="-2.2s" repeatCount="indefinite" path="M 600 245 L 610 255 L 610 364 L 624 364"/>
+      </circle>
+    </g>
+
+    <!-- Central Glowing Diamond Hub -->
+    <g transform="translate(600, 245)" filter="url(#hubGlow)">
+      <rect x="-12" y="-12" width="24" height="24" rx="5" transform="rotate(45)" fill="#0B1120" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.85">
+        <animate attributeName="stroke" values="#38BDF8;#A855F7;#2DD4BF;#6366F1;#38BDF8" dur="8s" repeatCount="indefinite"/>
+      </rect>
+      <circle cx="0" cy="0" r="3.6" fill="#E0F2FE">
+        <animate attributeName="r" values="2.8;4.4;2.8" dur="2.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.7;1;0.7" dur="2.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- 2x2 Bento Cards -->
+  <!-- Card 01 // LANGUAGES -->
+  <g clip-path="url(#clip-c1)">
+    <rect x="24" y="24" width="552" height="205" rx="16" ry="16" fill="url(#bg-c1)"/>
+    <!-- Subtle top inner accent glow -->
+    <rect x="24" y="24" width="552" height="3" fill="url(#topglow-c1)"/>
+    <!-- Diagonal glass sheen sweep -->
+    <g transform="skewX(-22)">
+      <rect x="-236" y="4" width="170" height="265" fill="url(#cardSheen)">
+        <animate attributeName="x" values="-236; 796" dur="9.5s" begin="0s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <!-- Header bar -->
+    <circle cx="52" cy="53" r="3.6" fill="none" stroke="#38BDF8" stroke-width="1.3">
+      <animate attributeName="r" values="3.5;9.5" dur="2.4s" begin="-0.0s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0" dur="2.4s" begin="-0.0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="52" cy="53" r="3.5" fill="#38BDF8">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="2.4s" begin="-0.0s" repeatCount="indefinite"/>
+    </circle>
+    <text class="mono card-title" x="68" y="57.5" fill="#38BDF8">01 // LANGUAGES</text>
+    <!-- Count badge -->
+    <rect x="458" y="43" width="68" height="20" rx="10" fill="#38BDF8" fill-opacity="0.12" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="0.9"/>
+    <text class="mono count-badge" x="492.0" y="56.5" text-anchor="middle" fill="#38BDF8">5 TOOLS</text>
+    <!-- Minimalist corner icon -->
+    <g transform="translate(534, 43) scale(0.833)"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" fill="none" stroke="#38BDF8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <!-- Hairline divider -->
+    <line x1="44" y1="76" x2="556" y2="76" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Tech Pills -->
+      <g>
+        <rect x="157.5" y="105.5" width="99" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-0.0s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="157.5" y="105.5" width="99" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(170.5, 115.5) scale(0.6667)" fill="#38BDF8"><path fill="#38BDF8" d="M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02 1.27.05zm-6.3 1.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09 3.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14 1.04.05 1.23-.06 1.23-.16 1.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01 2.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47 14.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z"/></g>
+        <text class="pill-label" x="195.5" y="128.0">Python</text>
+      </g>
+      <g>
+        <rect x="268.5" y="105.5" width="85" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-0.45s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="268.5" y="105.5" width="85" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(281.5, 115.5) scale(0.6667)" fill="#7DD3FC"><path fill="#7DD3FC" d="M11.915 0 11.7.215C9.515 2.4 7.47 6.39 6.046 10.483c-1.064 1.024-3.633 2.81-3.711 3.551-.093.87 1.746 2.611 1.55 3.235-.198.625-1.304 1.408-1.014 1.939.1.188.823.011 1.277-.491a13.389 13.389 0 0 0-.017 2.14c.076.906.27 1.668.643 2.232.372.563.956.911 1.667.911.397 0 .727-.114 1.024-.264.298-.149.571-.33.91-.5.68-.34 1.634-.666 3.53-.604 1.903.062 2.872.39 3.559.704.687.314 1.15.664 1.925.664.767 0 1.395-.336 1.807-.9.412-.563.631-1.33.72-2.24.06-.623.055-1.32 0-2.066.454.45 1.117.604 1.213.424.29-.53-.816-1.314-1.013-1.937-.198-.624 1.642-2.366 1.549-3.236-.08-.748-2.707-2.568-3.748-3.586C16.428 6.374 14.308 2.394 12.13.215zm.175 6.038a2.95 2.95 0 0 1 2.943 2.942 2.95 2.95 0 0 1-2.943 2.943A2.95 2.95 0 0 1 9.148 8.98a2.95 2.95 0 0 1 2.942-2.942zM8.685 7.983a3.515 3.515 0 0 0-.145.997c0 1.951 1.6 3.55 3.55 3.55 1.95 0 3.55-1.598 3.55-3.55 0-.329-.046-.648-.132-.951.334.095.64.208.915.336a42.699 42.699 0 0 1 2.042 5.829c.678 2.545 1.01 4.92.846 6.607-.082.844-.29 1.51-.606 1.94-.315.431-.713.651-1.315.651-.593 0-.932-.27-1.673-.61-.741-.338-1.825-.694-3.792-.758-1.974-.064-3.073.293-3.821.669-.375.188-.659.373-.911.5s-.466.2-.752.2c-.53 0-.876-.209-1.16-.64-.285-.43-.474-1.101-.545-1.948-.141-1.693.176-4.069.823-6.614a43.155 43.155 0 0 1 1.934-5.783c.348-.167.749-.31 1.192-.425zm-3.382 4.362a.216.216 0 0 1 .13.031c-.166.56-.323 1.116-.463 1.665a33.849 33.849 0 0 0-.547 2.555 3.9 3.9 0 0 0-.2-.39c-.58-1.012-.914-1.642-1.16-2.08.315-.24 1.679-1.755 2.24-1.781zm13.394.01c.562.027 1.926 1.543 2.24 1.783-.246.438-.58 1.068-1.16 2.08a4.428 4.428 0 0 0-.163.309 32.354 32.354 0 0 0-.562-2.49 40.579 40.579 0 0 0-.482-1.652.216.216 0 0 1 .127-.03z"/></g>
+        <text class="pill-label" x="306.5" y="128.0">Java</text>
+      </g>
+      <g>
+        <rect x="365.5" y="105.5" width="77" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-0.9s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="365.5" y="105.5" width="77" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(378.5, 115.5) scale(0.6667)" fill="#38BDF8"><path fill="#38BDF8" d="M22.394 6c-.167-.29-.398-.543-.652-.69L12.926.22c-.509-.294-1.34-.294-1.848 0L2.26 5.31c-.508.293-.923 1.013-.923 1.6v10.18c0 .294.104.62.271.91.167.29.398.543.652.69l8.816 5.09c.508.293 1.34.293 1.848 0l8.816-5.09c.254-.147.485-.4.652-.69.167-.29.27-.616.27-.91V6.91c.003-.294-.1-.62-.268-.91zM12 19.11c-3.92 0-7.109-3.19-7.109-7.11 0-3.92 3.19-7.11 7.11-7.11a7.133 7.133 0 016.156 3.553l-3.076 1.78a3.567 3.567 0 00-3.08-1.78A3.56 3.56 0 008.444 12 3.56 3.56 0 0012 15.555a3.57 3.57 0 003.08-1.778l3.078 1.78A7.135 7.135 0 0112 19.11zm7.11-6.715h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79zm2.962 0h-.79v.79h-.79v-.79h-.79v-.79h.79v-.79h.79v.79h.79z"/></g>
+        <text class="pill-label" x="403.5" y="128.0">C++</text>
+      </g>
+      <g>
+        <rect x="199.5" y="157.5" width="63" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-1.35s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="199.5" y="157.5" width="63" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(212.5, 167.5) scale(0.6667)" fill="#7DD3FC"><path fill="#7DD3FC" d="M16.5921 9.1962s-.354-3.298-3.627-3.39c-3.2741-.09-4.9552 2.474-4.9552 6.14 0 3.6651 1.858 6.5972 5.0451 6.5972 3.184 0 3.5381-3.665 3.5381-3.665l6.1041.365s.36 3.31-2.196 5.836c-2.552 2.5241-5.6901 2.9371-7.8762 2.9201-2.19-.017-5.2261.034-8.1602-2.97-2.938-3.0101-3.436-5.9302-3.436-8.8002 0-2.8701.556-6.6702 4.047-9.5502C7.444.72 9.849 0 12.254 0c10.0422 0 10.7172 9.2602 10.7172 9.2602z"/></g>
+        <text class="pill-label" x="237.5" y="180.0">C</text>
+      </g>
+      <g>
+        <rect x="274.5" y="157.5" width="126" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#38BDF8" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-1.8s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="274.5" y="157.5" width="126" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(287.5, 167.5) scale(0.6667)" fill="#FACC15"><path fill="#FACC15" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></g>
+        <text class="pill-label" x="312.5" y="180.0">JavaScript</text>
+      </g>
+  </g>
+  <!-- Card static border + orbiting neon border beam -->
+  <rect x="24" y="24" width="552" height="205" rx="16" ry="16" fill="none" stroke="#38BDF8" stroke-opacity="0.26" stroke-width="1.2"/>
+  <rect x="24" y="24" width="552" height="205" rx="16" ry="16" fill="none" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-dasharray="135 1351.53" filter="url(#beamGlow)">
+    <animate attributeName="stroke-dashoffset" values="0; -1486.53" dur="7.2s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Card 02 // AI, ML & GEN AI -->
+  <g clip-path="url(#clip-c2)">
+    <rect x="624" y="24" width="552" height="205" rx="16" ry="16" fill="url(#bg-c2)"/>
+    <!-- Subtle top inner accent glow -->
+    <rect x="624" y="24" width="552" height="3" fill="url(#topglow-c2)"/>
+    <!-- Diagonal glass sheen sweep -->
+    <g transform="skewX(-22)">
+      <rect x="364" y="4" width="170" height="265" fill="url(#cardSheen)">
+        <animate attributeName="x" values="364; 1396" dur="11s" begin="-3.5s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <!-- Header bar -->
+    <circle cx="652" cy="53" r="3.6" fill="none" stroke="#A855F7" stroke-width="1.3">
+      <animate attributeName="r" values="3.5;9.5" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="652" cy="53" r="3.5" fill="#A855F7">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="2.4s" begin="-0.6s" repeatCount="indefinite"/>
+    </circle>
+    <text class="mono card-title" x="668" y="57.5" fill="#A855F7">02 // AI, ML &amp; GEN AI</text>
+    <!-- Count badge -->
+    <rect x="1058" y="43" width="68" height="20" rx="10" fill="#A855F7" fill-opacity="0.12" stroke="#A855F7" stroke-opacity="0.38" stroke-width="0.9"/>
+    <text class="mono count-badge" x="1092.0" y="56.5" text-anchor="middle" fill="#A855F7">7 TOOLS</text>
+    <!-- Minimalist corner icon -->
+    <g transform="translate(1134, 43) scale(0.833)"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3z" fill="none" stroke="#A855F7" stroke-width="1.8" stroke-linejoin="round"/><circle cx="18.5" cy="18" r="1.5" fill="#A855F7"/></g>
+    <!-- Hairline divider -->
+    <line x1="644" y1="76" x2="1156" y2="76" stroke="#A855F7" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Tech Pills -->
+      <g>
+        <rect x="667.0" y="105.5" width="142" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#A855F7" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-2.25s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="667.0" y="105.5" width="142" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(680.0, 115.5) scale(0.6667)" fill="#C084FC"><path d="M12 2l2.1 6.4L20.5 10.5l-6.4 2.1L12 19l-2.1-6.4L3.5 10.5l6.4-2.1L12 2zm7 12l.9 2.6L22.5 17.5l-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9L19 14z"/></g>
+        <text class="pill-label" x="705.0" y="128.0">Generative AI</text>
+      </g>
+      <g>
+        <rect x="821.0" y="105.5" width="134" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#A855F7" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-2.7s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="821.0" y="105.5" width="134" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(834.0, 115.5) scale(0.6667)" fill="#A855F7"><circle cx="5" cy="12" r="2.2"/><circle cx="19" cy="6" r="2.2"/><circle cx="19" cy="18" r="2.2"/><circle cx="12" cy="12" r="2.4"/><path d="M7.2 12h2.4M14.1 10.8l2.9-3.2M14.1 13.2l2.9 3.2" fill="none" stroke="#A855F7" stroke-width="1.8" stroke-linecap="round"/></g>
+        <text class="pill-label" x="859.0" y="128.0">LLMs &amp; RAG</text>
+      </g>
+      <g>
+        <rect x="967.0" y="105.5" width="166" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#A855F7" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-3.15s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="967.0" y="105.5" width="166" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(980.0, 115.5) scale(0.6667)" fill="#D8B4FE"><circle cx="5" cy="7" r="2"/><circle cx="5" cy="17" r="2"/><circle cx="12" cy="12" r="2.4"/><circle cx="19" cy="7" r="2"/><circle cx="19" cy="17" r="2"/><path d="M6.8 8.2l3.4 2.5M6.8 15.8l3.4-2.5M13.8 10.7l3.4-2.5M13.8 13.3l3.4 2.5" fill="none" stroke="#D8B4FE" stroke-width="1.6" stroke-linecap="round"/></g>
+        <text class="pill-label" x="1005.0" y="128.0">Machine Learning</text>
+      </g>
+      <g>
+        <rect x="681.5" y="157.5" width="103" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#A855F7" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-3.6s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="681.5" y="157.5" width="103" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(694.5, 167.5) scale(0.6667)" fill="#C084FC"><path d="M3 8V4a1 1 0 011-1h4M16 3h4a1 1 0 011 1v4M21 16v4a1 1 0 01-1 1h-4M8 21H4a1 1 0 01-1-1v-4" fill="none" stroke="#C084FC" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="2.5"/><path d="M12 6.5v2M12 15.5v2M6.5 12h2M15.5 12h2" fill="none" stroke="#C084FC" stroke-width="1.6" stroke-linecap="round"/></g>
+        <text class="pill-label" x="719.5" y="180.0">YOLOv8</text>
+      </g>
+      <g>
+        <rect x="796.5" y="157.5" width="102" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#A855F7" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-4.05s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="796.5" y="157.5" width="102" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(809.5, 167.5) scale(0.6667)" fill="#38BDF8"><path fill="#38BDF8" d="M11.8992.8525C8.735.8525 6.17 3.4175 6.17 6.5817c0 2.102 1.1321 3.9398 2.8198 4.9366l1.6412-2.7849c.0411-.0699.0176-.1593-.0495-.2048-.6233-.4227-1.0328-1.137-1.0328-1.947 0-1.298 1.0524-2.3504 2.3505-2.3504 1.2981 0 2.3505 1.0524 2.3505 2.3505 0 .8098-.4095 1.5242-1.0328 1.947-.0671.0454-.0907.1348-.0495.2047l1.6414 2.785c1.6878-.9969 2.8199-2.8346 2.8199-4.9367 0-3.1642-2.5653-5.7292-5.7295-5.7292zm-6.17 10.8366C2.565 11.6891 0 14.2541 0 17.4183c0 3.1642 2.565 5.7292 5.7292 5.7292 3.1798 0 5.8074-2.6995 5.7275-5.8762H8.2313c-.0847 0-.1513.0717-.1519.1564-.0082 1.266-1.0644 2.3411-2.3502 2.3411-1.2981 0-2.3505-1.0524-2.3505-2.3505 0-1.2982 1.0524-2.3505 2.3505-2.3505.34 0 .663.0724.9547.2022.0713.0318.1566.0077.1962-.0595l1.6464-2.7935c-.8273-.4636-1.7815-.7279-2.7973-.7279zm15.4424.7614l-1.6366 2.7878c-.041.07-.0172.1594.05.2048.624.4217 1.0348 1.1354 1.0363 1.9452.0022 1.298-1.0483 2.352-2.3465 2.3542-1.298.0023-2.3523-1.0482-2.3545-2.3462-.0015-.8098.4068-1.5248 1.0294-1.9486.067-.0457.0905-.1353.0492-.2051l-1.6464-2.7818c-1.6859.9998-2.8146 2.8394-2.811 4.9415.0056 3.1641 2.575 5.7248 5.7393 5.7192 3.1641-.0054 5.7246-2.575 5.7192-5.7392-.0037-2.1022-1.139-3.938-2.8284-4.9318z"/></g>
+        <text class="pill-label" x="834.5" y="180.0">OpenCV</text>
+      </g>
+      <g>
+        <rect x="910.5" y="157.5" width="97" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#A855F7" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-4.5s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="910.5" y="157.5" width="97" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(923.5, 167.5) scale(0.6667)" fill="#E2E8F0"><path fill="#E2E8F0" d="M16.361 10.26a.894.894 0 0 0-.558.47l-.072.148.001.207c0 .193.004.217.059.353.076.193.152.312.291.448.24.238.51.3.872.205a.86.86 0 0 0 .517-.436.752.752 0 0 0 .08-.498c-.064-.453-.33-.782-.724-.897a1.06 1.06 0 0 0-.466 0zm-9.203.005c-.305.096-.533.32-.65.639a1.187 1.187 0 0 0-.06.52c.057.309.31.59.598.667.362.095.632.033.872-.205.14-.136.215-.255.291-.448.055-.136.059-.16.059-.353l.001-.207-.072-.148a.894.894 0 0 0-.565-.472 1.02 1.02 0 0 0-.474.007Zm4.184 2c-.131.071-.223.25-.195.383.031.143.157.288.353.407.105.063.112.072.117.136.004.038-.01.146-.029.243-.02.094-.036.194-.036.222.002.074.07.195.143.253.064.052.076.054.255.059.164.005.198.001.264-.03.169-.082.212-.234.15-.525-.052-.243-.042-.28.087-.355.137-.08.281-.219.324-.314a.365.365 0 0 0-.175-.48.394.394 0 0 0-.181-.033c-.126 0-.207.03-.355.124l-.085.053-.053-.032c-.219-.13-.259-.145-.391-.143a.396.396 0 0 0-.193.032zm.39-2.195c-.373.036-.475.05-.654.086-.291.06-.68.195-.951.328-.94.46-1.589 1.226-1.787 2.114-.04.176-.045.234-.045.53 0 .294.005.357.043.524.264 1.16 1.332 2.017 2.714 2.173.3.033 1.596.033 1.896 0 1.11-.125 2.064-.727 2.493-1.571.114-.226.169-.372.22-.602.039-.167.044-.23.044-.523 0-.297-.005-.355-.045-.531-.288-1.29-1.539-2.304-3.072-2.497a6.873 6.873 0 0 0-.855-.031zm.645.937a3.283 3.283 0 0 1 1.44.514c.223.148.537.458.671.662.166.251.26.508.303.82.02.143.01.251-.043.482-.08.345-.332.705-.672.957a3.115 3.115 0 0 1-.689.348c-.382.122-.632.144-1.525.138-.582-.006-.686-.01-.853-.042-.57-.107-1.022-.334-1.35-.68-.264-.28-.385-.535-.45-.946-.03-.192.025-.509.137-.776.136-.326.488-.73.836-.963.403-.269.934-.46 1.422-.512.187-.02.586-.02.773-.002zm-5.503-11a1.653 1.653 0 0 0-.683.298C5.617.74 5.173 1.666 4.985 2.819c-.07.436-.119 1.04-.119 1.503 0 .544.064 1.24.155 1.721.02.107.031.202.023.208a8.12 8.12 0 0 1-.187.152 5.324 5.324 0 0 0-.949 1.02 5.49 5.49 0 0 0-.94 2.339 6.625 6.625 0 0 0-.023 1.357c.091.78.325 1.438.727 2.04l.13.195-.037.064c-.269.452-.498 1.105-.605 1.732-.084.496-.095.629-.095 1.294 0 .67.009.803.088 1.266.095.555.288 1.143.503 1.534.071.128.243.393.264.407.007.003-.014.067-.046.141a7.405 7.405 0 0 0-.548 1.873c-.062.417-.071.552-.071.991 0 .56.031.832.148 1.279L3.42 24h1.478l-.05-.091c-.297-.552-.325-1.575-.068-2.597.117-.472.25-.819.498-1.296l.148-.29v-.177c0-.165-.003-.184-.057-.293a.915.915 0 0 0-.194-.25 1.74 1.74 0 0 1-.385-.543c-.424-.92-.506-2.286-.208-3.451.124-.486.329-.918.544-1.154a.787.787 0 0 0 .223-.531c0-.195-.07-.355-.224-.522a3.136 3.136 0 0 1-.817-1.729c-.14-.96.114-2.005.69-2.834.563-.814 1.353-1.336 2.237-1.475.199-.033.57-.028.776.01.226.04.367.028.512-.041.179-.085.268-.19.374-.431.093-.215.165-.333.36-.576.234-.29.46-.489.822-.729.413-.27.884-.467 1.352-.561.17-.035.25-.04.569-.04.319 0 .398.005.569.04a4.07 4.07 0 0 1 1.914.997c.117.109.398.457.488.602.034.057.095.177.132.267.105.241.195.346.374.43.14.068.286.082.503.045.343-.058.607-.053.943.016 1.144.23 2.14 1.173 2.581 2.437.385 1.108.276 2.267-.296 3.153-.097.15-.193.27-.333.419-.301.322-.301.722-.001 1.053.493.539.801 1.866.708 3.036-.062.772-.26 1.463-.533 1.854a2.096 2.096 0 0 1-.224.258.916.916 0 0 0-.194.25c-.054.109-.057.128-.057.293v.178l.148.29c.248.476.38.823.498 1.295.253 1.008.231 2.01-.059 2.581a.845.845 0 0 0-.044.098c0 .006.329.009.732.009h.73l.02-.074.036-.134c.019-.076.057-.3.088-.516.029-.217.029-1.016 0-1.258-.11-.875-.295-1.57-.597-2.226-.032-.074-.053-.138-.046-.141.008-.005.057-.074.108-.152.376-.569.607-1.284.724-2.228.031-.26.031-1.378 0-1.628-.083-.645-.182-1.082-.348-1.525a6.083 6.083 0 0 0-.329-.7l-.038-.064.131-.194c.402-.604.636-1.262.727-2.04a6.625 6.625 0 0 0-.024-1.358 5.512 5.512 0 0 0-.939-2.339 5.325 5.325 0 0 0-.95-1.02 8.097 8.097 0 0 1-.186-.152.692.692 0 0 1 .023-.208c.208-1.087.201-2.443-.017-3.503-.19-.924-.535-1.658-.98-2.082-.354-.338-.716-.482-1.15-.455-.996.059-1.8 1.205-2.116 3.01a6.805 6.805 0 0 0-.097.726c0 .036-.007.066-.015.066a.96.96 0 0 1-.149-.078A4.857 4.857 0 0 0 12 3.03c-.832 0-1.687.243-2.456.698a.958.958 0 0 1-.148.078c-.008 0-.015-.03-.015-.066a6.71 6.71 0 0 0-.097-.725C8.997 1.392 8.337.319 7.46.048a2.096 2.096 0 0 0-.585-.041Zm.293 1.402c.248.197.523.759.682 1.388.03.113.06.244.069.292.007.047.026.152.041.233.067.365.098.76.102 1.24l.002.475-.12.175-.118.178h-.278c-.324 0-.646.041-.954.124l-.238.06c-.033.007-.038-.003-.057-.144a8.438 8.438 0 0 1 .016-2.323c.124-.788.413-1.501.696-1.711.067-.05.079-.049.157.013zm9.825-.012c.17.126.358.46.498.888.28.854.36 2.028.212 3.145-.019.14-.024.151-.057.144l-.238-.06a3.693 3.693 0 0 0-.954-.124h-.278l-.119-.178-.119-.175.002-.474c.004-.669.066-1.19.214-1.772.157-.623.434-1.185.68-1.382.078-.062.09-.063.159-.012z"/></g>
+        <text class="pill-label" x="948.5" y="180.0">Ollama</text>
+      </g>
+      <g>
+        <rect x="1019.5" y="157.5" width="99" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#A855F7" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-4.95s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="1019.5" y="157.5" width="99" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(1032.5, 167.5) scale(0.6667)" fill="#F43F5E"><path fill="#F43F5E" d="m12 16.5 3.897-2.25v-4.5L12 7.5 8.103 9.75v4.5zM1.607 18 12 24l3.897-2.25v-4.5L12 19.5l-6.495-3.75v-7.5L12 4.5l6.495 3.75v15L22.393 21V6L12 0 1.607 6Z"/></g>
+        <text class="pill-label" x="1057.5" y="180.0">Qdrant</text>
+      </g>
+  </g>
+  <!-- Card static border + orbiting neon border beam -->
+  <rect x="624" y="24" width="552" height="205" rx="16" ry="16" fill="none" stroke="#A855F7" stroke-opacity="0.26" stroke-width="1.2"/>
+  <rect x="624" y="24" width="552" height="205" rx="16" ry="16" fill="none" stroke="#A855F7" stroke-width="2" stroke-linecap="round" stroke-dasharray="135 1351.53" filter="url(#beamGlow)">
+    <animate attributeName="stroke-dashoffset" values="0; -1486.53" dur="8.4s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Card 03 // FULL-STACK & DATA -->
+  <g clip-path="url(#clip-c3)">
+    <rect x="24" y="261" width="552" height="205" rx="16" ry="16" fill="url(#bg-c3)"/>
+    <!-- Subtle top inner accent glow -->
+    <rect x="24" y="261" width="552" height="3" fill="url(#topglow-c3)"/>
+    <!-- Diagonal glass sheen sweep -->
+    <g transform="skewX(-22)">
+      <rect x="-236" y="241" width="170" height="265" fill="url(#cardSheen)">
+        <animate attributeName="x" values="-236; 796" dur="10.2s" begin="-1.8s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <!-- Header bar -->
+    <circle cx="52" cy="290" r="3.6" fill="none" stroke="#2DD4BF" stroke-width="1.3">
+      <animate attributeName="r" values="3.5;9.5" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="52" cy="290" r="3.5" fill="#2DD4BF">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="2.4s" begin="-1.2s" repeatCount="indefinite"/>
+    </circle>
+    <text class="mono card-title" x="68" y="294.5" fill="#2DD4BF">03 // FULL-STACK &amp; DATA</text>
+    <!-- Count badge -->
+    <rect x="458" y="280" width="68" height="20" rx="10" fill="#2DD4BF" fill-opacity="0.12" stroke="#2DD4BF" stroke-opacity="0.38" stroke-width="0.9"/>
+    <text class="mono count-badge" x="492.0" y="293.5" text-anchor="middle" fill="#2DD4BF">8 TOOLS</text>
+    <!-- Minimalist corner icon -->
+    <g transform="translate(534, 280) scale(0.833)"><path d="M12 3L3 8l9 5 9-5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5" fill="none" stroke="#2DD4BF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <!-- Hairline divider -->
+    <line x1="44" y1="313" x2="556" y2="313" stroke="#2DD4BF" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Tech Pills -->
+      <g>
+        <rect x="59.5" y="342.5" width="111" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-5.4s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="59.5" y="342.5" width="111" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(72.5, 352.5) scale(0.6667)" fill="#38BDF8"><path fill="#38BDF8" d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></g>
+        <text class="pill-label" x="97.5" y="365.0">React.js</text>
+      </g>
+      <g>
+        <rect x="182.5" y="342.5" width="103" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-5.85s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="182.5" y="342.5" width="103" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(195.5, 352.5) scale(0.6667)" fill="#4ADE80"><path fill="#4ADE80" d="M11.998,24c-0.321,0-0.641-0.084-0.922-0.247l-2.936-1.737c-0.438-0.245-0.224-0.332-0.08-0.383 c0.585-0.203,0.703-0.25,1.328-0.604c0.065-0.037,0.151-0.023,0.218,0.017l2.256,1.339c0.082,0.045,0.197,0.045,0.272,0l8.795-5.076 c0.082-0.047,0.134-0.141,0.134-0.238V6.921c0-0.099-0.053-0.192-0.137-0.242l-8.791-5.072c-0.081-0.047-0.189-0.047-0.271,0 L3.075,6.68C2.99,6.729,2.936,6.825,2.936,6.921v10.15c0,0.097,0.054,0.189,0.139,0.235l2.409,1.392 c1.307,0.654,2.108-0.116,2.108-0.89V7.787c0-0.142,0.114-0.253,0.256-0.253h1.115c0.139,0,0.255,0.112,0.255,0.253v10.021 c0,1.745-0.95,2.745-2.604,2.745c-0.508,0-0.909,0-2.026-0.551L2.28,18.675c-0.57-0.329-0.922-0.945-0.922-1.604V6.921 c0-0.659,0.353-1.275,0.922-1.603l8.795-5.082c0.557-0.315,1.296-0.315,1.848,0l8.794,5.082c0.57,0.329,0.924,0.944,0.924,1.603 v10.15c0,0.659-0.354,1.273-0.924,1.604l-8.794,5.078C12.643,23.916,12.324,24,11.998,24z M19.099,13.993 c0-1.9-1.284-2.406-3.987-2.763c-2.731-0.361-3.009-0.548-3.009-1.187c0-0.528,0.235-1.233,2.258-1.233 c1.807,0,2.473,0.389,2.747,1.607c0.024,0.115,0.129,0.199,0.247,0.199h1.141c0.071,0,0.138-0.031,0.186-0.081 c0.048-0.054,0.074-0.123,0.067-0.196c-0.177-2.098-1.571-3.076-4.388-3.076c-2.508,0-4.004,1.058-4.004,2.833 c0,1.925,1.488,2.457,3.895,2.695c2.88,0.282,3.103,0.703,3.103,1.269c0,0.983-0.789,1.402-2.642,1.402 c-2.327,0-2.839-0.584-3.011-1.742c-0.02-0.124-0.126-0.215-0.253-0.215h-1.137c-0.141,0-0.254,0.112-0.254,0.253 c0,1.482,0.806,3.248,4.655,3.248C17.501,17.007,19.099,15.91,19.099,13.993z"/></g>
+        <text class="pill-label" x="220.5" y="365.0">Node.js</text>
+      </g>
+      <g>
+        <rect x="297.5" y="342.5" width="125" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-0.3s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="297.5" y="342.5" width="125" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(310.5, 352.5) scale(0.6667)" fill="#E2E8F0"><path fill="#E2E8F0" d="M12.262 16.666h1.146l6.975-9.325H19.22zm9.778 1.441v.004l-4.334-5.706-.557.74 4.873 6.682H.945V4.173h9.505l5.026 6.7.574-.772-4.374-5.928h.003l-.719-.945H0v17.544h24zM10.917 8.705a3.8 3.8 0 0 0-1.292-1.183q-.796-.45-1.916-.45c-.746 0-1.37.14-1.906.424a3.76 3.76 0 0 0-1.31 1.12 4.9 4.9 0 0 0-.75 1.581 7.17 7.17 0 0 0 0 3.696c.148.567.402 1.101.75 1.573a3.5 3.5 0 0 0 1.31 1.066q.803.39 1.906.389 1.77 0 2.739-.868.966-.867 1.328-2.457h-1.139q-.271 1.084-.977 1.734-.704.651-1.952.65-.812 0-1.392-.342a3.1 3.1 0 0 1-.957-.869 3.5 3.5 0 0 1-.551-1.182 5 5 0 0 1-.17-1.133 9 9 0 0 0-.015-.286 4.5 4.5 0 0 1 .015-.829c.047-.418.147-.83.296-1.223A3.7 3.7 0 0 1 5.54 9.05a2.9 2.9 0 0 1 .922-.742q.541-.28 1.246-.28c.47 0 .869.093 1.23.28q.541.281.922.742.379.461.587 1.057t.225 1.246H5.625l.004.957h6.182a7.3 7.3 0 0 0-.18-1.924 4.9 4.9 0 0 0-.715-1.68z"/></g>
+        <text class="pill-label" x="335.5" y="365.0">Express.js</text>
+      </g>
+      <g>
+        <rect x="434.5" y="342.5" width="106" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-0.75s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="434.5" y="342.5" width="106" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(447.5, 352.5) scale(0.6667)" fill="#2DD4BF"><path fill="#2DD4BF" d="M12 .0387C5.3729.0384.0003 5.3931 0 11.9988c-.001 6.6066 5.372 11.9628 12 11.9625 6.628.0003 12.001-5.3559 12-11.9625-.0003-6.6057-5.3729-11.9604-12-11.96m-.829 5.4153h7.55l-7.5805 5.3284h5.1828L5.279 18.5436q2.9466-6.5444 5.892-13.0896"/></g>
+        <text class="pill-label" x="472.5" y="365.0">FastAPI</text>
+      </g>
+      <g>
+        <rect x="70.0" y="394.5" width="111" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-1.2s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="70.0" y="394.5" width="111" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(83.0, 404.5) scale(0.6667)" fill="#4ADE80"><path fill="#4ADE80" d="M17.193 9.555c-1.264-5.58-4.252-7.414-4.573-8.115-.28-.394-.53-.954-.735-1.44-.036.495-.055.685-.523 1.184-.723.566-4.438 3.682-4.74 10.02-.282 5.912 4.27 9.435 4.888 9.884l.07.05A73.49 73.49 0 0111.91 24h.481c.114-1.032.284-2.056.51-3.07.417-.296.604-.463.85-.693a11.342 11.342 0 003.639-8.464c.01-.814-.103-1.662-.197-2.218zm-5.336 8.195s0-8.291.275-8.29c.213 0 .49 10.695.49 10.695-.381-.045-.765-1.76-.765-2.405z"/></g>
+        <text class="pill-label" x="108.0" y="417.0">MongoDB</text>
+      </g>
+      <g>
+        <rect x="193.0" y="394.5" width="98" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-1.65s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="193.0" y="394.5" width="98" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(206.0, 404.5) scale(0.6667)" fill="#38BDF8"><path fill="#38BDF8" d="M16.405 5.501c-.115 0-.193.014-.274.033v.013h.014c.054.104.146.18.214.273.054.107.1.214.154.32l.014-.015c.094-.066.14-.172.14-.333-.04-.047-.046-.094-.08-.14-.04-.067-.126-.1-.18-.153zM5.77 18.695h-.927a50.854 50.854 0 00-.27-4.41h-.008l-1.41 4.41H2.45l-1.4-4.41h-.01a72.892 72.892 0 00-.195 4.41H0c.055-1.966.192-3.81.41-5.53h1.15l1.335 4.064h.008l1.347-4.064h1.095c.242 2.015.384 3.86.428 5.53zm4.017-4.08c-.378 2.045-.876 3.533-1.492 4.46-.482.716-1.01 1.073-1.583 1.073-.153 0-.34-.046-.566-.138v-.494c.11.017.24.026.386.026.268 0 .483-.075.647-.222.197-.18.295-.382.295-.605 0-.155-.077-.47-.23-.944L6.23 14.615h.91l.727 2.36c.164.536.233.91.205 1.123.4-1.064.678-2.227.835-3.483zm12.325 4.08h-2.63v-5.53h.885v4.85h1.745zm-3.32.135l-1.016-.5c.09-.076.177-.158.255-.25.433-.506.648-1.258.648-2.253 0-1.83-.718-2.746-2.155-2.746-.704 0-1.254.232-1.65.697-.43.508-.646 1.256-.646 2.245 0 .972.19 1.686.574 2.14.35.41.877.615 1.583.615.264 0 .506-.033.725-.098l1.325.772.36-.622zM15.5 17.588c-.225-.36-.337-.94-.337-1.736 0-1.393.424-2.09 1.27-2.09.443 0 .77.167.977.5.224.362.336.936.336 1.723 0 1.404-.424 2.108-1.27 2.108-.445 0-.77-.167-.978-.5zm-1.658-.425c0 .47-.172.856-.516 1.156-.344.3-.803.45-1.384.45-.543 0-1.064-.172-1.573-.515l.237-.476c.438.22.833.328 1.19.328.332 0 .593-.073.783-.22a.754.754 0 00.3-.615c0-.33-.23-.61-.648-.845-.388-.213-1.163-.657-1.163-.657-.422-.307-.632-.636-.632-1.177 0-.45.157-.81.47-1.085.315-.278.72-.415 1.22-.415.512 0 .98.136 1.4.41l-.213.476a2.726 2.726 0 00-1.064-.23c-.283 0-.502.068-.654.206a.685.685 0 00-.248.524c0 .328.234.61.666.85.393.215 1.187.67 1.187.67.433.305.648.63.648 1.168zm9.382-5.852c-.535-.014-.95.04-1.297.188-.1.04-.26.04-.274.167.055.053.063.14.11.214.08.134.218.313.346.407.14.11.28.216.427.31.26.16.555.255.81.416.145.094.293.213.44.313.073.05.12.14.214.172v-.02c-.046-.06-.06-.147-.105-.214-.067-.067-.134-.127-.2-.193a3.223 3.223 0 00-.695-.675c-.214-.146-.682-.35-.77-.595l-.013-.014c.146-.013.32-.066.46-.106.227-.06.435-.047.67-.106.106-.027.213-.06.32-.094v-.06c-.12-.12-.21-.283-.334-.395a8.867 8.867 0 00-1.104-.823c-.21-.134-.476-.22-.697-.334-.08-.04-.214-.06-.26-.127-.12-.146-.19-.34-.275-.514a17.69 17.69 0 01-.547-1.163c-.12-.262-.193-.523-.34-.763-.69-1.137-1.437-1.826-2.586-2.5-.247-.14-.543-.2-.856-.274-.167-.008-.334-.02-.5-.027-.11-.047-.216-.174-.31-.235-.38-.24-1.364-.76-1.644-.072-.18.434.267.862.422 1.082.115.153.26.328.34.5.047.116.06.235.107.356.106.294.207.622.347.897.073.14.153.287.247.413.054.073.146.107.167.227-.094.136-.1.334-.154.5-.24.757-.146 1.693.194 2.25.107.166.362.534.703.393.3-.12.234-.5.32-.835.02-.08.007-.133.048-.187v.015c.094.188.188.367.274.555.206.328.566.668.867.895.16.12.287.328.487.402v-.02h-.015c-.043-.058-.1-.086-.154-.133a3.445 3.445 0 01-.35-.4 8.76 8.76 0 01-.747-1.218c-.11-.21-.202-.436-.29-.643-.04-.08-.04-.2-.107-.24-.1.146-.247.273-.32.453-.127.288-.14.642-.188 1.01-.027.007-.014 0-.027.014-.214-.052-.287-.274-.367-.46-.2-.475-.233-1.238-.06-1.785.047-.14.247-.582.167-.716-.042-.127-.174-.2-.247-.303a2.478 2.478 0 01-.24-.427c-.16-.374-.24-.788-.414-1.162-.08-.173-.22-.354-.334-.513-.127-.18-.267-.307-.368-.52-.033-.073-.08-.194-.027-.274.014-.054.042-.075.094-.09.088-.072.335.022.422.062.247.1.455.194.662.334.094.066.195.193.315.226h.14c.214.047.455.014.655.073.355.114.675.28.962.46a5.953 5.953 0 012.085 2.286c.08.154.115.295.188.455.14.33.313.663.455.982.14.315.275.636.476.897.1.14.502.213.682.286.133.06.34.115.46.188.23.14.454.3.67.454.11.076.443.243.463.378z"/></g>
+        <text class="pill-label" x="231.0" y="417.0">MySQL</text>
+      </g>
+      <g>
+        <rect x="303.0" y="394.5" width="99" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-2.1s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="303.0" y="394.5" width="99" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(316.0, 404.5) scale(0.6667)" fill="#7DD3FC"><path fill="#7DD3FC" d="M21.678.521c-1.032-.92-2.28-.55-3.513.544a8.71 8.71 0 0 0-.547.535c-2.109 2.237-4.066 6.38-4.674 9.544.237.48.422 1.093.544 1.561a13.044 13.044 0 0 1 .164.703s-.019-.071-.096-.296l-.05-.146a1.689 1.689 0 0 0-.033-.08c-.138-.32-.518-.995-.686-1.289-.143.423-.27.818-.376 1.176.484.884.778 2.4.778 2.4s-.025-.099-.147-.442c-.107-.303-.644-1.244-.772-1.464-.217.804-.304 1.346-.226 1.478.152.256.296.698.422 1.186.286 1.1.485 2.44.485 2.44l.017.224a22.41 22.41 0 0 0 .056 2.748c.095 1.146.273 2.13.5 2.657l.155-.084c-.334-1.038-.47-2.399-.41-3.967.09-2.398.642-5.29 1.661-8.304 1.723-4.55 4.113-8.201 6.3-9.945-1.993 1.8-4.692 7.63-5.5 9.788-.904 2.416-1.545 4.684-1.931 6.857.666-2.037 2.821-2.912 2.821-2.912s1.057-1.304 2.292-3.166c-.74.169-1.955.458-2.362.629-.6.251-.762.337-.762.337s1.945-1.184 3.613-1.72C21.695 7.9 24.195 2.767 21.678.521m-18.573.543A1.842 1.842 0 0 0 1.27 2.9v16.608a1.84 1.84 0 0 0 1.835 1.834h9.418a22.953 22.953 0 0 1-.052-2.707c-.006-.062-.011-.141-.016-.2a27.01 27.01 0 0 0-.473-2.378c-.121-.47-.275-.898-.369-1.057-.116-.197-.098-.31-.097-.432 0-.12.015-.245.037-.386a9.98 9.98 0 0 1 .234-1.045l.217-.028c-.017-.035-.014-.065-.031-.097l-.041-.381a32.8 32.8 0 0 1 .382-1.194l.2-.019c-.008-.016-.01-.038-.018-.053l-.043-.316c.63-3.28 2.587-7.443 4.8-9.791.066-.069.133-.128.198-.194Z"/></g>
+        <text class="pill-label" x="341.0" y="417.0">SQLite</text>
+      </g>
+      <g>
+        <rect x="414.0" y="394.5" width="116" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#2DD4BF" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-2.55s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="414.0" y="394.5" width="116" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(427.0, 404.5) scale(0.6667)" fill="#E2E8F0"><path fill="#E2E8F0" d="M11.9362.0137a12.1694 12.1694 0 00-2.9748.378C4.2816 1.5547.5678 5.7944.0918 10.6012c-.59 4.5488 1.7079 9.2856 5.6437 11.6345 3.8608 2.4179 9.0926 2.3199 12.8734-.223 3.3969-2.206 5.5118-6.2277 5.3858-10.2845-.058-4.0159-2.31-7.9167-5.7588-9.9796C16.354.5876 14.1431.0047 11.9362.0137zm-.063 1.696c4.9448-.007 9.7886 3.8137 10.2815 8.9245.945 5.6597-3.7528 11.4125-9.4875 11.5795-5.4538.544-10.7245-4.0798-10.8795-9.5566-.407-4.4338 2.5159-8.8346 6.6977-10.2995a9.1126 9.1126 0 013.3878-.647zm5.0908 3.2248c-2.6869 2.0849-5.2598 4.3078-7.8886 6.4567 1.2029.017 2.4118.016 3.6208.01 1.41-2.165 2.8589-4.3008 4.2678-6.4667zm-5.6647 7.6536c-1.41 2.166-2.86 4.3088-4.2699 6.4737 2.693-2.0799 5.2548-4.3198 7.9017-6.4557a255.4132 255.4132 0 00-3.6318-.018z"/></g>
+        <text class="pill-label" x="452.0" y="417.0">Socket.IO</text>
+      </g>
+  </g>
+  <!-- Card static border + orbiting neon border beam -->
+  <rect x="24" y="261" width="552" height="205" rx="16" ry="16" fill="none" stroke="#2DD4BF" stroke-opacity="0.26" stroke-width="1.2"/>
+  <rect x="24" y="261" width="552" height="205" rx="16" ry="16" fill="none" stroke="#2DD4BF" stroke-width="2" stroke-linecap="round" stroke-dasharray="135 1351.53" filter="url(#beamGlow)">
+    <animate attributeName="stroke-dashoffset" values="0; -1486.53" dur="6.8s" repeatCount="indefinite"/>
+  </rect>
+  <!-- Card 04 // DEVOPS & TOOLS -->
+  <g clip-path="url(#clip-c4)">
+    <rect x="624" y="261" width="552" height="205" rx="16" ry="16" fill="url(#bg-c4)"/>
+    <!-- Subtle top inner accent glow -->
+    <rect x="624" y="261" width="552" height="3" fill="url(#topglow-c4)"/>
+    <!-- Diagonal glass sheen sweep -->
+    <g transform="skewX(-22)">
+      <rect x="364" y="241" width="170" height="265" fill="url(#cardSheen)">
+        <animate attributeName="x" values="364; 1396" dur="12s" begin="-5.2s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+    <!-- Header bar -->
+    <circle cx="652" cy="290" r="3.6" fill="none" stroke="#6366F1" stroke-width="1.3">
+      <animate attributeName="r" values="3.5;9.5" dur="2.4s" begin="-1.8s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.85;0" dur="2.4s" begin="-1.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="652" cy="290" r="3.5" fill="#6366F1">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="2.4s" begin="-1.8s" repeatCount="indefinite"/>
+    </circle>
+    <text class="mono card-title" x="668" y="294.5" fill="#6366F1">04 // DEVOPS &amp; TOOLS</text>
+    <!-- Count badge -->
+    <rect x="1058" y="280" width="68" height="20" rx="10" fill="#6366F1" fill-opacity="0.12" stroke="#6366F1" stroke-opacity="0.38" stroke-width="0.9"/>
+    <text class="mono count-badge" x="1092.0" y="293.5" text-anchor="middle" fill="#6366F1">5 TOOLS</text>
+    <!-- Minimalist corner icon -->
+    <g transform="translate(1134, 280) scale(0.833)"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="#6366F1" stroke-width="1.7"/><path d="M7.5 10l2.8 2.5L7.5 15M12.5 15h4" fill="none" stroke="#6366F1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></g>
+    <!-- Hairline divider -->
+    <line x1="644" y1="313" x2="1156" y2="313" stroke="#6366F1" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Tech Pills -->
+      <g>
+        <rect x="752.0" y="342.5" width="99" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#6366F1" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-3.0s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="752.0" y="342.5" width="99" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(765.0, 352.5) scale(0.6667)" fill="#38BDF8"><path fill="#38BDF8" d="M13.983 11.078h2.119a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.119a.185.185 0 00-.185.185v1.888c0 .102.083.185.185.185m-2.954-5.43h2.118a.186.186 0 00.186-.186V3.574a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m0 2.716h2.118a.187.187 0 00.186-.186V6.29a.186.186 0 00-.186-.185h-2.118a.185.185 0 00-.185.185v1.887c0 .102.082.185.185.186m-2.93 0h2.12a.186.186 0 00.184-.186V6.29a.185.185 0 00-.185-.185H8.1a.185.185 0 00-.185.185v1.887c0 .102.083.185.185.186m-2.964 0h2.119a.186.186 0 00.185-.186V6.29a.185.185 0 00-.185-.185H5.136a.186.186 0 00-.186.185v1.887c0 .102.084.185.186.186m5.893 2.715h2.118a.186.186 0 00.186-.185V9.006a.186.186 0 00-.186-.186h-2.118a.185.185 0 00-.185.185v1.888c0 .102.082.185.185.185m-2.93 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.083.185.185.185m-2.964 0h2.119a.185.185 0 00.185-.185V9.006a.185.185 0 00-.184-.186h-2.12a.186.186 0 00-.186.186v1.887c0 .102.084.185.186.185m-2.92 0h2.12a.185.185 0 00.184-.185V9.006a.185.185 0 00-.184-.186h-2.12a.185.185 0 00-.184.185v1.888c0 .102.082.185.185.185M23.763 9.89c-.065-.051-.672-.51-1.954-.51-.338.001-.676.03-1.01.087-.248-1.7-1.653-2.53-1.716-2.566l-.344-.199-.226.327c-.284.438-.49.922-.612 1.43-.23.97-.09 1.882.403 2.661-.595.332-1.55.413-1.744.42H.751a.751.751 0 00-.75.748 11.376 11.376 0 00.692 4.062c.545 1.428 1.355 2.48 2.41 3.124 1.18.723 3.1 1.137 5.275 1.137.983.003 1.963-.086 2.93-.266a12.248 12.248 0 003.823-1.389c.98-.567 1.86-1.288 2.61-2.136 1.252-1.418 1.998-2.997 2.553-4.4h.221c1.372 0 2.215-.549 2.68-1.009.309-.293.55-.65.707-1.046l.098-.288Z"/></g>
+        <text class="pill-label" x="790.0" y="365.0">Docker</text>
+      </g>
+      <g>
+        <rect x="863.0" y="342.5" width="75" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#6366F1" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-3.45s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="863.0" y="342.5" width="75" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(876.0, 352.5) scale(0.6667)" fill="#F97316"><path fill="#F97316" d="M13.09 23.549a1.54 1.54 0 0 1-2.18 0L.451 13.089a1.54 1.54 0 0 1 0-2.179l7.191-7.19 2.733 2.733a1.85 1.85 0 0 0 .964 2.326v6.66a1.849 1.849 0 1 0 1.54 0V8.957l2.508 2.508a1.85 1.85 0 1 0 1.09-1.09l-2.634-2.634a1.85 1.85 0 0 0-2.378-2.377L8.73 2.63 10.91.451a1.54 1.54 0 0 1 2.179 0l10.459 10.46a1.54 1.54 0 0 1 0 2.179z"/></g>
+        <text class="pill-label" x="901.0" y="365.0">Git</text>
+      </g>
+      <g>
+        <rect x="950.0" y="342.5" width="98" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#6366F1" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-3.9s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="950.0" y="342.5" width="98" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(963.0, 352.5) scale(0.6667)" fill="#E2E8F0"><path fill="#E2E8F0" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></g>
+        <text class="pill-label" x="988.0" y="365.0">GitHub</text>
+      </g>
+      <g>
+        <rect x="774.0" y="394.5" width="151" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#6366F1" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-4.35s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="774.0" y="394.5" width="151" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(787.0, 404.5) scale(0.6667)" fill="#818CF8"><path fill="#818CF8" d="M10.984 13.836a.5.5 0 0 1-.353-.146l-.745-.743a.5.5 0 1 1 .706-.708l.392.391 1.181-1.18a.5.5 0 0 1 .708.707l-1.535 1.533a.504.504 0 0 1-.354.146zm9.353-.147l1.534-1.532a.5.5 0 0 0-.707-.707l-1.181 1.18-.392-.391a.5.5 0 1 0-.706.708l.746.743a.497.497 0 0 0 .706-.001zM4.527 7.452l2.557-1.585A1 1 0 0 0 7.09 4.17L4.533 2.56A1 1 0 0 0 3 3.406v3.196a1.001 1.001 0 0 0 1.527.85zm2.03-2.436L4 6.602V3.406l2.557 1.61zM24 12.5c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3h-2.08a3.503 3.503 0 0 1-3.46 3 3.502 3.502 0 0 1-3.46-3h-.558c-.972 0-1.85-.399-2.482-1.042V17c0 1.654 1.346 3 3 3h.04c.244-1.693 1.7-3 3.46-3 1.93 0 3.5 1.57 3.5 3.5S13.43 24 11.5 24a3.502 3.502 0 0 1-3.46-3H8c-2.206 0-4-1.794-4-4V9.899A5.008 5.008 0 0 1 0 5c0-2.757 2.243-5 5-5s5 2.243 5 5a5.005 5.005 0 0 1-4.952 4.998A2.482 2.482 0 0 0 7.482 12h.558c.244-1.693 1.7-3 3.46-3a3.502 3.502 0 0 1 3.46 3h2.08a3.503 3.503 0 0 1 3.46-3c1.93 0 3.5 1.57 3.5 3.5zm-15 8c0 1.378 1.122 2.5 2.5 2.5s2.5-1.122 2.5-2.5-1.122-2.5-2.5-2.5S9 19.122 9 20.5zM5 9c2.206 0 4-1.794 4-4S7.206 1 5 1 1 2.794 1 5s1.794 4 4 4zm9 3.5c0-1.378-1.122-2.5-2.5-2.5S9 11.122 9 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm9 0c0-1.378-1.122-2.5-2.5-2.5S18 11.122 18 12.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5zm-13 8a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm2 0a.5.5 0 1 0 1 0 .5.5 0 0 0-1 0zm12 0c0 1.93-1.57 3.5-3.5 3.5a3.503 3.503 0 0 1-3.46-3.002c-.007.001-.013.005-.021.005l-.506.017h-.017a.5.5 0 0 1-.016-.999l.506-.017c.018-.002.035.006.052.007A3.503 3.503 0 0 1 20.5 17c1.93 0 3.5 1.57 3.5 3.5zm-1 0c0-1.378-1.122-2.5-2.5-2.5S18 19.122 18 20.5s1.122 2.5 2.5 2.5 2.5-1.122 2.5-2.5z"/></g>
+        <text class="pill-label" x="812.0" y="417.0">GitHub Actions</text>
+      </g>
+      <g>
+        <rect x="937.0" y="394.5" width="89" height="36" rx="10" ry="10" fill="#111A30" fill-opacity="0.88" stroke="#6366F1" stroke-width="1" stroke-opacity="0.28">
+          <animate attributeName="stroke-opacity" values="0.22;0.68;0.22" dur="5.6s" begin="-4.8s" repeatCount="indefinite"/>
+        </rect>
+        <rect x="937.0" y="394.5" width="89" height="36" rx="10" ry="10" fill="none" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="0.7"/>
+        <g transform="translate(950.0, 404.5) scale(0.6667)" fill="#FDE047"><path fill="#FDE047" d="M12.504 0c-.155 0-.315.008-.48.021-4.226.333-3.105 4.807-3.17 6.298-.076 1.092-.3 1.953-1.05 3.02-.885 1.051-2.127 2.75-2.716 4.521-.278.832-.41 1.684-.287 2.489a.424.424 0 00-.11.135c-.26.268-.45.6-.663.839-.199.199-.485.267-.797.4-.313.136-.658.269-.864.68-.09.189-.136.394-.132.602 0 .199.027.4.055.536.058.399.116.728.04.97-.249.68-.28 1.145-.106 1.484.174.334.535.47.94.601.81.2 1.91.135 2.774.6.926.466 1.866.67 2.616.47.526-.116.97-.464 1.208-.946.587-.003 1.23-.269 2.26-.334.699-.058 1.574.267 2.577.2.025.134.063.198.114.333l.003.003c.391.778 1.113 1.132 1.884 1.071.771-.06 1.592-.536 2.257-1.306.631-.765 1.683-1.084 2.378-1.503.348-.199.629-.469.649-.853.023-.4-.2-.811-.714-1.376v-.097l-.003-.003c-.17-.2-.25-.535-.338-.926-.085-.401-.182-.786-.492-1.046h-.003c-.059-.054-.123-.067-.188-.135a.357.357 0 00-.19-.064c.431-1.278.264-2.55-.173-3.694-.533-1.41-1.465-2.638-2.175-3.483-.796-1.005-1.576-1.957-1.56-3.368.026-2.152.236-6.133-3.544-6.139zm.529 3.405h.013c.213 0 .396.062.584.198.19.135.33.332.438.533.105.259.158.459.166.724 0-.02.006-.04.006-.06v.105a.086.086 0 01-.004-.021l-.004-.024a1.807 1.807 0 01-.15.706.953.953 0 01-.213.335.71.71 0 00-.088-.042c-.104-.045-.198-.064-.284-.133a1.312 1.312 0 00-.22-.066c.05-.06.146-.133.183-.198.053-.128.082-.264.088-.402v-.02a1.21 1.21 0 00-.061-.4c-.045-.134-.101-.2-.183-.333-.084-.066-.167-.132-.267-.132h-.016c-.093 0-.176.03-.262.132a.8.8 0 00-.205.334 1.18 1.18 0 00-.09.4v.019c.002.089.008.179.02.267-.193-.067-.438-.135-.607-.202a1.635 1.635 0 01-.018-.2v-.02a1.772 1.772 0 01.15-.768c.082-.22.232-.406.43-.533a.985.985 0 01.594-.2zm-2.962.059h.036c.142 0 .27.048.399.135.146.129.264.288.344.465.09.199.14.4.153.667v.004c.007.134.006.2-.002.266v.08c-.03.007-.056.018-.083.024-.152.055-.274.135-.393.2.012-.09.013-.18.003-.267v-.015c-.012-.133-.04-.2-.082-.333a.613.613 0 00-.166-.267.248.248 0 00-.183-.064h-.021c-.071.006-.13.04-.186.132a.552.552 0 00-.12.27.944.944 0 00-.023.33v.015c.012.135.037.2.08.334.046.134.098.2.166.268.01.009.02.018.034.024-.07.057-.117.07-.176.136a.304.304 0 01-.131.068 2.62 2.62 0 01-.275-.402 1.772 1.772 0 01-.155-.667 1.759 1.759 0 01.08-.668 1.43 1.43 0 01.283-.535c.128-.133.26-.2.418-.2zm1.37 1.706c.332 0 .733.065 1.216.399.293.2.523.269 1.052.468h.003c.255.136.405.266.478.399v-.131a.571.571 0 01.016.47c-.123.31-.516.643-1.063.842v.002c-.268.135-.501.333-.775.465-.276.135-.588.292-1.012.267a1.139 1.139 0 01-.448-.067 3.566 3.566 0 01-.322-.198c-.195-.135-.363-.332-.612-.465v-.005h-.005c-.4-.246-.616-.512-.686-.71-.07-.268-.005-.47.193-.6.224-.135.38-.271.483-.336.104-.074.143-.102.176-.131h.002v-.003c.169-.202.436-.47.839-.601.139-.036.294-.065.466-.065zm2.8 2.142c.358 1.417 1.196 3.475 1.735 4.473.286.534.855 1.659 1.102 3.024.156-.005.33.018.513.064.646-1.671-.546-3.467-1.089-3.966-.22-.2-.232-.335-.123-.335.59.534 1.365 1.572 1.646 2.757.13.535.16 1.104.021 1.67.067.028.135.06.205.067 1.032.534 1.413.938 1.23 1.537v-.043c-.06-.003-.12 0-.18 0h-.016c.151-.467-.182-.825-1.065-1.224-.915-.4-1.646-.336-1.77.465-.008.043-.013.066-.018.135-.068.023-.139.053-.209.064-.43.268-.662.669-.793 1.187-.13.533-.17 1.156-.205 1.869v.003c-.02.334-.17.838-.319 1.35-1.5 1.072-3.58 1.538-5.348.334a2.645 2.645 0 00-.402-.533 1.45 1.45 0 00-.275-.333c.182 0 .338-.03.465-.067a.615.615 0 00.314-.334c.108-.267 0-.697-.345-1.163-.345-.467-.931-.995-1.788-1.521-.63-.4-.986-.87-1.15-1.396-.165-.534-.143-1.085-.015-1.645.245-1.07.873-2.11 1.274-2.763.107-.065.037.135-.408.974-.396.751-1.14 2.497-.122 3.854a8.123 8.123 0 01.647-2.876c.564-1.278 1.743-3.504 1.836-5.268.048.036.217.135.289.202.218.133.38.333.59.465.21.201.477.335.876.335.039.003.075.006.11.006.412 0 .73-.134.997-.268.29-.134.52-.334.74-.4h.005c.467-.135.835-.402 1.044-.7zm2.185 8.958c.037.6.343 1.245.882 1.377.588.134 1.434-.333 1.791-.765l.211-.01c.315-.007.577.01.847.268l.003.003c.208.199.305.53.391.876.085.4.154.78.409 1.066.486.527.645.906.636 1.14l.003-.007v.018l-.003-.012c-.015.262-.185.396-.498.595-.63.401-1.746.712-2.457 1.57-.618.737-1.37 1.14-2.036 1.191-.664.053-1.237-.2-1.574-.898l-.005-.003c-.21-.4-.12-1.025.056-1.69.176-.668.428-1.344.463-1.897.037-.714.076-1.335.195-1.814.12-.465.308-.797.641-.984l.045-.022zm-10.814.049h.01c.053 0 .105.005.157.014.376.055.706.333 1.023.752l.91 1.664.003.003c.243.533.754 1.064 1.189 1.637.434.598.77 1.131.729 1.57v.006c-.057.744-.48 1.148-1.125 1.294-.645.135-1.52.002-2.395-.464-.968-.536-2.118-.469-2.857-.602-.369-.066-.61-.2-.723-.4-.11-.2-.113-.602.123-1.23v-.004l.002-.003c.117-.334.03-.752-.027-1.118-.055-.401-.083-.71.043-.94.16-.334.396-.4.69-.533.294-.135.64-.202.915-.47h.002v-.002c.256-.268.445-.601.668-.838.19-.201.38-.336.663-.336zm7.159-9.074c-.435.201-.945.535-1.488.535-.542 0-.97-.267-1.28-.466-.154-.134-.28-.268-.373-.335-.164-.134-.144-.333-.074-.333.109.016.129.134.199.2.096.066.215.2.36.333.292.2.68.467 1.167.467.485 0 1.053-.267 1.398-.466.195-.135.445-.334.648-.467.156-.136.149-.267.279-.267.128.016.034.134-.147.332a8.097 8.097 0 01-.69.468zm-1.082-1.583V5.64c-.006-.02.013-.042.029-.05.074-.043.18-.027.26.004.063 0 .16.067.15.135-.006.049-.085.066-.135.066-.055 0-.092-.043-.141-.068-.052-.018-.146-.008-.163-.065zm-.551 0c-.02.058-.113.049-.166.066-.047.025-.086.068-.14.068-.05 0-.13-.02-.136-.068-.01-.066.088-.133.15-.133.08-.031.184-.047.259-.005.019.009.036.03.03.05v.02h.003z"/></g>
+        <text class="pill-label" x="975.0" y="417.0">Linux</text>
+      </g>
+  </g>
+  <!-- Card static border + orbiting neon border beam -->
+  <rect x="624" y="261" width="552" height="205" rx="16" ry="16" fill="none" stroke="#6366F1" stroke-opacity="0.26" stroke-width="1.2"/>
+  <rect x="624" y="261" width="552" height="205" rx="16" ry="16" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-dasharray="135 1351.53" filter="url(#beamGlow)">
+    <animate attributeName="stroke-dashoffset" values="0; -1486.53" dur="9.0s" repeatCount="indefinite"/>
+  </rect>
+
+    <!-- Bottom Seamless Marquee Ribbon -->
+    <rect x="24" y="484" width="1152" height="36" rx="10" ry="10" fill="#0B1120" fill-opacity="0.88" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1"/>
+    <g clip-path="url(#marqueeClip)" mask="url(#marqueeFade)">
+      <g class="marquee-track">
+        <text class="mono marquee-text" x="0" y="506" textLength="2280" lengthAdjust="spacing" xml:space="preserve">PYTHON  ·  JAVA  ·  C++  ·  C  ·  JAVASCRIPT  ·  GENERATIVE AI  ·  LLMS &amp; RAG  ·  MACHINE LEARNING  ·  YOLOV8  ·  OPENCV  ·  OLLAMA  ·  QDRANT  ·  REACT.JS  ·  NODE.JS  ·  EXPRESS.JS  ·  FASTAPI  ·  MONGODB  ·  MYSQL  ·  SQLITE  ·  SOCKET.IO  ·  DOCKER  ·  GIT  ·  GITHUB ACTIONS  ·  LINUX  ·  </text>
+        <text class="mono marquee-text" x="2280" y="506" textLength="2280" lengthAdjust="spacing" xml:space="preserve">PYTHON  ·  JAVA  ·  C++  ·  C  ·  JAVASCRIPT  ·  GENERATIVE AI  ·  LLMS &amp; RAG  ·  MACHINE LEARNING  ·  YOLOV8  ·  OPENCV  ·  OLLAMA  ·  QDRANT  ·  REACT.JS  ·  NODE.JS  ·  EXPRESS.JS  ·  FASTAPI  ·  MONGODB  ·  MYSQL  ·  SQLITE  ·  SOCKET.IO  ·  DOCKER  ·  GIT  ·  GITHUB ACTIONS  ·  LINUX  ·  </text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Subtle outer canvas border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="538.5" rx="19.5" ry="19.5" fill="none" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="1.2"/>
+</svg>
