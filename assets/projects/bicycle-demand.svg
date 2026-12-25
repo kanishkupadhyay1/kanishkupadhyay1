@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 196" width="580" height="196" role="img" aria-labelledby="t-5">
+  <title id="t-5">Bicycle Rental Demand</title>
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#121926"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#34D399" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="topGlint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#A7F3D0" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#A7F3D0" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="578" height="194" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      fill: #A7F3D0;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      fill: #F8FAFC;
+    }
+    .desc {
+      font-size: 13px;
+      font-weight: 400;
+      fill: #CBD5E1;
+    }
+    .stack {
+      font-size: 11px;
+      font-weight: 400;
+      fill: #94A3B8;
+    }
+    .cta {
+      font-size: 11px;
+      font-weight: 600;
+      fill: #34D399;
+    }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="578" height="194" rx="14" ry="14" fill="url(#bg)"/>
+
+    <!-- Ambient top-right breathing glow -->
+    <ellipse cx="495" cy="36" rx="190" ry="110" fill="url(#wash)" filter="url(#wBlur)">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="12.5s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Subtle diagonal sheen sweep -->
+    <g transform="skewX(-18)">
+      <rect x="-180" y="-10" width="120" height="220" fill="url(#sheen)">
+        <animate attributeName="x" values="-200; 760; 760" keyTimes="0; 0.34; 1" dur="15.0s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Flowing 2px top accent edge + staggered glint -->
+    <rect x="1" y="1" width="578" height="2" fill="url(#topEdge)"/>
+    <rect x="-160" y="1" width="150" height="2" fill="url(#topGlint)">
+      <animate attributeName="x" values="-160; 640; 640" keyTimes="0; 0.38; 1" dur="11.2s" begin="-5.0s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Top eyebrow row -->
+    <circle cx="29" cy="30" r="6" fill="#34D399" fill-opacity="0.28" filter="url(#dotGlow)">
+      <animate attributeName="opacity" values="0.3;0.85;0.3" dur="3.4s" begin="-2.0s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="29" cy="30" r="3" fill="#34D399"/>
+    <text class="mono eyebrow" x="40" y="34">FORECASTING · FASTAPI</text>
+
+    <!-- Bold project title & 2-line description (strictly x < 430) -->
+    <text class="sans title" x="26" y="72">Bicycle Rental Demand</text>
+    <text class="sans desc" x="26" y="98">Hourly demand forecasting with GAM models</text>
+    <text class="sans desc" x="26" y="118">on the UCI Bike Sharing dataset.</text>
+
+    <!-- Top-right bespoke animated mini emblem -->
+    <g transform="translate(442, 24)">
+      <rect x="0" y="0" width="112" height="72" rx="10" ry="10" fill="#0B0F17" fill-opacity="0.58" stroke="#34D399" stroke-opacity="0.28" stroke-width="1"/>
+      <path d="M 12 52 C 28 50, 32 24, 48 28 C 64 32, 68 18, 84 22 C 92 24, 96 34, 100 32 L 100 60 L 12 60 Z" fill="#34D399" fill-opacity="0.18"/>
+      <path d="M 12 52 C 28 50, 32 24, 48 28 C 64 32, 68 18, 84 22 C 92 24, 96 34, 100 32" fill="none" stroke="#A7F3D0" stroke-width="2" stroke-linecap="round"/>
+      <circle r="5.5" fill="#34D399" fill-opacity="0.35">
+        <animateMotion dur="4.2s" repeatCount="indefinite" path="M 12 52 C 28 50, 32 24, 48 28 C 64 32, 68 18, 84 22 C 92 24, 96 34, 100 32"/>
+      </circle>
+      <circle r="2.7" fill="#FFFFFF">
+        <animateMotion dur="4.2s" repeatCount="indefinite" path="M 12 52 C 28 50, 32 24, 48 28 C 64 32, 68 18, 84 22 C 92 24, 96 34, 100 32"/>
+      </circle>
+    </g>
+
+    <!-- Bottom footer hairline & metadata -->
+    <line x1="26" y1="148" x2="554" y2="148" stroke="#1E2634" stroke-width="1"/>
+    <text class="mono stack" x="26" y="172">FastAPI · React · GAM · Python</text>
+    <text class="mono cta" x="554" y="172" text-anchor="end">Repo · Live ↗</text>
+  </g>
+
+  <rect x="1" y="1" width="578" height="194" rx="14" ry="14" fill="none" stroke="#242B38" stroke-width="1"/>
+</svg>

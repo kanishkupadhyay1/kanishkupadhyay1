@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 196" width="580" height="196" role="img" aria-labelledby="t-2">
+  <title id="t-2">Fire &amp; Smoke Detector</title>
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#121926"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#FBBF24" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="topGlint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FDE68A" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FDE68A" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#FDE68A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="578" height="194" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      fill: #FDE68A;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      fill: #F8FAFC;
+    }
+    .desc {
+      font-size: 13px;
+      font-weight: 400;
+      fill: #CBD5E1;
+    }
+    .stack {
+      font-size: 11px;
+      font-weight: 400;
+      fill: #94A3B8;
+    }
+    .cta {
+      font-size: 11px;
+      font-weight: 600;
+      fill: #FBBF24;
+    }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="578" height="194" rx="14" ry="14" fill="url(#bg)"/>
+
+    <!-- Ambient top-right breathing glow -->
+    <ellipse cx="495" cy="36" rx="190" ry="110" fill="url(#wash)" filter="url(#wBlur)">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="11s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Subtle diagonal sheen sweep -->
+    <g transform="skewX(-18)">
+      <rect x="-180" y="-10" width="120" height="220" fill="url(#sheen)">
+        <animate attributeName="x" values="-200; 760; 760" keyTimes="0; 0.34; 1" dur="12.4s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Flowing 2px top accent edge + staggered glint -->
+    <rect x="1" y="1" width="578" height="2" fill="url(#topEdge)"/>
+    <rect x="-160" y="1" width="150" height="2" fill="url(#topGlint)">
+      <animate attributeName="x" values="-160; 640; 640" keyTimes="0; 0.38; 1" dur="8.4s" begin="-4.1s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Top eyebrow row -->
+    <circle cx="29" cy="30" r="6" fill="#FBBF24" fill-opacity="0.28" filter="url(#dotGlow)">
+      <animate attributeName="opacity" values="0.3;0.85;0.3" dur="3.4s" begin="-0.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="29" cy="30" r="3" fill="#FBBF24"/>
+    <text class="mono eyebrow" x="40" y="34">IIT INDORE · EDGE AI</text>
+
+    <!-- Bold project title & 2-line description (strictly x < 430) -->
+    <text class="sans title" x="26" y="72">Fire &amp; Smoke Detector</text>
+    <text class="sans desc" x="26" y="98">Real-time on-device fire &amp; smoke detection</text>
+    <text class="sans desc" x="26" y="118">built for low-latency edge inference.</text>
+
+    <!-- Top-right bespoke animated mini emblem -->
+    <g transform="translate(442, 24)">
+      <rect x="0" y="0" width="112" height="72" rx="10" ry="10" fill="#0B0F17" fill-opacity="0.58" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="1"/>
+      <g stroke="#FBBF24" stroke-width="2" fill="none" stroke-linecap="round">
+        <path d="M 28 24 V 14 H 38"/>
+        <path d="M 74 14 H 84 V 24"/>
+        <path d="M 84 48 V 58 H 74"/>
+        <path d="M 38 58 H 28 V 48"/>
+      </g>
+      <rect x="34" y="20" width="44" height="32" rx="4" fill="#FBBF24" fill-opacity="0.08" stroke="#FBBF24" stroke-opacity="0.28" stroke-width="0.9"/>
+      <line x1="30" y1="22" x2="82" y2="22" stroke="#FDE68A" stroke-width="1.6" opacity="0.85">
+        <animate attributeName="y1" values="18;54;18" dur="3.4s" repeatCount="indefinite"/>
+        <animate attributeName="y2" values="18;54;18" dur="3.4s" repeatCount="indefinite"/>
+      </line>
+      <circle cx="56" cy="36" r="5" fill="#FBBF24" fill-opacity="0.30">
+        <animate attributeName="r" values="3.5;8;3.5" dur="2.2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.8;0.1;0.8" dur="2.2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="56" cy="36" r="2.6" fill="#FDE68A"/>
+    </g>
+
+    <!-- Bottom footer hairline & metadata -->
+    <line x1="26" y1="148" x2="554" y2="148" stroke="#1E2634" stroke-width="1"/>
+    <text class="mono stack" x="26" y="172">YOLOv8s · PyQt5 · OpenCV</text>
+    <text class="mono cta" x="554" y="172" text-anchor="end">View Repo ↗</text>
+  </g>
+
+  <rect x="1" y="1" width="578" height="194" rx="14" ry="14" fill="none" stroke="#242B38" stroke-width="1"/>
+</svg>

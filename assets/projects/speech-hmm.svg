@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 196" width="580" height="196" role="img" aria-labelledby="t-4">
+  <title id="t-4">SpeechHMM</title>
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#121926"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <radialGradient id="wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.30"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topEdge" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.18"/>
+      <stop offset="50%" stop-color="#60A5FA" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0.18"/>
+    </linearGradient>
+    <linearGradient id="topGlint" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#93C5FD" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#93C5FD" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+    <filter id="dotGlow" x="-100%" y="-100%" width="300%" height="300%">
+      <feGaussianBlur stdDeviation="2.5"/>
+    </filter>
+    <clipPath id="cardClip">
+      <rect x="1" y="1" width="578" height="194" rx="14" ry="14"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .mono {
+      font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+    }
+    .eyebrow {
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      fill: #93C5FD;
+    }
+    .title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      fill: #F8FAFC;
+    }
+    .desc {
+      font-size: 13px;
+      font-weight: 400;
+      fill: #CBD5E1;
+    }
+    .stack {
+      font-size: 11px;
+      font-weight: 400;
+      fill: #94A3B8;
+    }
+    .cta {
+      font-size: 11px;
+      font-weight: 600;
+      fill: #60A5FA;
+    }
+  </style>
+
+  <g clip-path="url(#cardClip)">
+    <rect x="1" y="1" width="578" height="194" rx="14" ry="14" fill="url(#bg)"/>
+
+    <!-- Ambient top-right breathing glow -->
+    <ellipse cx="495" cy="36" rx="190" ry="110" fill="url(#wash)" filter="url(#wBlur)">
+      <animate attributeName="opacity" values="0.72;1;0.72" dur="9.5s" repeatCount="indefinite"/>
+    </ellipse>
+
+    <!-- Subtle diagonal sheen sweep -->
+    <g transform="skewX(-18)">
+      <rect x="-180" y="-10" width="120" height="220" fill="url(#sheen)">
+        <animate attributeName="x" values="-200; 760; 760" keyTimes="0; 0.34; 1" dur="10.8s" repeatCount="indefinite"/>
+      </rect>
+    </g>
+
+    <!-- Flowing 2px top accent edge + staggered glint -->
+    <rect x="1" y="1" width="578" height="2" fill="url(#topEdge)"/>
+    <rect x="-160" y="1" width="150" height="2" fill="url(#topGlint)">
+      <animate attributeName="x" values="-160; 640; 640" keyTimes="0; 0.38; 1" dur="7.4s" begin="-3.2s" repeatCount="indefinite"/>
+    </rect>
+
+    <!-- Top eyebrow row -->
+    <circle cx="29" cy="30" r="6" fill="#60A5FA" fill-opacity="0.28" filter="url(#dotGlow)">
+      <animate attributeName="opacity" values="0.3;0.85;0.3" dur="3.4s" begin="-1.6s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="29" cy="30" r="3" fill="#60A5FA"/>
+    <text class="mono eyebrow" x="40" y="34">AUDIO ML · LIVE MIC</text>
+
+    <!-- Bold project title & 2-line description (strictly x < 430) -->
+    <text class="sans title" x="26" y="72">SpeechHMM</text>
+    <text class="sans desc" x="26" y="98">Speech command recognition via Continuous</text>
+    <text class="sans desc" x="26" y="118">Gaussian HMMs with live browser input.</text>
+
+    <!-- Top-right bespoke animated mini emblem -->
+    <g transform="translate(442, 24)">
+      <rect x="0" y="0" width="112" height="72" rx="10" ry="10" fill="#0B0F17" fill-opacity="0.58" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1"/>
+      <rect x="17" y="23.0" width="6" height="26" rx="3" fill="#60A5FA" fill-opacity="0.88"><animate attributeName="height" values="10.4;26;14.3;22.1;10.4" dur="3.1s" begin="-0.00s" repeatCount="indefinite"/><animate attributeName="y" values="30.8;23.0;28.9;25.0;30.8" dur="3.1s" begin="-0.00s" repeatCount="indefinite"/></rect>
+      <rect x="29" y="29.0" width="6" height="14" rx="3" fill="#60A5FA" fill-opacity="0.88"><animate attributeName="height" values="5.6;14;7.7;11.9;5.6" dur="2.6s" begin="-0.35s" repeatCount="indefinite"/><animate attributeName="y" values="33.2;29.0;32.1;30.1;33.2" dur="2.6s" begin="-0.35s" repeatCount="indefinite"/></rect>
+      <rect x="41" y="19.0" width="6" height="34" rx="3" fill="#60A5FA" fill-opacity="0.88"><animate attributeName="height" values="13.6;34;18.7;28.9;13.6" dur="3.4s" begin="-0.70s" repeatCount="indefinite"/><animate attributeName="y" values="29.2;19.0;26.6;21.6;29.2" dur="3.4s" begin="-0.70s" repeatCount="indefinite"/></rect>
+      <rect x="53" y="15.0" width="6" height="42" rx="3" fill="#60A5FA" fill-opacity="0.88"><animate attributeName="height" values="16.8;42;23.1;35.7;16.8" dur="2.4s" begin="-1.05s" repeatCount="indefinite"/><animate attributeName="y" values="27.6;15.0;24.4;18.2;27.6" dur="2.4s" begin="-1.05s" repeatCount="indefinite"/></rect>
+      <rect x="65" y="21.0" width="6" height="30" rx="3" fill="#60A5FA" fill-opacity="0.88"><animate attributeName="height" values="12.0;30;16.5;25.5;12.0" dur="3.2s" begin="-1.40s" repeatCount="indefinite"/><animate attributeName="y" values="30.0;21.0;27.8;23.2;30.0" dur="3.2s" begin="-1.40s" repeatCount="indefinite"/></rect>
+      <rect x="77" y="27.0" width="6" height="18" rx="3" fill="#60A5FA" fill-opacity="0.88"><animate attributeName="height" values="7.2;18;9.9;15.3;7.2" dur="2.8s" begin="-1.75s" repeatCount="indefinite"/><animate attributeName="y" values="32.4;27.0;31.1;28.4;32.4" dur="2.8s" begin="-1.75s" repeatCount="indefinite"/></rect>
+      <rect x="89" y="24.0" width="6" height="24" rx="3" fill="#60A5FA" fill-opacity="0.88"><animate attributeName="height" values="9.6;24;13.2;20.4;9.6" dur="3.5s" begin="-2.10s" repeatCount="indefinite"/><animate attributeName="y" values="31.2;24.0;29.4;25.8;31.2" dur="3.5s" begin="-2.10s" repeatCount="indefinite"/></rect>
+    </g>
+
+    <!-- Bottom footer hairline & metadata -->
+    <line x1="26" y1="148" x2="554" y2="148" stroke="#1E2634" stroke-width="1"/>
+    <text class="mono stack" x="26" y="172">Python · HMM · Speech ML · Web</text>
+    <text class="mono cta" x="554" y="172" text-anchor="end">Repo · Live ↗</text>
+  </g>
+
+  <rect x="1" y="1" width="578" height="194" rx="14" ry="14" fill="none" stroke="#242B38" stroke-width="1"/>
+</svg>
