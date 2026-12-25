@@ -36,8 +36,6 @@
   <style>
     .sans { font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
     .mono { font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace; }
-    .idx { font-size: 12px; font-weight: 500; fill: #9B8AFB; }
-    .eyebrow { font-size: 11.5px; font-weight: 500; letter-spacing: 0.13em; fill: #C4B5FD; }
     .arrow { font-size: 17px; font-weight: 400; fill: #9B8AFB; }
     .title { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; fill: #F0F6FC; }
     .desc { font-size: 14.5px; font-weight: 400; fill: #C2CAD5; }
@@ -70,27 +68,21 @@
       <circle cx="644" cy="24" r="2.5" fill="#C4B5FD"/>
       <animateTransform attributeName="transform" type="rotate" from="484 546 24" to="124 546 24" dur="54s" repeatCount="indefinite"/>
     </g>
-
-    <!-- Eyebrow row -->
-    <text class="mono idx" x="30" y="38">02</text>
-    <circle class="breath" cx="59" cy="34" r="3" fill="#9B8AFB">
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="4.2s" begin="-0.5s" repeatCount="indefinite"/>
-    </circle>
-    <text class="mono eyebrow" x="72" y="38">GENERATIVE AI  ·  RAG</text>
-    <text class="sans arrow" x="550" y="39" text-anchor="end">↗</text>
+    <!-- Top-right action arrow -->
+    <text class="sans arrow" x="550" y="42" text-anchor="end">↗</text>
 
     <!-- Left vertical accent bar + bold title -->
-    <rect class="breath" x="30" y="64" width="3.5" height="32" rx="1.75" fill="#9B8AFB" filter="url(#bGlow)">
+    <rect class="breath" x="30" y="43" width="3.5" height="32" rx="1.75" fill="#9B8AFB" filter="url(#bGlow)">
       <animate attributeName="opacity" values="0.45;0.82;0.45" dur="6.4s" begin="-0.6s" repeatCount="indefinite"/>
     </rect>
-    <rect class="breath" x="30" y="64" width="3.5" height="32" rx="1.75" fill="#9B8AFB">
+    <rect class="breath" x="30" y="43" width="3.5" height="32" rx="1.75" fill="#9B8AFB">
       <animate attributeName="opacity" values="0.72;1;0.72" dur="6.4s" begin="-0.6s" repeatCount="indefinite"/>
     </rect>
-    <text class="sans title" x="44" y="88">EduAdapt</text>
+    <text class="sans title" x="44" y="67">EduAdapt</text>
 
     <!-- 2-line crisp description (line 1 strictly < x=445) -->
-    <text class="sans desc" x="30" y="122">Adaptive C programming learning platform</text>
-    <text class="sans desc" x="30" y="146">personalized with generative AI and RAG.</text>
+    <text class="sans desc" x="30" y="101">Adaptive C programming learning platform</text>
+    <text class="sans desc" x="30" y="125">personalized with generative AI and RAG.</text>
 
     <!-- Static 1px #21262D footer hairline & metadata -->
     <line x1="30" y1="170" x2="550" y2="170" stroke="#21262D" stroke-width="1"/>
