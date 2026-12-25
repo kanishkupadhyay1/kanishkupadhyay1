@@ -36,26 +36,6 @@
       <rect x="0" y="0" width="1200" height="492" fill="url(#tsDotMaskGrad)"/>
     </mask>
 
-    <linearGradient id="tsRimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#60A5FA"/>
-      <stop offset="33%" stop-color="#A78BFA"/>
-      <stop offset="66%" stop-color="#34D399"/>
-      <stop offset="100%" stop-color="#FBBF24"/>
-    </linearGradient>
-
-    <linearGradient id="topFlow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="2176" y2="0">
-      <stop offset="0%"    stop-color="#60A5FA"/>
-      <stop offset="12.5%" stop-color="#A78BFA"/>
-      <stop offset="25%"   stop-color="#34D399"/>
-      <stop offset="37.5%" stop-color="#FBBF24"/>
-      <stop offset="50%"   stop-color="#60A5FA"/>
-      <stop offset="62.5%" stop-color="#A78BFA"/>
-      <stop offset="75%"   stop-color="#34D399"/>
-      <stop offset="87.5%" stop-color="#FBBF24"/>
-      <stop offset="100%"  stop-color="#60A5FA"/>
-      <animateTransform attributeName="gradientTransform" type="translate" values="0 0; -1088 0" dur="10s" repeatCount="indefinite"/>
-    </linearGradient>
-
     <linearGradient id="panelSheen" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
       <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.055"/>
@@ -65,62 +45,33 @@
     <filter id="washBlur" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="72"/>
     </filter>
-    <filter id="rimGlow" x="-10%" y="-10%" width="120%" height="120%">
-      <feGaussianBlur stdDeviation="2.8"/>
-    </filter>
     <filter id="sqGlow" x="-40%" y="-40%" width="180%" height="180%">
       <feGaussianBlur stdDeviation="4.5"/>
     </filter>
     <filter id="barGlow" x="-120%" y="-30%" width="340%" height="160%">
       <feGaussianBlur stdDeviation="3.5"/>
     </filter>
-    <filter id="lineGlow" x="-10%" y="-250%" width="120%" height="600%">
-      <feGaussianBlur stdDeviation="3"/>
-    </filter>
 
     <clipPath id="tsClip">
       <rect x="1" y="1" width="1198" height="490" rx="16" ry="16"/>
-    </clipPath>
-    <clipPath id="divClip">
-      <rect x="56" y="48" width="1088" height="370"/>
     </clipPath>
 
     <radialGradient id="sqFill-0" cx="30%" cy="25%" r="85%">
       <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#3B82F6" stop-opacity="0.12"/>
     </radialGradient>
-    <linearGradient id="divGlint-0" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#60A5FA" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#93C5FD" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#60A5FA" stop-opacity="0"/>
-    </linearGradient>
     <radialGradient id="sqFill-1" cx="30%" cy="25%" r="85%">
       <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.12"/>
     </radialGradient>
-    <linearGradient id="divGlint-1" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#DDD6FE" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
-    </linearGradient>
     <radialGradient id="sqFill-2" cx="30%" cy="25%" r="85%">
       <stop offset="0%" stop-color="#34D399" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#10B981" stop-opacity="0.12"/>
     </radialGradient>
-    <linearGradient id="divGlint-2" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#34D399" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#A7F3D0" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
-    </linearGradient>
     <radialGradient id="sqFill-3" cx="30%" cy="25%" r="85%">
       <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.12"/>
     </radialGradient>
-    <linearGradient id="divGlint-3" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#FDE68A" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="#FBBF24" stop-opacity="0"/>
-    </linearGradient>
   </defs>
 
   <style>
@@ -206,8 +157,7 @@
       <circle cx="928" cy="30" r="2.8" fill="#FBBF24"><animate attributeName="opacity" values="0.5;1;0.5" dur="3.6s" begin="-2.7s" repeatCount="indefinite"/></circle>
       <text class="mono hdr-right" x="1144" y="34" text-anchor="end">4 DOMAINS  ·  25 TECHNOLOGIES</text>
     </g>
-    <line x1="56" y1="54" x2="1144" y2="54" stroke="#242B38" stroke-width="1"/>
-    <rect x="56" y="53.4" width="1088" height="1.3" fill="url(#topFlow)" opacity="0.72"/>
+    <line x1="56" y1="54" x2="1144" y2="54" stroke="#21262D" stroke-width="1"/>
 
     <!-- 4 Editorial Rows -->
   <!-- Row 01: Languages -->
@@ -271,15 +221,7 @@
       <svg x="940.0" y="89.0" width="18" height="18" viewBox="0 0 24 24"><path fill="#93C5FD" d="M0 0h24v24H0V0zm22.034 18.276c-.175-1.095-.888-2.015-3.003-2.873-.736-.345-1.554-.585-1.797-1.14-.091-.33-.105-.51-.046-.705.15-.646.915-.84 1.515-.66.39.12.75.42.976.9 1.034-.676 1.034-.676 1.755-1.125-.27-.42-.404-.601-.586-.78-.63-.705-1.469-1.065-2.834-1.034l-.705.089c-.676.165-1.32.525-1.71 1.005-1.14 1.291-.811 3.541.569 4.471 1.365 1.02 3.361 1.244 3.616 2.205.24 1.17-.87 1.545-1.966 1.41-.811-.18-1.26-.586-1.755-1.336l-1.83 1.051c.21.48.45.689.81 1.109 1.74 1.756 6.09 1.666 6.871-1.004.029-.09.24-.705.074-1.65l.046.067zm-8.983-7.245h-2.248c0 1.938-.009 3.864-.009 5.805 0 1.232.063 2.363-.138 2.711-.33.689-1.18.601-1.566.48-.396-.196-.597-.466-.83-.855-.063-.105-.11-.196-.127-.196l-1.825 1.125c.305.63.75 1.172 1.324 1.517.855.51 2.004.675 3.207.405.783-.226 1.458-.691 1.811-1.411.51-.93.402-2.07.397-3.346.012-2.054 0-4.109 0-6.179l.004-.056z"/></svg>
       <text class="tech-label" x="978" y="102.5">JavaScript<animate attributeName="fill" values="#E2E8F0;#E2E8F0;#FFFFFF;#E2E8F0;#E2E8F0" keyTimes="0;0.35;0.5;0.65;1" dur="10s" begin="-1.68s" repeatCount="indefinite"/></text>
     </g>
-    <line x1="56" y1="142" x2="1144" y2="142" stroke="#242B38" stroke-width="1"/>
-    <g clip-path="url(#divClip)">
-      <rect x="-240" y="139.5" width="220" height="5" fill="url(#divGlint-0)" opacity="0.38" filter="url(#lineGlow)">
-        <animate attributeName="x" values="-240; 1180; 1180" keyTimes="0; 0.36; 1" dur="12s" begin="0s" repeatCount="indefinite"/>
-      </rect>
-      <rect x="-240" y="141.4" width="220" height="1.3" fill="url(#divGlint-0)">
-        <animate attributeName="x" values="-240; 1180; 1180" keyTimes="0; 0.36; 1" dur="12s" begin="0s" repeatCount="indefinite"/>
-      </rect>
-    </g>
+    <line x1="56" y1="142" x2="1144" y2="142" stroke="#21262D" stroke-width="1"/>
   </g>
   <!-- Row 02: AI, ML &amp; Gen AI -->
   <g>
@@ -362,15 +304,7 @@
       <svg x="748.0" y="223.0" width="18" height="18" viewBox="0 0 24 24"><path fill="#DDD6FE" d="m12 16.5 3.897-2.25v-4.5L12 7.5 8.103 9.75v4.5zM1.607 18 12 24l3.897-2.25v-4.5L12 19.5l-6.495-3.75v-7.5L12 4.5l6.495 3.75v15L22.393 21V6L12 0 1.607 6Z"/></svg>
       <text class="tech-label" x="786" y="236.5">Qdrant<animate attributeName="fill" values="#E2E8F0;#E2E8F0;#FFFFFF;#E2E8F0;#E2E8F0" keyTimes="0;0.35;0.5;0.65;1" dur="10s" begin="-3.67s" repeatCount="indefinite"/></text>
     </g>
-    <line x1="56" y1="274" x2="1144" y2="274" stroke="#242B38" stroke-width="1"/>
-    <g clip-path="url(#divClip)">
-      <rect x="-240" y="271.5" width="220" height="5" fill="url(#divGlint-1)" opacity="0.38" filter="url(#lineGlow)">
-        <animate attributeName="x" values="-240; 1180; 1180" keyTimes="0; 0.36; 1" dur="14s" begin="-3.5s" repeatCount="indefinite"/>
-      </rect>
-      <rect x="-240" y="273.4" width="220" height="1.3" fill="url(#divGlint-1)">
-        <animate attributeName="x" values="-240; 1180; 1180" keyTimes="0; 0.36; 1" dur="14s" begin="-3.5s" repeatCount="indefinite"/>
-      </rect>
-    </g>
+    <line x1="56" y1="274" x2="1144" y2="274" stroke="#21262D" stroke-width="1"/>
   </g>
   <!-- Row 03: Full-Stack &amp; Data -->
   <g>
@@ -463,15 +397,7 @@
       <svg x="950.0" y="355.0" width="18" height="18" viewBox="0 0 24 24"><path fill="#A7F3D0" d="M11.9362.0137a12.1694 12.1694 0 00-2.9748.378C4.2816 1.5547.5678 5.7944.0918 10.6012c-.59 4.5488 1.7079 9.2856 5.6437 11.6345 3.8608 2.4179 9.0926 2.3199 12.8734-.223 3.3969-2.206 5.5118-6.2277 5.3858-10.2845-.058-4.0159-2.31-7.9167-5.7588-9.9796C16.354.5876 14.1431.0047 11.9362.0137zm-.063 1.696c4.9448-.007 9.7886 3.8137 10.2815 8.9245.945 5.6597-3.7528 11.4125-9.4875 11.5795-5.4538.544-10.7245-4.0798-10.8795-9.5566-.407-4.4338 2.5159-8.8346 6.6977-10.2995a9.1126 9.1126 0 013.3878-.647zm5.0908 3.2248c-2.6869 2.0849-5.2598 4.3078-7.8886 6.4567 1.2029.017 2.4118.016 3.6208.01 1.41-2.165 2.8589-4.3008 4.2678-6.4667zm-5.6647 7.6536c-1.41 2.166-2.86 4.3088-4.2699 6.4737 2.693-2.0799 5.2548-4.3198 7.9017-6.4557a255.4132 255.4132 0 00-3.6318-.018z"/></svg>
       <text class="tech-label" x="988" y="368.5">Socket.IO<animate attributeName="fill" values="#E2E8F0;#E2E8F0;#FFFFFF;#E2E8F0;#E2E8F0" keyTimes="0;0.35;0.5;0.65;1" dur="10s" begin="-5.24s" repeatCount="indefinite"/></text>
     </g>
-    <line x1="56" y1="406" x2="1144" y2="406" stroke="#242B38" stroke-width="1"/>
-    <g clip-path="url(#divClip)">
-      <rect x="-240" y="403.5" width="220" height="5" fill="url(#divGlint-2)" opacity="0.38" filter="url(#lineGlow)">
-        <animate attributeName="x" values="-240; 1180; 1180" keyTimes="0; 0.36; 1" dur="16s" begin="-7s" repeatCount="indefinite"/>
-      </rect>
-      <rect x="-240" y="405.4" width="220" height="1.3" fill="url(#divGlint-2)">
-        <animate attributeName="x" values="-240; 1180; 1180" keyTimes="0; 0.36; 1" dur="16s" begin="-7s" repeatCount="indefinite"/>
-      </rect>
-    </g>
+    <line x1="56" y1="406" x2="1144" y2="406" stroke="#21262D" stroke-width="1"/>
   </g>
   <!-- Row 04: DevOps &amp; Tools -->
   <g>
@@ -538,12 +464,6 @@
   </g>
   </g>
 
-  <!-- Layer 2: Base Frame + Animated Prismatic Rim Highlight -->
+  <!-- Static 1px Outer Frame -->
   <rect x="1" y="1" width="1198" height="490" rx="16" ry="16" fill="none" stroke="#242B38" stroke-width="1"/>
-  <rect x="1" y="1" width="1198" height="490" rx="16" ry="16" fill="none" stroke="url(#tsRimGrad)" stroke-width="3" stroke-linecap="round" stroke-dasharray="300 3048.53" opacity="0.50" filter="url(#rimGlow)">
-    <animate attributeName="stroke-dashoffset" values="0; -3348.53" dur="14s" repeatCount="indefinite"/>
-  </rect>
-  <rect x="1" y="1" width="1198" height="490" rx="16" ry="16" fill="none" stroke="url(#tsRimGrad)" stroke-width="1.3" stroke-linecap="round" stroke-dasharray="300 3048.53">
-    <animate attributeName="stroke-dashoffset" values="0; -3348.53" dur="14s" repeatCount="indefinite"/>
-  </rect>
 </svg>
