@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate a self-hosted, editorial GitHub Analytics SVG using only the Python stdlib."""
+"""Generate two spacious, header-matched editorial GitHub Analytics SVGs using only Python stdlib."""
 
 import datetime
 import html
@@ -13,29 +13,12 @@ import xml.etree.ElementTree as ET
 
 GRAPHQL_URL = "https://api.github.com/graphql"
 
-PALETTE = {
-    "bg": "#0D1117",
-    "bg_lift": "#0F141A",
-    "track": "#161B22",
-    "border": "#21262D",
-    "hairline": "#1B2028",
-    "primary": "#F0F6FC",
-    "body": "#D0D7DE",
-    "secondary": "#8B949E",
-    "muted": "#6E7681",
-    "cobalt": "#5DA9F6",
-    "iris": "#9B8AFB",
-    "emerald": "#46C69E",
-    "amber": "#E6A95F",
-    "slate": "#484F58",
-}
-
 LANG_COLORS = [
-    PALETTE["cobalt"],
-    PALETTE["iris"],
-    PALETTE["emerald"],
-    PALETTE["amber"],
-    PALETTE["slate"],
+    "#5DA9F6",  # Cobalt
+    "#9B8AFB",  # Soft Iris
+    "#46C69E",  # Emerald Sage
+    "#E6A95F",  # Warm Amber
+    "#484F58",  # Slate (Other)
 ]
 
 QUERY_FIRST = """
@@ -125,7 +108,7 @@ def graphql_post(token: str, query: str, variables: dict) -> dict:
         headers={
             "Authorization": f"bearer {token}",
             "Content-Type": "application/json",
-            "User-Agent": "github-analytics-dashboard-generator",
+            "User-Agent": "github-analytics-cards-generator",
         },
         method="POST",
     )
@@ -153,6 +136,13 @@ def fmt_num(n: int) -> str:
     return f"{n:,}"
 
 
+def arc_path(cx: float, cy: float, r: float, a1_deg: float, a2_deg: float) -> str:
+    r1, r2 = math.radians(a1_deg), math.radians(a2_deg)
+    x1, y1 = cx + r * math.cos(r1), cy + r * math.sin(r1)
+    x2, y2 = cx + r * math.cos(r2), cy + r * math.sin(r2)
+    return f"M {x1:.2f} {y1:.2f} A {r} {r} 0 0 1 {x2:.2f} {y2:.2f}"
+
+
 def compute_metrics(token: str, login: str) -> dict:
     res = graphql_post(token, QUERY_FIRST, {"login": login, "cursor": None})
     user = (res.get("data") or {}).get("user")
@@ -167,7 +157,6 @@ def compute_metrics(token: str, login: str) -> dict:
         cc["totalIssueContributions"]
     )
 
-    # Flatten & sort contribution days chronologically
     days = []
     for w in cal["weeks"]:
         for d in w["contributionDays"]:
@@ -177,10 +166,9 @@ def compute_metrics(token: str, login: str) -> dict:
     total_days = len(days)
     active_days = sum(1 for _, c in days if c > 0)
 
-    # Current streak (if today has 0, start checking from yesterday)
+    # Current streak (handle mid-day zero gracefully by checking yesterday)
     cur_streak = 0
-    cur_start = None
-    cur_status = "No active streak"
+    cur_span = "no active streak"
     if days:
         end_idx = len(days) - 1
         today_active = days[end_idx][1] > 0
@@ -192,32 +180,28 @@ def compute_metrics(token: str, login: str) -> dict:
                 idx -= 1
             start_idx = idx + 1
             cur_streak = end_idx - start_idx + 1
-            cur_start = fmt_date_short(days[start_idx][0])
-            cur_status = (
-                f"{cur_start} – present · active today"
+            cur_span = (
+                f"{fmt_date_short(days[start_idx][0])} – present"
                 if today_active
-                else f"{cur_start} – yesterday · awaiting today"
+                else f"{fmt_date_short(days[start_idx][0])} – yesterday"
             )
-        else:
-            cur_streak = 0
-            cur_status = "awaiting today"
 
     # Longest streak in past 12 months
     best_len = 0
-    best_range = "No active days"
+    best_range = "no active days"
     run_len = 0
-    run_start_date = None
+    run_start = None
     for date_str, count in days:
         if count > 0:
             if run_len == 0:
-                run_start_date = date_str
+                run_start = date_str
             run_len += 1
             if run_len >= best_len:
                 best_len = run_len
-                best_range = f"{fmt_date_short(run_start_date)} – {fmt_date_short(date_str)}"
+                best_range = f"{fmt_date_short(run_start)} – {fmt_date_short(date_str)}"
         else:
             run_len = 0
-            run_start_date = None
+            run_start = None
 
     # Paginate owned non-fork public repositories
     repos_info = user["repositories"]
@@ -255,7 +239,6 @@ def compute_metrics(token: str, login: str) -> dict:
         if other_bytes > 0:
             raw.append(("Other", other_bytes))
         pcts = [round((b / total_bytes) * 100.0, 1) for _, b in raw]
-        # Force exact 100.0% sum on largest segment
         diff = round(100.0 - sum(pcts), 1)
         if pcts:
             pcts[0] = round(pcts[0] + diff, 1)
@@ -264,7 +247,6 @@ def compute_metrics(token: str, login: str) -> dict:
                 {"name": name, "bytes": b, "pct": pct, "color": LANG_COLORS[i]}
             )
 
-    # Last 30 days series
     last30 = days[-30:] if len(days) >= 30 else days
     counts30 = [c for _, c in last30]
     if counts30:
@@ -278,9 +260,7 @@ def compute_metrics(token: str, login: str) -> dict:
         peak_val, peak_idx, avg_val = 0, 0, 0.0
         label_start = label_mid = label_end = ""
 
-    updated_date = (
-        days[-1][0] if days else datetime.date.today().isoformat()
-    )
+    updated_date = days[-1][0] if days else datetime.date.today().isoformat()
 
     return {
         "updated": updated_date,
@@ -288,7 +268,7 @@ def compute_metrics(token: str, login: str) -> dict:
         "total_commits": total_commits,
         "total_prs_issues": total_prs_issues,
         "cur_streak": cur_streak,
-        "cur_status": cur_status,
+        "cur_span": cur_span,
         "best_streak": best_len,
         "best_range": best_range,
         "total_stars": total_stars,
@@ -307,7 +287,7 @@ def compute_metrics(token: str, login: str) -> dict:
 
 
 def monotone_hermite_path(xs: list[float], ys: list[float]) -> str:
-    """Compute a Fritsch-Carlson monotone cubic Hermite spline SVG path (no overshoot)."""
+    """Fritsch-Carlson monotone cubic Hermite spline (never overshoots below 0)."""
     n = len(xs)
     if n == 0:
         return ""
@@ -322,10 +302,7 @@ def monotone_hermite_path(xs: list[float], ys: list[float]) -> str:
     m[0] = delta[0]
     m[-1] = delta[-1]
     for i in range(1, n - 1):
-        if delta[i - 1] * delta[i] <= 0.0:
-            m[i] = 0.0
-        else:
-            m[i] = 0.5 * (delta[i - 1] + delta[i])
+        m[i] = 0.0 if delta[i - 1] * delta[i] <= 0.0 else 0.5 * (delta[i - 1] + delta[i])
 
     for i in range(n - 1):
         if abs(delta[i]) < 1e-12:
@@ -343,24 +320,153 @@ def monotone_hermite_path(xs: list[float], ys: list[float]) -> str:
     cmds = [f"M {xs[0]:.2f} {ys[0]:.2f}"]
     for i in range(n - 1):
         h = dx[i] / 3.0
-        cp1x = xs[i] + h
-        cp1y = ys[i] + m[i] * h
-        cp2x = xs[i + 1] - h
-        cp2y = ys[i + 1] - m[i + 1] * h
         cmds.append(
-            f"C {cp1x:.2f} {cp1y:.2f}, {cp2x:.2f} {cp2y:.2f}, {xs[i+1]:.2f} {ys[i+1]:.2f}"
+            f"C {xs[i]+h:.2f} {ys[i]+m[i]*h:.2f}, {xs[i+1]-h:.2f} {ys[i+1]-m[i+1]*h:.2f}, {xs[i+1]:.2f} {ys[i+1]:.2f}"
         )
     return " ".join(cmds)
 
 
-def build_svg(m: dict) -> str:
-    # Languages bar (x=56..484, width=428, y=236, height=8, 2px #0D1117 gaps)
-    bar_x = 56.0
-    bar_w = 428.0
-    bar_y = 236.0
-    bar_h = 8.0
-    gap = 2.0
+def build_overview_svg(m: dict) -> str:
+    arc_in = arc_path(1162, 18, 88, 90, 225)
+    arc_out = arc_path(1162, 18, 138, 100, 220)
+    updated_esc = html.escape(m["updated"], quote=False)
+    cur_span_esc = html.escape(m["cur_span"], quote=False)
+    best_range_esc = html.escape(m["best_range"], quote=False)
 
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 208" width="1200" height="208" role="img" aria-labelledby="ov-title ov-desc">
+  <title id="ov-title">GitHub Analytics — Overview</title>
+  <desc id="ov-desc">1-year GitHub contributions, current streak, longest streak, and stars across public repositories.</desc>
+
+  <defs>
+    <linearGradient id="ovBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10151D"/>
+      <stop offset="55%" stop-color="#0D1117"/>
+      <stop offset="100%" stop-color="#0D1117"/>
+    </linearGradient>
+    <radialGradient id="ovCobalt" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ovIris" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ovAmber" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ovDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="13" r="0.7" fill="#E6EDF3" fill-opacity="0.045"/>
+    </pattern>
+    <radialGradient id="ovDotMaskGrad" gradientUnits="userSpaceOnUse" cx="1100" cy="40" r="260">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="ovDotMask">
+      <rect x="820" y="0" width="380" height="208" fill="url(#ovDotMaskGrad)"/>
+    </mask>
+    <filter id="ovBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="48"/>
+    </filter>
+    <clipPath id="ovClip">
+      <rect x="0.5" y="0.5" width="1199" height="207" rx="12" ry="12"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .sans {{
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    }}
+    .mono {{
+      font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }}
+    .hdr-l {{ font-size: 11.5px; font-weight: 500; letter-spacing: 0.16em; fill: #8B949E; }}
+    .hdr-r {{ font-size: 10.5px; font-weight: 400; letter-spacing: 0.12em; fill: #6E7681; }}
+    .kpi-lbl {{ font-size: 11.5px; font-weight: 500; letter-spacing: 0.13em; fill: #8B949E; }}
+    .kpi-num {{ font-size: 46px; font-weight: 600; letter-spacing: -0.025em; fill: #F0F6FC; font-variant-numeric: tabular-nums; }}
+    .kpi-unit {{ font-size: 22px; font-weight: 400; fill: #6E7681; }}
+    .kpi-sub {{ font-size: 13px; font-weight: 400; fill: #8B949E; }}
+    @media (prefers-reduced-motion: reduce) {{
+      .pulse-dot {{ opacity: 0.9 !important; }}
+    }}
+  </style>
+
+  <g clip-path="url(#ovClip)">
+    <rect x="0.5" y="0.5" width="1199" height="207" rx="12" ry="12" fill="url(#ovBg)"/>
+
+    <!-- Right-side soft ambient washes -->
+    <g filter="url(#ovBlur)">
+      <ellipse cx="1010" cy="40" rx="250" ry="120" fill="url(#ovCobalt)">
+        <animate attributeName="opacity" values="0.80;1;0.80" dur="14s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="1110" cy="140" rx="220" ry="110" fill="url(#ovIris)">
+        <animate attributeName="opacity" values="0.75;1;0.75" dur="17s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="760" cy="175" rx="210" ry="95" fill="url(#ovAmber)">
+        <animate attributeName="opacity" values="0.70;1;0.70" dur="16s" repeatCount="indefinite"/>
+      </ellipse>
+    </g>
+
+    <!-- Masked dot matrix & delicate orbital arcs (explicit 1162 18 pivot) -->
+    <rect x="820" y="0" width="380" height="208" fill="url(#ovDots)" mask="url(#ovDotMask)"/>
+    <g fill="none" stroke-linecap="round">
+      <circle cx="1162" cy="18" r="88" stroke="#8B949E" stroke-width="0.9" stroke-opacity="0.10"/>
+      <circle cx="1162" cy="18" r="138" stroke="#8B949E" stroke-width="0.9" stroke-opacity="0.08"/>
+      <path d="{arc_in}" stroke="#5DA9F6" stroke-width="1" stroke-opacity="0.30">
+        <animateTransform attributeName="transform" type="rotate" from="0 1162 18" to="360 1162 18" dur="64s" repeatCount="indefinite"/>
+      </path>
+      <path d="{arc_out}" stroke="#E6A95F" stroke-width="1" stroke-opacity="0.26">
+        <animateTransform attributeName="transform" type="rotate" from="360 1162 18" to="0 1162 18" dur="82s" repeatCount="indefinite"/>
+      </path>
+    </g>
+
+    <!-- Header bar (static 1px #21262D hairline) -->
+    <text class="mono hdr-l" x="56" y="33">GITHUB ANALYTICS</text>
+    <circle class="pulse-dot" cx="628" cy="29" r="2.8" fill="#46C69E">
+      <animate attributeName="opacity" values="0.55;1;0.55" dur="4s" repeatCount="indefinite"/>
+    </circle>
+    <text class="mono hdr-r" x="1144" y="33" text-anchor="end">{fmt_num(m["total_commits"])} COMMITS  ·  {fmt_num(m["total_prs_issues"])} PRS &amp; ISSUES  ·  {m["active_days"]}/{m["total_days"]} ACTIVE DAYS  ·  {updated_esc}</text>
+    <line x1="56" y1="52" x2="1144" y2="52" stroke="#21262D" stroke-width="1"/>
+
+    <!-- Vertical static dividers -->
+    <line x1="328" y1="82" x2="328" y2="178" stroke="#1B2028" stroke-width="1"/>
+    <line x1="600" y1="82" x2="600" y2="178" stroke="#1B2028" stroke-width="1"/>
+    <line x1="872" y1="82" x2="872" y2="178" stroke="#1B2028" stroke-width="1"/>
+
+    <!-- Col 1: Contributions -->
+    <circle cx="60" cy="94" r="3" fill="#5DA9F6"/>
+    <text class="mono kpi-lbl" x="72" y="98">CONTRIBUTIONS</text>
+    <text class="sans kpi-num" x="56" y="150">{fmt_num(m["total_contrib"])}</text>
+    <text class="sans kpi-sub" x="56" y="179">past 12 months</text>
+
+    <!-- Col 2: Current Streak -->
+    <circle cx="360" cy="94" r="3" fill="#46C69E"/>
+    <text class="mono kpi-lbl" x="372" y="98">CURRENT STREAK</text>
+    <text class="sans kpi-num" x="356" y="150">{m["cur_streak"]}<tspan class="kpi-unit" dx="4">d</tspan></text>
+    <text class="sans kpi-sub" x="356" y="179">{cur_span_esc}</text>
+
+    <!-- Col 3: Longest Streak -->
+    <circle cx="632" cy="94" r="3" fill="#E6A95F"/>
+    <text class="mono kpi-lbl" x="644" y="98">LONGEST STREAK</text>
+    <text class="sans kpi-num" x="628" y="150">{m["best_streak"]}<tspan class="kpi-unit" dx="4">d</tspan></text>
+    <text class="sans kpi-sub" x="628" y="179">{best_range_esc}</text>
+
+    <!-- Col 4: Stars & Reach -->
+    <circle cx="904" cy="94" r="3" fill="#9B8AFB"/>
+    <text class="mono kpi-lbl" x="916" y="98">STARS &amp; REACH</text>
+    <text class="sans kpi-num" x="900" y="150">{fmt_num(m["total_stars"])}</text>
+    <text class="sans kpi-sub" x="900" y="179">across {m["repo_total"]} public repos</text>
+  </g>
+
+  <rect x="0.5" y="0.5" width="1199" height="207" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1"/>
+</svg>
+'''
+
+
+def build_activity_svg(m: dict) -> str:
+    # Languages bar (x=56..456, width=400, y=114, height=9, 3px #0D1117 gaps)
+    bar_x, bar_y, bar_w, bar_h, gap = 56.0, 114.0, 400.0, 9.0, 3.0
     langs = m["top_langs"]
     seg_markup = []
     legend_markup = []
@@ -369,47 +475,40 @@ def build_svg(m: dict) -> str:
         usable = bar_w - total_gap
         raw_widths = [max(4.0, (l["pct"] / 100.0) * usable) for l in langs]
         scale = usable / sum(raw_widths) if sum(raw_widths) > 0 else 1.0
-        widths = [w * scale for w in raw_widths]
         cur_x = bar_x
-        for i, (lang, w) in enumerate(zip(langs, widths)):
+        for i, (lang, w) in enumerate(zip(langs, [rw * scale for rw in raw_widths])):
             seg_markup.append(
                 f'      <rect x="{cur_x:.2f}" y="{bar_y:.1f}" width="{w:.2f}" height="{bar_h:.1f}" fill="{lang["color"]}"/>'
             )
             cur_x += w + gap
-
-            ly = 270 + i * 24
+            ly = 152 + i * 29
             lname = html.escape(lang["name"], quote=False)
             legend_markup.append(
-                f'    <circle cx="60" cy="{ly - 4}" r="3" fill="{lang["color"]}"/>\n'
-                f'    <text class="sans lang-name" x="72" y="{ly}">{lname}</text>\n'
-                f'    <text class="mono lang-pct" x="484" y="{ly}" text-anchor="end">{lang["pct"]:.1f}%</text>'
+                f'    <circle cx="60" cy="{ly - 4.5}" r="3.5" fill="{lang["color"]}"/>\n'
+                f'    <text class="sans lang-name" x="74" y="{ly}">{lname}</text>\n'
+                f'    <text class="mono lang-pct" x="456" y="{ly}" text-anchor="end">{lang["pct"]:.1f}%</text>'
             )
     else:
         legend_markup.append(
-            '    <text class="sans lang-name" x="56" y="274" fill="#6E7681">No public language data</text>'
+            '    <text class="sans lang-name" x="56" y="156" fill="#6E7681">No public language data</text>'
         )
 
-    # 30-day activity monotone spline chart (x=592..1144, y=238..362)
-    cx0, cx1 = 592.0, 1144.0
-    cy_top, cy_bot = 238.0, 362.0
-    chart_w = cx1 - cx0
-    chart_h = cy_bot - cy_top
-
+    # 30-day spline chart (x=576..1144, y=124..252, height=128)
+    cx0, cx1, cy_top, cy_bot = 576.0, 1144.0, 124.0, 252.0
+    chart_w, chart_h = cx1 - cx0, cy_bot - cy_top
     counts = m["counts30"]
-    peak = m["peak_val"]
-    avg = m["avg_val"]
-    # Choose clean Y max >= 1 to avoid div-by-zero
+    peak, avg = m["peak_val"], m["avg_val"]
     y_max = max(peak, 2)
     if y_max % 2 != 0:
         y_max += 1
     y_mid = y_max // 2
 
-    if len(counts) > 1:
-        xs = [cx0 + (i / (len(counts) - 1)) * chart_w for i in range(len(counts))]
-    else:
-        xs = [cx0]
+    xs = (
+        [cx0 + (i / (len(counts) - 1)) * chart_w for i in range(len(counts))]
+        if len(counts) > 1
+        else [cx0]
+    )
     ys = [cy_bot - (c / y_max) * chart_h for c in counts] if counts else [cy_bot]
-
     spline_d = monotone_hermite_path(xs, ys)
     area_d = (
         f"{spline_d} L {xs[-1]:.2f} {cy_bot:.2f} L {xs[0]:.2f} {cy_bot:.2f} Z"
@@ -422,91 +521,77 @@ def build_svg(m: dict) -> str:
     peak_y = ys[m["peak_idx"]] if ys else cy_bot
     end_x = xs[-1] if xs else cx1
     end_y = ys[-1] if ys else cy_bot
-
     peak_is_end = (m["peak_idx"] == len(counts) - 1) if counts else True
+
     peak_marker = ""
     if peak > 0 and not peak_is_end:
         peak_marker = (
-            f'    <circle cx="{peak_x:.2f}" cy="{peak_y:.2f}" r="7" fill="#E6A95F" fill-opacity="0.16"/>\n'
-            f'    <circle cx="{peak_x:.2f}" cy="{peak_y:.2f}" r="3.2" fill="#E6A95F"/>'
+            f'    <circle cx="{peak_x:.2f}" cy="{peak_y:.2f}" r="8" fill="#E6A95F" fill-opacity="0.18"/>\n'
+            f'    <circle cx="{peak_x:.2f}" cy="{peak_y:.2f}" r="3.5" fill="#E6A95F"/>'
         )
 
     travel_bead = ""
     if peak > 0 and len(xs) >= 2:
-        travel_bead = f'''    <g>
-      <circle r="5.5" fill="#5DA9F6" fill-opacity="0.22"/>
-      <circle r="2.1" fill="#F0F6FC"/>
-      <animateMotion dur="12s" repeatCount="indefinite" rotate="none">
-        <mpath href="#splinePath"/>
+        travel_bead = '''    <g>
+      <circle r="6" fill="#5DA9F6" fill-opacity="0.24"/>
+      <circle r="2.4" fill="#F0F6FC"/>
+      <animateMotion dur="11s" repeatCount="indefinite" rotate="none">
+        <mpath href="#activitySpline"/>
       </animateMotion>
-      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.08;0.92;1" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;0.95;0.95;0" keyTimes="0;0.08;0.92;1" dur="11s" repeatCount="indefinite"/>
     </g>'''
 
-    updated_esc = html.escape(m["updated"], quote=False)
-    cur_status_esc = html.escape(m["cur_status"], quote=False)
-    best_range_esc = html.escape(m["best_range"], quote=False)
+    arc_in = arc_path(1162, 18, 84, 92, 225)
+    arc_out = arc_path(1162, 18, 128, 98, 220)
     lbl_start = html.escape(m["label_start"], quote=False)
     lbl_mid = html.escape(m["label_mid"], quote=False)
     lbl_end = html.escape(m["label_end"], quote=False)
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 412" width="1200" height="412" role="img" aria-labelledby="ga-title ga-desc">
-  <title id="ga-title">GitHub Analytics</title>
-  <desc id="ga-desc">Editorial GitHub analytics dashboard summarizing 1-year contributions, streaks, stars, top languages, and 30-day activity curve.</desc>
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 310" width="1200" height="310" role="img" aria-labelledby="ac-title ac-desc">
+  <title id="ac-title">GitHub Analytics — Languages &amp; Momentum</title>
+  <desc id="ac-desc">Top programming languages by code bytes and 30-day contribution activity curve.</desc>
 
   <defs>
-    <linearGradient id="bgWash" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F141A"/>
+    <linearGradient id="acBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10151D"/>
       <stop offset="55%" stop-color="#0D1117"/>
       <stop offset="100%" stop-color="#0D1117"/>
     </linearGradient>
-
-    <radialGradient id="glowCobalt" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.065"/>
+    <radialGradient id="acEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.12"/>
       <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="glowIrisAmber" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#9B8AFB" stop-opacity="0.050"/>
-      <stop offset="55%" stop-color="#E6A95F" stop-opacity="0.025"/>
+    <radialGradient id="acCobalt" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3B82F6" stop-opacity="0.13"/>
       <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
     </radialGradient>
-
-    <pattern id="gaDots" width="24" height="24" patternUnits="userSpaceOnUse">
-      <circle cx="12" cy="12" r="0.65" fill="#E6EDF3" fill-opacity="0.035"/>
+    <pattern id="acDots" width="26" height="26" patternUnits="userSpaceOnUse">
+      <circle cx="13" cy="13" r="0.7" fill="#E6EDF3" fill-opacity="0.045"/>
     </pattern>
-    <radialGradient id="gaDotMaskGrad" gradientUnits="userSpaceOnUse" cx="1110" cy="40" r="240">
+    <radialGradient id="acDotMaskGrad" gradientUnits="userSpaceOnUse" cx="1090" cy="40" r="280">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </radialGradient>
-    <mask id="gaDotMask">
-      <rect x="820" y="0" width="380" height="220" fill="url(#gaDotMaskGrad)"/>
+    <mask id="acDotMask">
+      <rect x="780" y="0" width="420" height="260" fill="url(#acDotMaskGrad)"/>
     </mask>
-
-    <linearGradient id="splineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
+    <linearGradient id="acSplineStroke" x1="0%" y1="0%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#5DA9F6"/>
-      <stop offset="52%" stop-color="#46C69E"/>
+      <stop offset="50%" stop-color="#46C69E"/>
       <stop offset="100%" stop-color="#9B8AFB"/>
     </linearGradient>
-    <linearGradient id="areaFade" x1="0%" y1="0%" x2="0%" y2="100%">
+    <linearGradient id="acAreaFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0.16"/>
       <stop offset="100%" stop-color="#0D1117" stop-opacity="0"/>
     </linearGradient>
-
-    <linearGradient id="glintGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#5DA9F6" stop-opacity="0"/>
-      <stop offset="30%" stop-color="#5DA9F6" stop-opacity="0.34"/>
-      <stop offset="55%" stop-color="#9B8AFB" stop-opacity="0.30"/>
-      <stop offset="80%" stop-color="#E6A95F" stop-opacity="0.30"/>
-      <stop offset="100%" stop-color="#E6A95F" stop-opacity="0"/>
-    </linearGradient>
-
-    <clipPath id="gaClip">
-      <rect x="0.5" y="0.5" width="1199" height="411" rx="12" ry="12"/>
+    <filter id="acBlur" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="52"/>
+    </filter>
+    <clipPath id="acClip">
+      <rect x="0.5" y="0.5" width="1199" height="309" rx="12" ry="12"/>
     </clipPath>
-    <clipPath id="segBarClip">
-      <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="4" ry="4"/>
-    </clipPath>
-    <clipPath id="innerLineClip">
-      <rect x="56" y="47" width="1088" height="132"/>
+    <clipPath id="acBarClip">
+      <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="4.5" ry="4.5"/>
     </clipPath>
   </defs>
 
@@ -518,217 +603,103 @@ def build_svg(m: dict) -> str:
       font-family: 'JetBrains Mono', 'SFMono-Regular', ui-monospace, 'Cascadia Mono', Consolas, monospace;
       font-variant-numeric: tabular-nums;
     }}
-    .hdr-left {{
-      font-size: 10.5px;
-      font-weight: 500;
-      letter-spacing: 0.16em;
-      fill: #8B949E;
-    }}
-    .hdr-right {{
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      fill: #6E7681;
-    }}
-    .kpi-eyebrow {{
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      fill: #8B949E;
-    }}
-    .kpi-num {{
-      font-size: 40px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      fill: #F0F6FC;
-      font-variant-numeric: tabular-nums;
-    }}
-    .kpi-unit {{
-      font-size: 20px;
-      font-weight: 400;
-      fill: #6E7681;
-    }}
-    .kpi-sub {{
-      font-size: 12px;
-      font-weight: 400;
-      fill: #8B949E;
-    }}
-    .kpi-meta {{
-      font-size: 10.5px;
-      font-weight: 400;
-      fill: #6E7681;
-    }}
-    .sec-hdr {{
-      font-size: 10px;
-      font-weight: 500;
-      letter-spacing: 0.14em;
-      fill: #8B949E;
-    }}
-    .sec-meta {{
-      font-size: 10px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      fill: #6E7681;
-    }}
-    .lang-name {{
-      font-size: 12.5px;
-      font-weight: 500;
-      fill: #D0D7DE;
-    }}
-    .lang-pct {{
-      font-size: 12px;
-      font-weight: 400;
-      fill: #8B949E;
-    }}
-    .axis {{
-      font-size: 9.5px;
-      font-weight: 400;
-      fill: #6E7681;
-    }}
-    .footnote {{
-      font-size: 10px;
-      font-weight: 400;
-      fill: #6E7681;
-    }}
+    .hdr-l {{ font-size: 11.5px; font-weight: 500; letter-spacing: 0.16em; fill: #8B949E; }}
+    .hdr-r {{ font-size: 10.5px; font-weight: 400; letter-spacing: 0.12em; fill: #6E7681; }}
+    .sec-l {{ font-size: 11px; font-weight: 500; letter-spacing: 0.14em; fill: #8B949E; }}
+    .sec-r {{ font-size: 10px; font-weight: 400; letter-spacing: 0.08em; fill: #6E7681; }}
+    .sec-r-act {{ font-size: 10.5px; font-weight: 400; letter-spacing: 0.08em; fill: #8B949E; }}
+    .lang-name {{ font-size: 14px; font-weight: 500; fill: #D0D7DE; }}
+    .lang-pct {{ font-size: 13px; font-weight: 400; fill: #8B949E; }}
+    .axis {{ font-size: 11px; font-weight: 400; fill: #6E7681; }}
     @media (prefers-reduced-motion: reduce) {{
       .pulse-dot {{ opacity: 0.9 !important; }}
     }}
   </style>
 
-  <g clip-path="url(#gaClip)">
-    <!-- Base Obsidian canvas -->
-    <rect x="0.5" y="0.5" width="1199" height="411" rx="12" ry="12" fill="url(#bgWash)"/>
+  <g clip-path="url(#acClip)">
+    <rect x="0.5" y="0.5" width="1199" height="309" rx="12" ry="12" fill="url(#acBg)"/>
 
-    <!-- Whisper-soft corner washes -->
-    <ellipse cx="1060" cy="60" rx="280" ry="170" fill="url(#glowCobalt)"/>
-    <ellipse cx="140" cy="360" rx="260" ry="150" fill="url(#glowIrisAmber)"/>
-
-    <!-- Subtle upper-right dot matrix & concentric hairline arcs -->
-    <rect x="820" y="0" width="380" height="220" fill="url(#gaDots)" mask="url(#gaDotMask)"/>
-    <g fill="none" stroke="#8B949E" stroke-width="0.75" stroke-opacity="0.09">
-      <circle cx="1165" cy="24" r="84"/>
-      <circle cx="1165" cy="24" r="128"/>
+    <!-- Soft ambient color behind spline -->
+    <g filter="url(#acBlur)">
+      <ellipse cx="860" cy="200" rx="280" ry="130" fill="url(#acEmerald)">
+        <animate attributeName="opacity" values="0.75;1;0.75" dur="15s" repeatCount="indefinite"/>
+      </ellipse>
+      <ellipse cx="1050" cy="110" rx="240" ry="120" fill="url(#acCobalt)">
+        <animate attributeName="opacity" values="0.8;1;0.8" dur="18s" repeatCount="indefinite"/>
+      </ellipse>
     </g>
 
-    <!-- Header Bar (y=0..48) -->
-    <text class="mono hdr-left" x="56" y="30">GITHUB ANALYTICS</text>
-    <circle class="pulse-dot" cx="892" cy="26.5" r="2.5" fill="#46C69E">
-      <animate attributeName="opacity" values="0.6;1;0.6" dur="4s" repeatCount="indefinite"/>
-    </circle>
-    <text class="mono hdr-right" x="1144" y="30" text-anchor="end">UPDATED {updated_esc}  ·  PAST 12 MONTHS</text>
-    <line x1="56" y1="48" x2="1144" y2="48" stroke="#21262D" stroke-width="1"/>
-    <g clip-path="url(#innerLineClip)">
-      <rect x="-200" y="47.5" width="180" height="1" fill="url(#glintGrad)">
-        <animate attributeName="x" values="-200; 1180; 1180" keyTimes="0; 0.28; 1" dur="22s" begin="-6s" repeatCount="indefinite"/>
-      </rect>
+    <!-- Faint right dot matrix & delicate orbital arcs (explicit 1162 18 pivot) -->
+    <rect x="780" y="0" width="420" height="260" fill="url(#acDots)" mask="url(#acDotMask)"/>
+    <g fill="none" stroke-linecap="round">
+      <circle cx="1162" cy="18" r="84" stroke="#8B949E" stroke-width="0.9" stroke-opacity="0.09"/>
+      <circle cx="1162" cy="18" r="128" stroke="#8B949E" stroke-width="0.9" stroke-opacity="0.07"/>
+      <path d="{arc_in}" stroke="#46C69E" stroke-width="1" stroke-opacity="0.24">
+        <animateTransform attributeName="transform" type="rotate" from="360 1162 18" to="0 1162 18" dur="70s" repeatCount="indefinite"/>
+      </path>
+      <path d="{arc_out}" stroke="#9B8AFB" stroke-width="1" stroke-opacity="0.20">
+        <animateTransform attributeName="transform" type="rotate" from="0 1162 18" to="360 1162 18" dur="92s" repeatCount="indefinite"/>
+      </path>
     </g>
 
-    <!-- Tier 1: 4-Column KPI Strip (y=48..176) -->
-    <!-- Vertical hairlines -->
-    <line x1="328" y1="74" x2="328" y2="150" stroke="#1B2028" stroke-width="1"/>
-    <line x1="600" y1="74" x2="600" y2="150" stroke="#1B2028" stroke-width="1"/>
-    <line x1="872" y1="74" x2="872" y2="150" stroke="#1B2028" stroke-width="1"/>
+    <!-- Header bar (static 1px #21262D hairline) -->
+    <text class="mono hdr-l" x="56" y="33">LANGUAGES &amp; MOMENTUM</text>
+    <text class="mono hdr-r" x="1144" y="33" text-anchor="end">{m["repo_total"]} PUBLIC REPOS  ·  PAST 30 DAYS</text>
+    <line x1="56" y1="52" x2="1144" y2="52" stroke="#21262D" stroke-width="1"/>
 
-    <!-- Col 1: Contributions -->
-    <circle cx="60" cy="77.5" r="2.6" fill="#5DA9F6"/>
-    <text class="mono kpi-eyebrow" x="70" y="81">CONTRIBUTIONS</text>
-    <text class="sans kpi-num" x="56" y="124">{fmt_num(m["total_contrib"])}</text>
-    <text class="sans kpi-sub" x="56" y="144">past 12 months</text>
-    <text class="mono kpi-meta" x="56" y="162">{fmt_num(m["total_commits"])} commits  ·  {fmt_num(m["total_prs_issues"])} PRs &amp; issues</text>
+    <!-- Vertical static divider -->
+    <line x1="496" y1="82" x2="496" y2="276" stroke="#1B2028" stroke-width="1"/>
 
-    <!-- Col 2: Current Streak -->
-    <circle cx="360" cy="77.5" r="2.6" fill="#46C69E"/>
-    <text class="mono kpi-eyebrow" x="370" y="81">CURRENT STREAK</text>
-    <text class="sans kpi-num" x="356" y="124">{m["cur_streak"]}<tspan class="kpi-unit" dx="3">d</tspan></text>
-    <text class="sans kpi-sub" x="356" y="144">consecutive active days</text>
-    <text class="mono kpi-meta" x="356" y="162">{cur_status_esc}</text>
-
-    <!-- Col 3: Longest Streak -->
-    <circle cx="632" cy="77.5" r="2.6" fill="#E6A95F"/>
-    <text class="mono kpi-eyebrow" x="642" y="81">LONGEST STREAK</text>
-    <text class="sans kpi-num" x="628" y="124">{m["best_streak"]}<tspan class="kpi-unit" dx="3">d</tspan></text>
-    <text class="sans kpi-sub" x="628" y="144">best run in past year</text>
-    <text class="mono kpi-meta" x="628" y="162">{best_range_esc}</text>
-
-    <!-- Col 4: Stars & Reach -->
-    <circle cx="904" cy="77.5" r="2.6" fill="#9B8AFB"/>
-    <text class="mono kpi-eyebrow" x="914" y="81">STARS &amp; REACH</text>
-    <text class="sans kpi-num" x="900" y="124">{fmt_num(m["total_stars"])}</text>
-    <text class="sans kpi-sub" x="900" y="144">across {m["repo_total"]} public repos</text>
-    <text class="mono kpi-meta" x="900" y="162">{m["active_days"]}/{m["total_days"]} active days</text>
-
-    <!-- Hairline separating Tier 1 & Tier 2 -->
-    <line x1="56" y1="176" x2="1144" y2="176" stroke="#21262D" stroke-width="1"/>
-    <g clip-path="url(#innerLineClip)">
-      <rect x="-200" y="175.5" width="180" height="1" fill="url(#glintGrad)">
-        <animate attributeName="x" values="-200; 1180; 1180" keyTimes="0; 0.28; 1" dur="26s" begin="-14s" repeatCount="indefinite"/>
-      </rect>
-    </g>
-
-    <!-- Tier 2 Vertical Divider -->
-    <line x1="520" y1="204" x2="520" y2="386" stroke="#1B2028" stroke-width="1"/>
-
-    <!-- Tier 2 Left: Top Languages (x=56..484) -->
-    <text class="mono sec-hdr" x="56" y="212">TOP LANGUAGES</text>
-    <text class="mono sec-meta" x="484" y="212" text-anchor="end">{m["repo_total"]} REPOS</text>
-
-    <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="4" ry="4" fill="#161B22"/>
-    <g clip-path="url(#segBarClip)">
+    <!-- Left Column: Top Languages (x=56..456) -->
+    <text class="mono sec-l" x="56" y="94">TOP LANGUAGES</text>
+    <text class="mono sec-r" x="456" y="94" text-anchor="end">BY CODE BYTES</text>
+    <rect x="{bar_x:.1f}" y="{bar_y:.1f}" width="{bar_w:.1f}" height="{bar_h:.1f}" rx="4.5" ry="4.5" fill="#161B22"/>
+    <g clip-path="url(#acBarClip)">
 {chr(10).join(seg_markup)}
     </g>
-
 {chr(10).join(legend_markup)}
 
-    <text class="mono footnote" x="56" y="386">By code bytes across owned non-fork public repos</text>
+    <!-- Right Column: 30-Day Activity (x=536..1144) -->
+    <text class="mono sec-l" x="536" y="94">30-DAY ACTIVITY</text>
+    <text class="mono sec-r-act" x="1144" y="94" text-anchor="end">PEAK {peak}/DAY  ·  AVG {avg:.1f}/DAY</text>
 
-    <!-- Tier 2 Right: 30-Day Activity Spline Chart (x=556..1144) -->
-    <text class="mono sec-hdr" x="556" y="212">30-DAY ACTIVITY</text>
-    <text class="mono sec-meta" x="1144" y="212" text-anchor="end">PEAK {peak}/DAY  ·  AVG {avg:.1f}/DAY</text>
-
-    <!-- 3 horizontal grid hairlines + Y-axis labels -->
+    <!-- 3 crisp static horizontal gridlines + Y-axis labels -->
     <line x1="{cx0:.1f}" y1="{cy_top:.1f}" x2="{cx1:.1f}" y2="{cy_top:.1f}" stroke="#1B2028" stroke-width="1"/>
-    <text class="mono axis" x="556" y="{cy_top + 3:.1f}">{y_max}</text>
+    <text class="mono axis" x="536" y="{cy_top + 4:.1f}">{y_max}</text>
 
     <line x1="{cx0:.1f}" y1="{(cy_top + cy_bot)/2:.1f}" x2="{cx1:.1f}" y2="{(cy_top + cy_bot)/2:.1f}" stroke="#1B2028" stroke-width="1"/>
-    <text class="mono axis" x="556" y="{(cy_top + cy_bot)/2 + 3:.1f}">{y_mid}</text>
+    <text class="mono axis" x="536" y="{(cy_top + cy_bot)/2 + 4:.1f}">{y_mid}</text>
 
     <line x1="{cx0:.1f}" y1="{cy_bot:.1f}" x2="{cx1:.1f}" y2="{cy_bot:.1f}" stroke="#1B2028" stroke-width="1"/>
-    <text class="mono axis" x="556" y="{cy_bot + 3:.1f}">0</text>
+    <text class="mono axis" x="536" y="{cy_bot + 4:.1f}">0</text>
 
     <!-- Dashed average reference line -->
-    <line x1="{cx0:.1f}" y1="{avg_y:.2f}" x2="{cx1:.1f}" y2="{avg_y:.2f}" stroke="#6E7681" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.35"/>
+    <line x1="{cx0:.1f}" y1="{avg_y:.2f}" x2="{cx1:.1f}" y2="{avg_y:.2f}" stroke="#6E7681" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.38"/>
 
-    <!-- Area fill & monotone cubic Hermite spline -->
-    {f'<path d="{area_d}" fill="url(#areaFade)"/>' if area_d else ''}
-    <path id="splinePath" d="{spline_d}" fill="none" stroke="url(#splineStroke)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Area fill + monotone cubic Hermite spline -->
+    {f'<path d="{area_d}" fill="url(#acAreaFade)"/>' if area_d else ''}
+    <path id="activitySpline" d="{spline_d}" fill="none" stroke="url(#acSplineStroke)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
 
-    <!-- Peak marker (skipped if peak is today) -->
+    <!-- Peak marker -->
 {peak_marker}
 
-    <!-- Traveling luminous bead along spline -->
+    <!-- Traveling luminous bead -->
 {travel_bead}
 
     <!-- Endpoint today dot -->
-    <circle class="pulse-dot" cx="{end_x:.2f}" cy="{end_y:.2f}" r="3" fill="#46C69E">
-      <animate attributeName="opacity" values="0.7;1;0.7" dur="4s" repeatCount="indefinite"/>
+    <circle class="pulse-dot" cx="{end_x:.2f}" cy="{end_y:.2f}" r="3.2" fill="#46C69E">
+      <animate attributeName="opacity" values="0.65;1;0.65" dur="4s" repeatCount="indefinite"/>
     </circle>
 
     <!-- X-axis date labels -->
-    <text class="mono axis" x="{cx0:.1f}" y="386">{lbl_start}</text>
-    <text class="mono axis" x="{(cx0 + cx1)/2:.1f}" y="386" text-anchor="middle">{lbl_mid}</text>
-    <text class="mono axis" x="{cx1:.1f}" y="386" text-anchor="end">{lbl_end}</text>
-
-    <!-- Top-edge razor-thin specular glint -->
-    <rect x="-200" y="0.5" width="180" height="1" fill="url(#glintGrad)">
-      <animate attributeName="x" values="-200; 1240; 1240" keyTimes="0; 0.25; 1" dur="18s" repeatCount="indefinite"/>
-    </rect>
+    <text class="mono axis" x="{cx0:.1f}" y="278">{lbl_start}</text>
+    <text class="mono axis" x="{(cx0 + cx1)/2:.1f}" y="278" text-anchor="middle">{lbl_mid}</text>
+    <text class="mono axis" x="{cx1:.1f}" y="278" text-anchor="end">{lbl_end}</text>
   </g>
 
-  <!-- Crisp 1px outer border -->
-  <rect x="0.5" y="0.5" width="1199" height="411" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1"/>
+  <rect x="0.5" y="0.5" width="1199" height="309" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1"/>
 </svg>
 '''
-    return svg
 
 
 def main() -> int:
@@ -738,28 +709,30 @@ def main() -> int:
         return 1
 
     login = os.environ.get("GITHUB_USERNAME", "kanishkupadhyay1").strip() or "kanishkupadhyay1"
-    output_path = os.environ.get("OUTPUT_PATH", "assets/analytics-dashboard.svg").strip()
+    out_dir = os.environ.get("OUTPUT_DIR", "assets").strip() or "assets"
 
     try:
         metrics = compute_metrics(token, login)
-        svg = build_svg(metrics)
-        # Validate XML before writing so we never corrupt an existing SVG
-        ET.fromstring(svg)
+        ov_svg = build_overview_svg(metrics)
+        ac_svg = build_activity_svg(metrics)
+        ET.fromstring(ov_svg)
+        ET.fromstring(ac_svg)
     except Exception as exc:
-        print(f"ERROR: Failed to generate analytics dashboard: {exc}", file=sys.stderr)
+        print(f"ERROR: Failed to generate analytics cards: {exc}", file=sys.stderr)
         return 1
 
-    parent = os.path.dirname(output_path)
-    if parent:
-        os.makedirs(parent, exist_ok=True)
-    with open(output_path, "w", encoding="utf-8") as fh:
-        fh.write(svg)
+    os.makedirs(out_dir, exist_ok=True)
+    ov_path = os.path.join(out_dir, "analytics-overview.svg")
+    ac_path = os.path.join(out_dir, "analytics-activity.svg")
+    with open(ov_path, "w", encoding="utf-8") as fh:
+        fh.write(ov_svg)
+    with open(ac_path, "w", encoding="utf-8") as fh:
+        fh.write(ac_svg)
 
     print(
-        f"Generated {output_path} ({len(svg)} bytes) for {login}: "
-        f"{metrics['total_contrib']} contribs, {metrics['cur_streak']}d streak, "
-        f"{metrics['best_streak']}d best, {metrics['total_stars']} stars, "
-        f"{len(metrics['top_langs'])} lang entries."
+        f"Generated {ov_path} ({len(ov_svg)} B) and {ac_path} ({len(ac_svg)} B) "
+        f"for {login}: {metrics['total_contrib']} contribs, {metrics['cur_streak']}d streak, "
+        f"{metrics['best_streak']}d best, {metrics['total_stars']} stars."
     )
     return 0
 

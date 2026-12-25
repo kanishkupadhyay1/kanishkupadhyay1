@@ -63,7 +63,7 @@ Building scalable full-stack applications, Generative AI / RAG pipelines, and Do
 
 ## GitHub Analytics
 
-<p align="center"><img width="100%" src="./assets/analytics-dashboard.svg" alt="GitHub Analytics — Contributions, Streaks, Top Languages &amp; 30-Day Activity" /></p>
+<p align="center"><img width="100%" src="./assets/analytics-overview.svg" alt="GitHub Analytics — Contributions, Streaks &amp; Stars" /><br/><img width="100%" src="./assets/analytics-activity.svg" alt="GitHub Analytics — Top Languages &amp; 30-Day Activity" /></p>
 
 ---
 

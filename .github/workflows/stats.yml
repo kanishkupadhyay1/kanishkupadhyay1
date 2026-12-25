@@ -19,19 +19,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Generate analytics dashboard SVG
+      - name: Generate analytics SVG cards
         run: python3 .github/scripts/generate_analytics.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USERNAME: ${{ github.repository_owner }}
-          OUTPUT_PATH: assets/analytics-dashboard.svg
 
       - name: Commit & Push
         run: |
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add assets/analytics-dashboard.svg
-          if git commit -m "chore: update GitHub analytics dashboard"; then
+          git add assets/analytics-overview.svg assets/analytics-activity.svg
+          if git commit -m "chore: update GitHub analytics cards"; then
             git pull --rebase origin main
             git push
           fi
