@@ -1,12 +1,7 @@
 <div align="center">
 
 <!-- Header Banner -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0B1120,50:1E1B4B,100:0284C7&height=210&section=header&text=Kanishk%20Upadhyay&fontSize=44&fontColor=F8FAFC&fontAlignY=38&desc=Full-Stack%20%7C%20Generative%20AI%20%7C%20Edge%20AI%20%7C%20Docker&descSize=18&descAlignY=58&descColor=CBD5E1&animation=fadeIn" alt="Kanishk Upadhyay Header Banner" />
-
-<!-- Typing SVG -->
-<a href="https://github.com/kanishkupadhyay1">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=900&color=58A6FF&center=true&vCenter=true&width=720&lines=B.Tech+CSE+%40+SRM+Kattankulathur;Ex-Summer+Intern+%40+IIT+Indore+(Edge+AI);Building+Full-Stack%2C+Gen+AI+%26+Dockerized+Systems;620%2B+DSA+Problems+Solved+on+LeetCode" alt="Typing SVG" />
-</a>
+<img width="100%" src="./assets/hero-banner.svg" alt="Kanishk Upadhyay — Full-Stack, Generative AI, Edge AI &amp; Docker" />
 
 <br />
 
@@ -126,4 +121,4 @@ Building scalable **full-stack applications**, **Generative AI / RAG pipelines**
 </div>
 
 <!-- Footer Banner -->
-<img width="100%" src="https://capsule-render.vercel.app/api?type=waving&color=0:0284C7,50:1E1B4B,100:0B1120&height=110&section=footer" alt="Footer Wave" />
+<img width="100%" src="./assets/footer-banner.svg" alt="Footer Banner" />
