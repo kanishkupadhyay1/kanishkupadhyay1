@@ -5,7 +5,7 @@
 
 <!-- Typing SVG -->
 <a href="https://github.com/kanishkupadhyay1">
-  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=900&color=58A6FF&center=true&vCenter=true&width=720&lines=B.Tech+CSE+%40+SRM+Kattankulathur+%C2%B7+9.9+CGPA;Ex-Summer+Intern+%40+IIT+Indore+(Edge+AI);Building+Full-Stack%2C+Gen+AI+%26+Dockerized+Systems;450%2B+DSA+Problems+Solved+on+LeetCode" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=20&duration=3000&pause=900&color=58A6FF&center=true&vCenter=true&width=720&lines=B.Tech+CSE+%40+SRM+Kattankulathur;Ex-Summer+Intern+%40+IIT+Indore+(Edge+AI);Building+Full-Stack%2C+Gen+AI+%26+Dockerized+Systems;450%2B+DSA+Problems+Solved+on+LeetCode" alt="Typing SVG" />
 </a>
 
 <br />
@@ -32,7 +32,7 @@
 
 Building scalable **full-stack applications**, **Generative AI / RAG pipelines**, and **Dockerized on-device AI systems** backed by strong DSA fundamentals in Java.
 
-- 🎓 **Education:** B.Tech in Computer Science & Engineering, **SRM University, Kattankulathur** (2024–2028) — **CGPA: 9.9 / 10**
+- 🎓 **Education:** B.Tech in Computer Science & Engineering, **SRM University, Kattankulathur** (2024–2028)
 - 💼 **Experience:** Summer Intern @ **IIT Indore** (Jun–Jul 2026) — developed an Edge AI Smoke & Fire Detection application using **YOLOv8** and **PyQt5** for real-time on-device inference, model performance optimization, and technical documentation
 - 🔭 **Current Focus:** Generative AI & RAG systems, containerized deployments with Docker, scalable backend architecture, and competitive DSA
 - 🏆 **Highlights:** **450+ LeetCode problems solved** · **Smart India Hackathon (SIH) 2025** & 5+ hackathons · **1st Prize, TechKnow 2024–25** (semiconductor working model exhibition, Dept. of Physics & Nanotechnology)
