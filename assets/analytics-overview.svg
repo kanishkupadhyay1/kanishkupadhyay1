@@ -91,7 +91,7 @@
     <circle class="pulse-dot" cx="628" cy="29" r="2.8" fill="#46C69E">
       <animate attributeName="opacity" values="0.55;1;0.55" dur="4s" repeatCount="indefinite"/>
     </circle>
-    <text class="mono hdr-r" x="1144" y="33" text-anchor="end">700 COMMITS  ·  4 PRS &amp; ISSUES  ·  193/371 ACTIVE DAYS  ·  2026-12-26</text>
+    <text class="mono hdr-r" x="1144" y="33" text-anchor="end">707 COMMITS  ·  4 PRS &amp; ISSUES  ·  193/365 ACTIVE DAYS  ·  2026-12-27</text>
     <line x1="56" y1="52" x2="1144" y2="52" stroke="#21262D" stroke-width="1"/>
 
     <!-- Vertical static dividers -->
@@ -102,14 +102,14 @@
     <!-- Col 1: Contributions -->
     <circle cx="60" cy="94" r="3" fill="#5DA9F6"/>
     <text class="mono kpi-lbl" x="72" y="98">CONTRIBUTIONS</text>
-    <text class="sans kpi-num" x="56" y="150">873</text>
+    <text class="sans kpi-num" x="56" y="150">883</text>
     <text class="sans kpi-sub" x="56" y="179">past 12 months</text>
 
     <!-- Col 2: Current Streak -->
     <circle cx="360" cy="94" r="3" fill="#46C69E"/>
     <text class="mono kpi-lbl" x="372" y="98">CURRENT STREAK</text>
     <text class="sans kpi-num" x="356" y="150">3<tspan class="kpi-unit" dx="4">d</tspan></text>
-    <text class="sans kpi-sub" x="356" y="179">Dec 24 – present</text>
+    <text class="sans kpi-sub" x="356" y="179">Dec 24 – yesterday</text>
 
     <!-- Col 3: Longest Streak -->
     <circle cx="632" cy="94" r="3" fill="#E6A95F"/>
@@ -121,7 +121,7 @@
     <circle cx="904" cy="94" r="3" fill="#9B8AFB"/>
     <text class="mono kpi-lbl" x="916" y="98">STARS &amp; REACH</text>
     <text class="sans kpi-num" x="900" y="150">1</text>
-    <text class="sans kpi-sub" x="900" y="179">across 25 public repos</text>
+    <text class="sans kpi-sub" x="900" y="179">across 26 public repos</text>
   </g>
 
   <rect x="0.5" y="0.5" width="1199" height="207" rx="12" ry="12" fill="none" stroke="#21262D" stroke-width="1"/>
